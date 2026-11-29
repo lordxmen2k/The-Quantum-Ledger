@@ -41,6 +41,22 @@ newsletter — usable as a pointer, never as support for a technical claim.
 | C4 | Oezratty, *How to compare logical qubits?* (17 Mar 2026), a self-published 45-page FAQ paper | **[read]** |
 | C5 | Erol, V., *The Decade of Fault-Tolerant Quantum Computing*, preprints.org 202509.2238 | **[record]** |
 
+## E. Addendum: the most recent developments, 29 November 2026
+
+| # | Source | Identified by | Supports | Status |
+|---|---|---|---|---|
+| E1 | Li, Y., Mei, Q., Jie, Q.-X., et al., *Beating the break-even point with autonomous quantum error correction* | *Nature Physics* (2026), DOI `10.1038/s41567-026-03486-y`; arXiv:2504.16746 | autonomous QEC in four Zeeman sublevels of one trapped ion; spin--motion coupling dumps error entropy into motional modes, dissipated by sympathetic cooling; no measurement or feedback; 42.7 ms against 29.4 ms for the best physical qubit; ~12x under injected noise | **[read]** |
+| E2 | Ni, Z., Hu, L., Cai, Y., et al., *Extending qubit lifetime beyond break-even and enhancing quantum sensing by autonomous quantum error correction* | *Nature Physics* (2026), DOI `10.1038/s41567-026-03493-z`, published 16 Nov 2026 | a photonic logical qubit in a superconducting cavity, protected by engineered dissipation; ~2.0 ms, 18% longer than the best physical qubit; the sqrt(17) bosonic code at ~1.75 ms, ~2% beyond break-even | **[read]** |
+| E3 | DeBry, K., et al., *Error correction of a logical qubit encoded in a single atomic ion* | *Nature Physics* **22** (2026), 1446--1452, DOI `10.1038/s41567-026-03315-2` | the MIT/Caltech break-even result, published a few months earlier than E1 | **[record]** |
+| E4 | Xu, Q., Bonilla Ataides, J. P., Pattison, C. A., Raveendran, N., Bluvstein, D., Wurtz, J., Vasic, B., and Lukin, M. D., *Towards Ultra-High-Rate Quantum Error Correction with Reconfigurable Atom Arrays* | arXiv:2604.16209 (April 2026) | encoding rates exceeding 1/2; the [[2304,1156,<14]] code at 1.3e-13 per logical per round and the [[1152,580,<12]] code at 2.9e-11, at p = 0.1% circuit-level noise; a hierarchical decoder; the "teraquop regime" | **[read]** |
+| E5 | Bluvstein, D., et al., *Logical quantum processor based on reconfigurable atom arrays* | *Nature* **626** (2024), 58--65, DOI `10.1038/s41586-023-06927-3` | up to 280 physical qubits; [[8,3,2]] blocks; 48 logical qubits, 228 logical two-qubit gates, 48 logical CCZ gates; XEB ~0.1; 128 physical qubits for the 48-logical circuit | **[read]** |
+| E6 | Bluvstein, D., et al., *A fault-tolerant neutral-atom architecture for universal quantum computation* | *Nature* (10 Nov 2025), DOI `10.1038/s41586-025-09848-5` | up to 448 neutral atoms; below-threshold error correction; mid-circuit qubit re-use raising cycle rates by two orders of magnitude; dozens of logical qubits and hundreds of logical teleportations on [[7,1,3]] and [[16,6,4]] codes at constant internal entropy | **[read]** |
+| E7 | Zhou, H., Zhao, C., Cain, M., et al., *Low-overhead transversal fault tolerance for universal quantum computation* | *Nature* **646** (2025), 303--308, DOI `10.1038/s41586-025-09543-5` | logical operations fault-tolerantly with a constant number of extraction rounds | **[read]** |
+| E8 | Riverlane and Nature Research Intelligence, *The Quantum Error Correction Report 2026* | released 25 Nov 2026 | the field's own scorecard: publication growth and national shares; surface-code 1,156 papers against qLDPC +127%; patent families 27 to 169; ~$2.5bn tracked grants; DARPA QBI, ProQure, PROQCIMA, and the Commerce LOIs; cycle-time asymmetry between superconducting and ion or atom platforms | **[read]** |
+| E9 | ASQC: Application-Aware Error Correction Codesign for Scientific Quantum Computing | Harvard Gazette, 20 Nov 2026; QuEra release, 23 Nov 2026 | a $12m DOE Genesis Mission Phase II award for AI-designed codes and decoders, tested on hardware at QuEra, Harvard and MIT; building on an April 2026 preprint by Lukin, Yelin et al. with a neural decoder reducing error rates by up to 17x, thousands of times faster | **[secondary]** |
+| E10 | NIST draft guidance on post-quantum cryptography | reported Nov 2026 | deprecation of RSA and its cousins after 2030 and their disallowance after 2035 | **[secondary]** |
+| E11 | The *Quantum Echoes* algorithm | *Nature* (October 2025) | a claimed 13,000x speedup on a task with classical structure | **[record]** -- to be read before use |
+
 ## D. What the ledger does not yet contain
 
 The Quantinuum paper's Table 1 in full, read from the paper; the QuEra and

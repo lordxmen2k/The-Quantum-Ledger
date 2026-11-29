@@ -232,3 +232,148 @@ until they can be traced to a paper:
 5. **The title**, and the DOI and repository, from the owner.
 6. **The arithmetic**, checked by someone who does not care about the
    conclusion.
+
+---
+
+## 9. Addendum, 29 November 2026: the state of play as of today
+
+The owner asked for the research to be grounded in the most recent
+developments, and for comparisons and a view of where things are going. The
+following were found, all from papers or journal records, and they change the
+book's shape.
+
+### The record book contains a two-year-old result
+
+Google's below-threshold surface-code demonstration is
+*Nature* **638**, 920--926 (9 December 2024). It was widely re-reported on
+24 November 2026, and Quantinuum's own comparison of its October record
+against "the best published result across all other hardware modalities"
+names it as **the 2024 Google result**. A book about the 2026 record book
+that does not say this is a book that repeats the coverage.
+
+### The most interesting result of the autumn is not a record at all
+
+Three papers in *Nature Physics* in October and November 2026 report
+**autonomous** error correction --- correction without syndrome measurement
+and without classical feedback.
+
+- **Li, Y., Mei, Q., Jie, Q.-X., et al.**, *Beating the break-even point
+  with autonomous quantum error correction*, *Nature Physics* (2026), DOI
+  `10.1038/s41567-026-03486-y`, published 23 October 2026, preprint
+  arXiv:2504.16746 (23 April 2025). A logical qubit encoded in four Zeeman
+  sublevels of a single trapped $^{40}$Ca$^{+}$ ion, with an ancilla ion
+  cooling the shared motion; error entropy is transferred into phonons by
+  engineered spin--motion couplings. Lifetime about 42.7 ms against 29.4 ms
+  for the best physical qubit under ambient conditions, and nearly twelve
+  times longer under injected magnetic noise, with no measurement, no
+  feedback and no post-selection.
+
+- **Ni, Z., Hu, L., Cai, Y., et al.**, *Extending qubit lifetime beyond
+  break-even and enhancing quantum sensing by autonomous quantum error
+  correction*, *Nature Physics* (2026), DOI `10.1038/s41567-026-03493-z`,
+  published 16 November 2026. A photonic logical qubit in a superconducting
+  microwave cavity protected by engineered dissipation: about 2.0 ms, 18\%
+  longer than the best physical qubit in the system.
+
+- **DeBry, K., et al.**, *Error correction of a logical qubit encoded in a
+  single atomic ion*, *Nature Physics* **22**, 1446--1452 (2026), DOI
+  `10.1038/s41567-026-03315-2`. The MIT and Caltech break-even result,
+  published a few months earlier.
+
+These matter to the book's argument more than the records do, because they
+attack the overhead from the side the records cannot: an error-corrected
+qubit built from the internal levels of **one** ion has no spatial overhead
+at all. The authors say so --- "hardware-efficient quantum error correction
+... with reduced overhead" --- and the reader of a record book should know
+that the denominator is being attacked on three fronts at once.
+
+### The overhead counter-argument: high-rate codes
+
+**Xu, Q., Bonilla Ataides, J. P., Pattison, C. A., Raveendran, N.,
+Bluvstein, D., Wurtz, J., Vasic, B., and Lukin, M. D.**, *Towards
+Ultra-High-Rate Quantum Error Correction with Reconfigurable Atom Arrays*,
+arXiv:2604.16209 (April 2026). Encoding rates exceeding 1/2, with a
+$[[2304,1156,\le 14]]$ code giving per-logical-per-round error rates of
+$1.3^{+3.0}_{-0.9}\times10^{-13}$ and a $[[1152,580,\le12]]$ code at
+$2.9^{+3.1}_{-1.5}\times10^{-11}$, under circuit-level noise at $p = 0.1\%$,
+with a hierarchical decoder. The authors call the result an approach to the
+"teraquop regime".
+
+That is about **two physical qubits per logical qubit**, against the roughly
+thousand of the surface code. If it holds, the entire overhead column of the
+ledger is rewritten, and it is the single most consequential number in the
+field.
+
+### The other two attacks
+
+**Decoders.** An April 2026 preprint from Lukin, Yelin and colleagues
+describes a neural-network decoder that reduced error rates by up to
+seventeenfold over existing decoders while running thousands of times faster.
+On 20--23 November 2026 it became the foundation of ASQC, a Harvard-led
+project with $12$ million from the Department of Energy's Genesis Mission,
+which will test AI-designed codes and decoders on hardware at QuEra, Harvard
+and MIT.
+
+**Cycle time.** The Riverlane and Nature Research Intelligence *Quantum Error
+Correction Report 2026* (25 November 2026) notes that superconducting
+processors execute error-correction cycles in roughly a microsecond, about a
+thousand times faster than millisecond-scale trapped-ion and neutral-atom
+systems, and that scaling syndrome decoding and control feedback across
+full multi-module architectures remains the central engineering hurdle.
+
+### The neutral-atom line, from the papers
+
+- **Bluvstein, D., et al.**, *Logical quantum processor based on reconfigurable
+  atom arrays*, *Nature* **626**, 58--65 (2024), DOI
+  `10.1038/s41586-023-06927-3`. Up to 280 physical qubits; $[[8,3,2]]$ code
+  blocks; 48 logical qubits with hypercube connectivity, 228 logical
+  two-qubit gates and 48 logical CCZ gates; XEB about 0.1; 128 physical
+  qubits for the 48-logical-qubit circuit.
+
+- **Bluvstein, D., et al.**, *A fault-tolerant neutral-atom architecture for
+  universal quantum computation*, *Nature* (10 November 2025), DOI
+  `10.1038/s41586-025-09848-5`. Up to 448 neutral atoms; below-threshold
+  error correction; mid-circuit qubit re-use that raises experimental cycle
+  rates by two orders of magnitude; deep-circuit protocols with dozens of
+  logical qubits and hundreds of logical teleportations on $[[7,1,3]]$ and
+  high-rate $[[16,6,4]]$ codes at constant internal entropy. This is the
+  paper behind the ninety-six logical qubits.
+
+- **Zhou, H., Zhao, C., Cain, M., et al.**, *Low-overhead transversal fault
+  tolerance for universal quantum computation*, *Nature* **646**, 303--308 (24
+  September 2025), DOI `10.1038/s41586-025-09543-5`. Logical operations
+  fault-tolerantly with a constant number of extraction rounds.
+
+### The field's own scorecard
+
+*Riverlane and Nature Research Intelligence, The Quantum Error Correction
+Report 2026* (25 November 2026): QEC publications growing at a 36.4\%
+compound rate from 2021 to 2025 and about 1,600 indexed in 2026 through
+4 August; the United States at 24.4\% (1,174 papers) and China at 14.3\%
+(691); surface codes still leading on cumulative volume with 1,156 papers,
+while qLDPC papers grew 127\% year on year; QEC patent families up more than
+sixfold, from 27 in 2021 to 169 in 2025; about $2.5 billion in tracked QEC
+research grants since 2021, of which $1.17 billion United States and $435.6
+million European or Belgian; and a shift of emphasis towards architecture
+validation through DARPA's Quantum Benchmarking Initiative, the United
+Kingdom's ProQure, France's PROQCIMA with a 1,000-logical-qubit target, and
+about $2 billion in United States Commerce letters of intent.
+
+Two more items for the record, both from company sources and therefore
+excluded from the technical claims: Quantinuum's iceberg-code demonstrations
+across up to 94 logical qubits on its 98-qubit Helios processor, and
+Oratomic's resource estimates putting RSA-2048 factoring at as few as 10,000
+qubits.
+
+### What this does to the book
+
+It sharpens the thesis rather than changing it. A record is a number with a
+denominator attached. The denominator is under simultaneous attack from
+three directions --- higher-rate codes, better decoders, and error correction
+built into a single ion --- and the honest book is the one that puts the
+attack and the record in the same place.
+
+It also gives the last Part its material: the comparison of the six
+modalities, the roadmaps priced in physical qubits, DARPA's test, NIST's
+clock, and the answer to the question everybody asks, which is not yet
+answerable and should not be pretended to be.
