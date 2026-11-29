@@ -51,7 +51,7 @@
 \indexentry{Stabiliser|hyperpage}{20}
 \indexentry{Dennis, Kitaev, Landahl and Preskill|hyperpage}{20}
 \indexentry{Quantinuum|hyperpage}{21}
-\indexentry{Error budget|hyperpage}{21}
+\indexentry{Error budget|hyperpage}{22}
 \indexentry{Detection event|hyperpage}{22}
 \indexentry{Leakage|hyperpage}{22}
 \indexentry{Correlated error|hyperpage}{22}
@@ -70,302 +70,322 @@
 \indexentry{Distance, code|hyperpage}{27}
 \indexentry{Encoding rate|hyperpage}{27}
 \indexentry{Suppression factor|hyperpage}{29}
-\indexentry{Threshold|hyperpage}{32}
-\indexentry{Logical error rate|hyperpage}{33}
-\indexentry{Distance, code|hyperpage}{33}
+\indexentry{Threshold|hyperpage}{31}
+\indexentry{Logical error rate|hyperpage}{31}
+\indexentry{Physical error rate|hyperpage}{31}
+\indexentry{Decoder|hyperpage}{31}
+\indexentry{Break-even|hyperpage}{31}
+\indexentry{Distance, code|hyperpage}{32}
 \indexentry{Quantinuum|hyperpage}{33}
 \indexentry{Colour code|hyperpage}{33}
 \indexentry{Surface code|hyperpage}{33}
 \indexentry{Trapped ion|hyperpage}{33}
 \indexentry{Fault tolerance|hyperpage}{33}
 \indexentry{Logical gate|hyperpage}{33}
-\indexentry{Google Quantum AI|hyperpage}{35}
-\indexentry{Surface code|hyperpage}{35}
-\indexentry{Willow|hyperpage}{35}
-\indexentry{Leakage|hyperpage}{35}
-\indexentry{Decoder|hyperpage}{35}
-\indexentry{Colour code|hyperpage}{36}
-\indexentry{Cycle, of error correction|hyperpage}{36}
-\indexentry{Distance, code|hyperpage}{36}
-\indexentry{Cycle time|hyperpage}{36}
-\indexentry{Detection event|hyperpage}{36}
-\indexentry{Quantinuum|hyperpage}{36}
-\indexentry{Suppression factor|hyperpage}{36}
+\indexentry{Google Quantum AI|hyperpage}{34}
+\indexentry{Surface code|hyperpage}{34}
+\indexentry{Willow|hyperpage}{34}
+\indexentry{Leakage|hyperpage}{34}
+\indexentry{Decoder|hyperpage}{34}
+\indexentry{Colour code|hyperpage}{35}
+\indexentry{Cycle, of error correction|hyperpage}{35}
+\indexentry{Distance, code|hyperpage}{35}
+\indexentry{Cycle time|hyperpage}{35}
+\indexentry{Detection event|hyperpage}{35}
+\indexentry{Quantinuum|hyperpage}{35}
+\indexentry{Suppression factor|hyperpage}{35}
 \indexentry{Repetition code|hyperpage}{36}
-\indexentry{Correlated error|hyperpage}{37}
-\indexentry{Scaling law|hyperpage}{37}
+\indexentry{Correlated error|hyperpage}{36}
+\indexentry{Scaling law|hyperpage}{36}
 \indexentry{Syndrome|hyperpage}{37}
-\indexentry{Break-even|hyperpage}{38}
-\indexentry{Colour code|hyperpage}{39}
-\indexentry{Helios|hyperpage}{39}
-\indexentry{Transversal gate|hyperpage}{39}
-\indexentry{Connectedness, all-to-all|hyperpage}{39}
-\indexentry{Trapped ion|hyperpage}{39}
-\indexentry{Stabiliser|hyperpage}{40}
-\indexentry{Syndrome|hyperpage}{40}
-\indexentry{Logical error rate|hyperpage}{40}
-\indexentry{Logical gate|hyperpage}{40}
-\indexentry{Tesseract decoder|hyperpage}{41}
-\indexentry{Decoder|hyperpage}{41}
-\indexentry{Round-token transformer|hyperpage}{41}
-\indexentry{Ancilla qubit|hyperpage}{41}
-\indexentry{Frontier decoder|hyperpage}{41}
-\indexentry{Suppression factor|hyperpage}{41}
-\indexentry{Leakage|hyperpage}{42}
-\indexentry{Leakage reduction unit|hyperpage}{42}
-\indexentry{Ancilla measurement|hyperpage}{42}
-\indexentry{Willow|hyperpage}{44}
-\indexentry{Cycle time|hyperpage}{44}
-\indexentry{Surface code|hyperpage}{44}
-\indexentry{Trapped ion|hyperpage}{45}
-\indexentry{Leakage|hyperpage}{45}
-\indexentry{Helios|hyperpage}{45}
-\indexentry{Quantinuum|hyperpage}{45}
-\indexentry{Logical error rate|hyperpage}{45}
-\indexentry{Connectedness, all-to-all|hyperpage}{45}
-\indexentry{Colour code|hyperpage}{45}
-\indexentry{Transversal gate|hyperpage}{45}
-\indexentry{Neutral atom|hyperpage}{45}
-\indexentry{Bluvstein and colleagues|hyperpage}{46}
-\indexentry{Fault tolerance|hyperpage}{46}
-\indexentry{Ni and colleagues|hyperpage}{46}
-\indexentry{Bosonic code|hyperpage}{46}
-\indexentry{Break-even|hyperpage}{46}
-\indexentry{GKP code|hyperpage}{46}
-\indexentry{Cat code|hyperpage}{46}
-\indexentry{Distance, code|hyperpage}{47}
-\indexentry{Threshold|hyperpage}{47}
-\indexentry{Decoder|hyperpage}{48}
-\indexentry{Physical error rate|hyperpage}{48}
-\indexentry{Surface code|hyperpage}{49}
-\indexentry{Ancilla qubit|hyperpage}{49}
-\indexentry{Stabiliser|hyperpage}{49}
-\indexentry{Threshold|hyperpage}{49}
-\indexentry{Encoding rate|hyperpage}{49}
-\indexentry{Colour code|hyperpage}{50}
-\indexentry{Transversal gate|hyperpage}{50}
-\indexentry{Connectedness, all-to-all|hyperpage}{50}
-\indexentry{Quantinuum|hyperpage}{50}
-\indexentry{Syndrome|hyperpage}{50}
-\indexentry{qLDPC code|hyperpage}{51}
-\indexentry{Distance, code|hyperpage}{51}
-\indexentry{Xu and colleagues|hyperpage}{51}
-\indexentry{Decoder|hyperpage}{51}
-\indexentry{Logical error rate|hyperpage}{51}
-\indexentry{Error budget|hyperpage}{51}
+\indexentry{Break-even|hyperpage}{37}
+\indexentry{Colour code|hyperpage}{38}
+\indexentry{Helios|hyperpage}{38}
+\indexentry{Transversal gate|hyperpage}{38}
+\indexentry{Connectedness, all-to-all|hyperpage}{38}
+\indexentry{Trapped ion|hyperpage}{38}
+\indexentry{Stabiliser|hyperpage}{39}
+\indexentry{Syndrome|hyperpage}{39}
+\indexentry{Logical error rate|hyperpage}{39}
+\indexentry{Logical gate|hyperpage}{39}
+\indexentry{Tesseract decoder|hyperpage}{40}
+\indexentry{Decoder|hyperpage}{40}
+\indexentry{Round-token transformer|hyperpage}{40}
+\indexentry{Ancilla qubit|hyperpage}{40}
+\indexentry{Frontier decoder|hyperpage}{40}
+\indexentry{Suppression factor|hyperpage}{40}
+\indexentry{Leakage|hyperpage}{41}
+\indexentry{Leakage reduction unit|hyperpage}{41}
+\indexentry{Ancilla measurement|hyperpage}{41}
+\indexentry{Willow|hyperpage}{43}
+\indexentry{Cycle time|hyperpage}{43}
+\indexentry{Surface code|hyperpage}{43}
+\indexentry{Trapped ion|hyperpage}{44}
+\indexentry{Leakage|hyperpage}{44}
+\indexentry{Helios|hyperpage}{44}
+\indexentry{Quantinuum|hyperpage}{44}
+\indexentry{Logical error rate|hyperpage}{44}
+\indexentry{Connectedness, all-to-all|hyperpage}{44}
+\indexentry{Colour code|hyperpage}{44}
+\indexentry{Transversal gate|hyperpage}{44}
+\indexentry{Neutral atom|hyperpage}{44}
+\indexentry{Bluvstein and colleagues|hyperpage}{45}
+\indexentry{Fault tolerance|hyperpage}{45}
+\indexentry{Ni and colleagues|hyperpage}{45}
+\indexentry{Bosonic code|hyperpage}{45}
+\indexentry{Break-even|hyperpage}{45}
+\indexentry{GKP code|hyperpage}{45}
+\indexentry{Cat code|hyperpage}{45}
+\indexentry{Distance, code|hyperpage}{46}
+\indexentry{Threshold|hyperpage}{46}
+\indexentry{Decoder|hyperpage}{47}
+\indexentry{Physical error rate|hyperpage}{47}
+\indexentry{Surface code|hyperpage}{48}
+\indexentry{Ancilla qubit|hyperpage}{48}
+\indexentry{Stabiliser|hyperpage}{48}
+\indexentry{Threshold|hyperpage}{48}
+\indexentry{Encoding rate|hyperpage}{48}
+\indexentry{Colour code|hyperpage}{49}
+\indexentry{Transversal gate|hyperpage}{49}
+\indexentry{Connectedness, all-to-all|hyperpage}{49}
+\indexentry{Quantinuum|hyperpage}{49}
+\indexentry{Syndrome|hyperpage}{49}
+\indexentry{qLDPC code|hyperpage}{50}
+\indexentry{Distance, code|hyperpage}{50}
+\indexentry{Xu and colleagues|hyperpage}{50}
+\indexentry{Decoder|hyperpage}{50}
+\indexentry{Logical error rate|hyperpage}{50}
+\indexentry{Error budget|hyperpage}{50}
 \indexentry{Neutral atom|hyperpage}{51}
-\indexentry{Bosonic code|hyperpage}{52}
-\indexentry{GKP code|hyperpage}{52}
-\indexentry{Cat code|hyperpage}{52}
-\indexentry{Break-even|hyperpage}{52}
+\indexentry{Bosonic code|hyperpage}{51}
+\indexentry{GKP code|hyperpage}{51}
+\indexentry{Cat code|hyperpage}{51}
+\indexentry{Break-even|hyperpage}{51}
 \indexentry{Li and colleagues|hyperpage}{52}
 \indexentry{Trapped ion|hyperpage}{52}
-\indexentry{Quantinuum|hyperpage}{54}
-\indexentry{Colour code|hyperpage}{54}
-\indexentry{Helios|hyperpage}{54}
-\indexentry{Willow|hyperpage}{54}
-\indexentry{Syndrome|hyperpage}{54}
-\indexentry{Tesseract decoder|hyperpage}{54}
-\indexentry{Trapped ion|hyperpage}{55}
-\indexentry{Surface code|hyperpage}{55}
-\indexentry{Distance, code|hyperpage}{55}
-\indexentry{Correlated error|hyperpage}{55}
-\indexentry{Scaling law|hyperpage}{55}
-\indexentry{Leakage|hyperpage}{55}
-\indexentry{Bluvstein and colleagues|hyperpage}{56}
-\indexentry{Autonomous error correction|hyperpage}{56}
-\indexentry{Ancilla qubit|hyperpage}{56}
-\indexentry{Bosonic code|hyperpage}{56}
-\indexentry{Break-even|hyperpage}{56}
-\indexentry{Transversal gate|hyperpage}{56}
-\indexentry{Fault tolerance|hyperpage}{56}
-\indexentry{Xu and colleagues|hyperpage}{56}
-\indexentry{Li and colleagues|hyperpage}{56}
-\indexentry{Threshold|hyperpage}{57}
-\indexentry{Suppression factor|hyperpage}{58}
-\indexentry{qLDPC code|hyperpage}{58}
+\indexentry{Quantinuum|hyperpage}{55}
+\indexentry{Colour code|hyperpage}{55}
+\indexentry{Helios|hyperpage}{55}
+\indexentry{Willow|hyperpage}{55}
+\indexentry{Syndrome|hyperpage}{55}
+\indexentry{Tesseract decoder|hyperpage}{55}
+\indexentry{Trapped ion|hyperpage}{56}
+\indexentry{Surface code|hyperpage}{56}
+\indexentry{Distance, code|hyperpage}{56}
+\indexentry{Correlated error|hyperpage}{56}
+\indexentry{Scaling law|hyperpage}{56}
+\indexentry{Leakage|hyperpage}{56}
+\indexentry{Bluvstein and colleagues|hyperpage}{57}
+\indexentry{Autonomous error correction|hyperpage}{57}
+\indexentry{Ancilla qubit|hyperpage}{57}
+\indexentry{Bosonic code|hyperpage}{57}
+\indexentry{Break-even|hyperpage}{57}
+\indexentry{Transversal gate|hyperpage}{57}
+\indexentry{Fault tolerance|hyperpage}{57}
+\indexentry{Xu and colleagues|hyperpage}{57}
+\indexentry{Li and colleagues|hyperpage}{57}
+\indexentry{Threshold|hyperpage}{59}
+\indexentry{Suppression factor|hyperpage}{59}
+\indexentry{qLDPC code|hyperpage}{59}
 \indexentry{Encoding rate|hyperpage}{61}
 \indexentry{Stabiliser|hyperpage}{61}
 \indexentry{Ancilla qubit|hyperpage}{61}
-\indexentry{Colour code|hyperpage}{61}
-\indexentry{Quantinuum|hyperpage}{61}
-\indexentry{Syndrome|hyperpage}{61}
+\indexentry{Colour code|hyperpage}{62}
+\indexentry{Quantinuum|hyperpage}{62}
+\indexentry{Syndrome|hyperpage}{62}
 \indexentry{Surface code|hyperpage}{62}
-\indexentry{Distance, code|hyperpage}{63}
-\indexentry{qLDPC code|hyperpage}{63}
-\indexentry{Xu and colleagues|hyperpage}{63}
-\indexentry{Fault tolerance|hyperpage}{64}
-\indexentry{Detection event|hyperpage}{64}
-\indexentry{Scaling law|hyperpage}{66}
-\indexentry{Logical error rate|hyperpage}{66}
-\indexentry{Threshold|hyperpage}{66}
-\indexentry{Physical error rate|hyperpage}{66}
-\indexentry{Surface code|hyperpage}{67}
-\indexentry{Quantinuum|hyperpage}{67}
-\indexentry{Trapped ion|hyperpage}{67}
-\indexentry{Colour code|hyperpage}{67}
-\indexentry{Fault tolerance|hyperpage}{67}
-\indexentry{Threshold|hyperpage}{69}
+\indexentry{Distance, code|hyperpage}{62}
+\indexentry{qLDPC code|hyperpage}{64}
+\indexentry{Xu and colleagues|hyperpage}{64}
+\indexentry{Fault tolerance|hyperpage}{65}
+\indexentry{Detection event|hyperpage}{65}
+\indexentry{Scaling law|hyperpage}{67}
+\indexentry{Logical error rate|hyperpage}{67}
+\indexentry{Threshold|hyperpage}{67}
+\indexentry{Physical error rate|hyperpage}{67}
+\indexentry{Surface code|hyperpage}{68}
+\indexentry{Quantinuum|hyperpage}{68}
+\indexentry{Trapped ion|hyperpage}{68}
+\indexentry{Colour code|hyperpage}{68}
+\indexentry{Syndrome|hyperpage}{68}
+\indexentry{Ancilla qubit|hyperpage}{68}
+\indexentry{Decoder|hyperpage}{68}
+\indexentry{Transversal gate|hyperpage}{69}
+\indexentry{Logical gate|hyperpage}{69}
 \indexentry{Fault tolerance|hyperpage}{69}
-\indexentry{Quantinuum|hyperpage}{70}
-\indexentry{Suppression factor|hyperpage}{71}
-\indexentry{Syndrome|hyperpage}{71}
-\indexentry{Logical gate|hyperpage}{72}
-\indexentry{Distance, code|hyperpage}{72}
-\indexentry{Logical error rate|hyperpage}{72}
-\indexentry{Decoder|hyperpage}{72}
+\indexentry{Threshold|hyperpage}{71}
+\indexentry{Fault tolerance|hyperpage}{71}
+\indexentry{Quantinuum|hyperpage}{72}
+\indexentry{Syndrome|hyperpage}{74}
+\indexentry{Logical gate|hyperpage}{74}
+\indexentry{Distance, code|hyperpage}{74}
 \indexentry{Logical error rate|hyperpage}{74}
-\indexentry{Colour code|hyperpage}{75}
-\indexentry{Surface code|hyperpage}{75}
-\indexentry{Quantinuum|hyperpage}{76}
-\indexentry{Suppression factor|hyperpage}{77}
-\indexentry{Scaling law|hyperpage}{77}
-\indexentry{Cycle time|hyperpage}{77}
-\indexentry{Syndrome|hyperpage}{77}
-\indexentry{Distillation|hyperpage}{78}
-\indexentry{Decoder|hyperpage}{78}
+\indexentry{Decoder|hyperpage}{74}
+\indexentry{Logical error rate|hyperpage}{76}
+\indexentry{Colour code|hyperpage}{77}
+\indexentry{Surface code|hyperpage}{78}
 \indexentry{Suppression factor|hyperpage}{79}
-\indexentry{Decoder|hyperpage}{79}
-\indexentry{Quantinuum|hyperpage}{79}
-\indexentry{Logical error rate|hyperpage}{79}
-\indexentry{Tesseract decoder|hyperpage}{79}
-\indexentry{Frontier decoder|hyperpage}{79}
-\indexentry{Minimum-weight perfect matching|hyperpage}{79}
+\indexentry{Scaling law|hyperpage}{79}
+\indexentry{Cycle time|hyperpage}{79}
 \indexentry{Syndrome|hyperpage}{79}
-\indexentry{Colour code|hyperpage}{79}
-\indexentry{Scaling law|hyperpage}{80}
-\indexentry{Threshold|hyperpage}{81}
-\indexentry{Trapped ion|hyperpage}{81}
-\indexentry{Distance, code|hyperpage}{83}
-\indexentry{Logical gate|hyperpage}{83}
-\indexentry{Magic state|hyperpage}{83}
-\indexentry{Logical error rate|hyperpage}{84}
-\indexentry{Quantinuum|hyperpage}{84}
-\indexentry{Fault tolerance|hyperpage}{84}
-\indexentry{Scaling law|hyperpage}{84}
-\indexentry{Syndrome|hyperpage}{84}
-\indexentry{Physical error rate|hyperpage}{84}
-\indexentry{Crosstalk|hyperpage}{84}
-\indexentry{Detection event|hyperpage}{84}
-\indexentry{Surface code|hyperpage}{85}
-\indexentry{Error budget|hyperpage}{85}
-\indexentry{Leakage|hyperpage}{85}
-\indexentry{Colour code|hyperpage}{85}
-\indexentry{Decoder|hyperpage}{86}
+\indexentry{Distillation|hyperpage}{80}
+\indexentry{Decoder|hyperpage}{80}
+\indexentry{Quantinuum|hyperpage}{80}
+\indexentry{Suppression factor|hyperpage}{81}
+\indexentry{Decoder|hyperpage}{81}
+\indexentry{Quantinuum|hyperpage}{81}
+\indexentry{Logical error rate|hyperpage}{81}
+\indexentry{Tesseract decoder|hyperpage}{81}
+\indexentry{Frontier decoder|hyperpage}{81}
+\indexentry{Minimum-weight perfect matching|hyperpage}{81}
+\indexentry{Syndrome|hyperpage}{81}
+\indexentry{Colour code|hyperpage}{82}
+\indexentry{Scaling law|hyperpage}{83}
+\indexentry{Threshold|hyperpage}{83}
+\indexentry{Trapped ion|hyperpage}{83}
+\indexentry{Distance, code|hyperpage}{85}
+\indexentry{Logical gate|hyperpage}{86}
+\indexentry{Magic state|hyperpage}{86}
+\indexentry{Logical error rate|hyperpage}{86}
+\indexentry{Quantinuum|hyperpage}{86}
+\indexentry{Fault tolerance|hyperpage}{86}
+\indexentry{Scaling law|hyperpage}{86}
+\indexentry{Syndrome|hyperpage}{86}
+\indexentry{Physical error rate|hyperpage}{86}
+\indexentry{Crosstalk|hyperpage}{86}
+\indexentry{Detection event|hyperpage}{87}
+\indexentry{Surface code|hyperpage}{87}
+\indexentry{Error budget|hyperpage}{87}
+\indexentry{Leakage|hyperpage}{87}
 \indexentry{Colour code|hyperpage}{87}
-\indexentry{Gross code|hyperpage}{88}
-\indexentry{Surface code|hyperpage}{88}
-\indexentry{Logical gate|hyperpage}{88}
-\indexentry{Fault tolerance|hyperpage}{93}
-\indexentry{Physical error rate|hyperpage}{93}
-\indexentry{Google Quantum AI|hyperpage}{93}
-\indexentry{Quantinuum|hyperpage}{93}
-\indexentry{Transversal gate|hyperpage}{93}
-\indexentry{qLDPC code|hyperpage}{93}
-\indexentry{Ancilla qubit|hyperpage}{93}
-\indexentry{Surface code|hyperpage}{93}
-\indexentry{Colour code|hyperpage}{93}
-\indexentry{Leakage|hyperpage}{94}
-\indexentry{Crosstalk|hyperpage}{94}
-\indexentry{Connectedness, all-to-all|hyperpage}{94}
-\indexentry{Minimum-weight perfect matching|hyperpage}{94}
-\indexentry{Threshold|hyperpage}{94}
-\indexentry{Utilities, of a code|hyperpage}{95}
-\indexentry{Decoder|hyperpage}{95}
-\indexentry{Neutral atom|hyperpage}{95}
-\indexentry{Encoding rate|hyperpage}{96}
-\indexentry{Quantum Benchmarking Initiative|hyperpage}{97}
+\indexentry{Decoder|hyperpage}{88}
+\indexentry{Colour code|hyperpage}{90}
+\indexentry{Gross code|hyperpage}{90}
+\indexentry{Surface code|hyperpage}{90}
+\indexentry{Logical gate|hyperpage}{90}
+\indexentry{Fault tolerance|hyperpage}{91}
+\indexentry{Logical error rate|hyperpage}{92}
+\indexentry{Suppression factor|hyperpage}{92}
+\indexentry{Fault tolerance|hyperpage}{95}
+\indexentry{Physical error rate|hyperpage}{95}
+\indexentry{Google Quantum AI|hyperpage}{95}
+\indexentry{Quantinuum|hyperpage}{95}
+\indexentry{Transversal gate|hyperpage}{95}
+\indexentry{qLDPC code|hyperpage}{95}
+\indexentry{Ancilla qubit|hyperpage}{95}
+\indexentry{Surface code|hyperpage}{96}
+\indexentry{Colour code|hyperpage}{96}
+\indexentry{Leakage|hyperpage}{96}
+\indexentry{Crosstalk|hyperpage}{96}
+\indexentry{Connectedness, all-to-all|hyperpage}{96}
+\indexentry{Minimum-weight perfect matching|hyperpage}{96}
+\indexentry{Threshold|hyperpage}{96}
 \indexentry{Utilities, of a code|hyperpage}{97}
-\indexentry{Fault tolerance|hyperpage}{97}
-\indexentry{Logical error rate|hyperpage}{98}
-\indexentry{Google Quantum AI|hyperpage}{99}
-\indexentry{Neutral atom|hyperpage}{99}
-\indexentry{Trapped ion|hyperpage}{99}
-\indexentry{Quantinuum|hyperpage}{99}
-\indexentry{Threshold|hyperpage}{99}
-\indexentry{Distance, code|hyperpage}{100}
-\indexentry{Quantinuum|hyperpage}{102}
-\indexentry{Logical error rate|hyperpage}{102}
-\indexentry{Logical gate|hyperpage}{102}
+\indexentry{Decoder|hyperpage}{98}
+\indexentry{Neutral atom|hyperpage}{98}
+\indexentry{Encoding rate|hyperpage}{98}
+\indexentry{Quantum Benchmarking Initiative|hyperpage}{99}
+\indexentry{Utilities, of a code|hyperpage}{99}
+\indexentry{Fault tolerance|hyperpage}{99}
+\indexentry{Google Quantum AI|hyperpage}{101}
+\indexentry{Neutral atom|hyperpage}{101}
+\indexentry{Trapped ion|hyperpage}{101}
+\indexentry{Quantinuum|hyperpage}{101}
+\indexentry{Threshold|hyperpage}{101}
+\indexentry{Logical error rate|hyperpage}{101}
 \indexentry{Distance, code|hyperpage}{102}
-\indexentry{Decoder|hyperpage}{103}
-\indexentry{Break-even|hyperpage}{103}
-\indexentry{Fault tolerance|hyperpage}{103}
-\indexentry{Syndrome|hyperpage}{104}
-\indexentry{Suppression factor|hyperpage}{104}
-\indexentry{Quantinuum|hyperpage}{106}
-\indexentry{Trapped ion|hyperpage}{107}
-\indexentry{Surface code|hyperpage}{108}
-\indexentry{Colour code|hyperpage}{108}
-\indexentry{Logical error rate|hyperpage}{108}
-\indexentry{Scaling law|hyperpage}{108}
-\indexentry{Decoder|hyperpage}{108}
-\indexentry{Error budget|hyperpage}{110}
-\indexentry{Logical error rate|hyperpage}{110}
-\indexentry{Syndrome|hyperpage}{110}
-\indexentry{Ancilla measurement|hyperpage}{110}
+\indexentry{Quantinuum|hyperpage}{104}
+\indexentry{Logical error rate|hyperpage}{104}
+\indexentry{Logical gate|hyperpage}{104}
+\indexentry{Distance, code|hyperpage}{104}
+\indexentry{Decoder|hyperpage}{105}
+\indexentry{Break-even|hyperpage}{105}
+\indexentry{Fault tolerance|hyperpage}{105}
+\indexentry{Syndrome|hyperpage}{106}
+\indexentry{Suppression factor|hyperpage}{107}
+\indexentry{Quantinuum|hyperpage}{108}
+\indexentry{Trapped ion|hyperpage}{109}
+\indexentry{Surface code|hyperpage}{110}
 \indexentry{Colour code|hyperpage}{110}
-\indexentry{Leakage|hyperpage}{111}
-\indexentry{Crosstalk|hyperpage}{111}
-\indexentry{Surface code|hyperpage}{111}
-\indexentry{Helios|hyperpage}{111}
-\indexentry{Logical gate|hyperpage}{111}
-\indexentry{Correlated error|hyperpage}{112}
-\indexentry{Quantinuum|hyperpage}{112}
-\indexentry{Logical error rate|hyperpage}{114}
-\indexentry{Colour code|hyperpage}{115}
-\indexentry{Leakage|hyperpage}{115}
-\indexentry{Fault tolerance|hyperpage}{115}
-\indexentry{Scaling law|hyperpage}{116}
-\indexentry{Quantinuum|hyperpage}{116}
-\indexentry{Break-even|hyperpage}{116}
-\indexentry{Decoder|hyperpage}{120}
-\indexentry{Syndrome|hyperpage}{120}
-\indexentry{Stabiliser|hyperpage}{120}
-\indexentry{Surface code|hyperpage}{120}
-\indexentry{Minimum-weight perfect matching|hyperpage}{120}
-\indexentry{Colour code|hyperpage}{120}
-\indexentry{Quantinuum|hyperpage}{120}
-\indexentry{Willow|hyperpage}{120}
-\indexentry{Helios|hyperpage}{120}
-\indexentry{Threshold|hyperpage}{121}
-\indexentry{Trapped ion|hyperpage}{121}
-\indexentry{Ancilla measurement|hyperpage}{121}
-\indexentry{Detection event|hyperpage}{121}
-\indexentry{Suppression factor|hyperpage}{121}
-\indexentry{Frontier decoder|hyperpage}{121}
-\indexentry{Convolutional neural network decoder|hyperpage}{121}
-\indexentry{Logical error rate|hyperpage}{121}
-\indexentry{Decoder|hyperpage}{125}
-\indexentry{Scaling law|hyperpage}{125}
-\indexentry{Repetition code|hyperpage}{125}
-\indexentry{Helios|hyperpage}{126}
-\indexentry{Crosstalk|hyperpage}{126}
-\indexentry{Surface code|hyperpage}{128}
-\indexentry{Colour code|hyperpage}{128}
-\indexentry{Distance, code|hyperpage}{128}
-\indexentry{Repetition code|hyperpage}{128}
-\indexentry{Ancilla qubit|hyperpage}{128}
-\indexentry{Neutral atom|hyperpage}{128}
-\indexentry{Decoder|hyperpage}{129}
-\indexentry{Logical error rate|hyperpage}{129}
+\indexentry{Logical error rate|hyperpage}{110}
+\indexentry{Scaling law|hyperpage}{110}
+\indexentry{Decoder|hyperpage}{111}
+\indexentry{Error budget|hyperpage}{112}
+\indexentry{Logical error rate|hyperpage}{112}
+\indexentry{Syndrome|hyperpage}{112}
+\indexentry{Ancilla measurement|hyperpage}{112}
+\indexentry{Colour code|hyperpage}{113}
+\indexentry{Leakage|hyperpage}{113}
+\indexentry{Crosstalk|hyperpage}{113}
+\indexentry{Surface code|hyperpage}{113}
+\indexentry{Helios|hyperpage}{114}
+\indexentry{Logical gate|hyperpage}{114}
+\indexentry{Correlated error|hyperpage}{114}
+\indexentry{Quantinuum|hyperpage}{115}
+\indexentry{Logical error rate|hyperpage}{116}
+\indexentry{Decoder|hyperpage}{117}
+\indexentry{Suppression factor|hyperpage}{117}
+\indexentry{Syndrome|hyperpage}{117}
+\indexentry{Colour code|hyperpage}{117}
+\indexentry{Leakage|hyperpage}{118}
+\indexentry{Fault tolerance|hyperpage}{118}
+\indexentry{Scaling law|hyperpage}{119}
+\indexentry{Quantinuum|hyperpage}{119}
+\indexentry{Break-even|hyperpage}{119}
+\indexentry{Decoder|hyperpage}{121}
+\indexentry{Syndrome|hyperpage}{121}
+\indexentry{Stabiliser|hyperpage}{121}
+\indexentry{Surface code|hyperpage}{121}
+\indexentry{Minimum-weight perfect matching|hyperpage}{121}
+\indexentry{Colour code|hyperpage}{121}
+\indexentry{Quantinuum|hyperpage}{121}
+\indexentry{Willow|hyperpage}{122}
+\indexentry{Helios|hyperpage}{122}
+\indexentry{Threshold|hyperpage}{122}
+\indexentry{Trapped ion|hyperpage}{122}
+\indexentry{Ancilla measurement|hyperpage}{122}
+\indexentry{Detection event|hyperpage}{122}
+\indexentry{Suppression factor|hyperpage}{123}
+\indexentry{Frontier decoder|hyperpage}{123}
+\indexentry{Convolutional neural network decoder|hyperpage}{123}
+\indexentry{Logical error rate|hyperpage}{123}
+\indexentry{Physical error rate|hyperpage}{125}
+\indexentry{Decoder|hyperpage}{127}
+\indexentry{Scaling law|hyperpage}{127}
+\indexentry{Leakage|hyperpage}{127}
+\indexentry{Quantinuum|hyperpage}{127}
+\indexentry{Logical error rate|hyperpage}{127}
 \indexentry{Crosstalk|hyperpage}{129}
-\indexentry{Leakage|hyperpage}{129}
-\indexentry{Quantinuum|hyperpage}{130}
-\indexentry{Error budget|hyperpage}{130}
-\indexentry{Detection event|hyperpage}{130}
-\indexentry{Physical error rate|hyperpage}{131}
-\indexentry{Fault tolerance|hyperpage}{132}
-\indexentry{Suppression factor|hyperpage}{132}
-\indexentry{Threshold|hyperpage}{132}
-\indexentry{Surface code|hyperpage}{132}
-\indexentry{Bosonic code|hyperpage}{132}
-\indexentry{Trapped ion|hyperpage}{132}
-\indexentry{Distance, code|hyperpage}{133}
+\indexentry{Surface code|hyperpage}{131}
+\indexentry{Colour code|hyperpage}{131}
+\indexentry{Distance, code|hyperpage}{131}
+\indexentry{Repetition code|hyperpage}{131}
+\indexentry{Ancilla qubit|hyperpage}{131}
+\indexentry{Neutral atom|hyperpage}{131}
+\indexentry{Decoder|hyperpage}{132}
+\indexentry{Logical error rate|hyperpage}{132}
+\indexentry{Crosstalk|hyperpage}{132}
+\indexentry{Leakage|hyperpage}{132}
+\indexentry{Quantinuum|hyperpage}{133}
 \indexentry{Error budget|hyperpage}{133}
-\indexentry{Decoder|hyperpage}{133}
-\indexentry{Logical gate|hyperpage}{133}
-\indexentry{Physical error rate|hyperpage}{133}
-\indexentry{Leakage|hyperpage}{133}
-\indexentry{Encoding rate|hyperpage}{133}
-\indexentry{Break-even|hyperpage}{135}
+\indexentry{Detection event|hyperpage}{133}
+\indexentry{Physical error rate|hyperpage}{134}
+\indexentry{Fault tolerance|hyperpage}{135}
+\indexentry{Suppression factor|hyperpage}{135}
+\indexentry{Threshold|hyperpage}{135}
+\indexentry{Surface code|hyperpage}{135}
+\indexentry{Bosonic code|hyperpage}{135}
+\indexentry{Trapped ion|hyperpage}{135}
+\indexentry{Distance, code|hyperpage}{136}
+\indexentry{Error budget|hyperpage}{136}
+\indexentry{Decoder|hyperpage}{136}
+\indexentry{Logical error rate|hyperpage}{136}
+\indexentry{Scaling law|hyperpage}{136}
+\indexentry{Colour code|hyperpage}{136}
+\indexentry{Syndrome|hyperpage}{136}
+\indexentry{Distillation|hyperpage}{136}
+\indexentry{Logical gate|hyperpage}{137}
+\indexentry{Physical error rate|hyperpage}{137}
+\indexentry{Leakage|hyperpage}{137}
+\indexentry{Encoding rate|hyperpage}{137}
+\indexentry{Break-even|hyperpage}{139}

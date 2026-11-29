@@ -1,211 +1,220 @@
 \begin{theindex}
 
   \item Ancilla measurement, \hyperpage{7}, \hyperpage{16}, 
-		\hyperpage{26}, \hyperpage{42}, \hyperpage{110}, 
-		\hyperpage{121}
-  \item Ancilla qubit, \hyperpage{4}, \hyperpage{13}, \hyperpage{41}, 
-		\hyperpage{49}, \hyperpage{56}, \hyperpage{61}, 
-		\hyperpage{93}, \hyperpage{128}
-  \item Autonomous error correction, \hyperpage{56}
+		\hyperpage{26}, \hyperpage{41}, \hyperpage{112}, 
+		\hyperpage{122}
+  \item Ancilla qubit, \hyperpage{4}, \hyperpage{13}, \hyperpage{40}, 
+		\hyperpage{48}, \hyperpage{57}, \hyperpage{61}, 
+		\hyperpage{68}, \hyperpage{95}, \hyperpage{131}
+  \item Autonomous error correction, \hyperpage{57}
 
   \indexspace
 
   \item Bell state, \hyperpage{8}
-  \item Bluvstein and colleagues, \hyperpage{46}, \hyperpage{56}
-  \item Bosonic code, \hyperpage{46}, \hyperpage{52}, \hyperpage{56}, 
-		\hyperpage{132}
-  \item Break-even, \hyperpage{3}, \hyperpage{25}, \hyperpage{38}, 
-		\hyperpage{46}, \hyperpage{52}, \hyperpage{56}, 
-		\hyperpage{103}, \hyperpage{116}, \hyperpage{135}
+  \item Bluvstein and colleagues, \hyperpage{45}, \hyperpage{57}
+  \item Bosonic code, \hyperpage{45}, \hyperpage{51}, \hyperpage{57}, 
+		\hyperpage{135}
+  \item Break-even, \hyperpage{3}, \hyperpage{25}, \hyperpage{31}, 
+		\hyperpage{37}, \hyperpage{45}, \hyperpage{51}, 
+		\hyperpage{57}, \hyperpage{105}, \hyperpage{119}, 
+		\hyperpage{139}
 
   \indexspace
 
-  \item Cat code, \hyperpage{46}, \hyperpage{52}
+  \item Cat code, \hyperpage{45}, \hyperpage{51}
   \item Colour code, \hyperpage{3}, \hyperpage{14}, \hyperpage{33}, 
-		\hyperpage{36}, \hyperpage{39}, \hyperpage{45}, 
-		\hyperpage{50}, \hyperpage{54}, \hyperpage{61}, 
-		\hyperpage{67}, \hyperpage{75}, \hyperpage{79}, 
-		\hyperpage{85}, \hyperpage{87}, \hyperpage{93}, 
-		\hyperpage{108}, \hyperpage{110}, \hyperpage{115}, 
-		\hyperpage{120}, \hyperpage{128}
-  \item Connectedness, all-to-all, \hyperpage{39}, \hyperpage{45}, 
-		\hyperpage{50}, \hyperpage{94}
+		\hyperpage{35}, \hyperpage{38}, \hyperpage{44}, 
+		\hyperpage{49}, \hyperpage{55}, \hyperpage{62}, 
+		\hyperpage{68}, \hyperpage{77}, \hyperpage{82}, 
+		\hyperpage{87}, \hyperpage{90}, \hyperpage{96}, 
+		\hyperpage{110}, \hyperpage{113}, \hyperpage{117}, 
+		\hyperpage{121}, \hyperpage{131}, \hyperpage{136}
+  \item Connectedness, all-to-all, \hyperpage{38}, \hyperpage{44}, 
+		\hyperpage{49}, \hyperpage{96}
   \item Convolutional neural network decoder, \hyperpage{27}, 
-		\hyperpage{121}
-  \item Correlated error, \hyperpage{22}, \hyperpage{37}, 
-		\hyperpage{55}, \hyperpage{112}
-  \item Crosstalk, \hyperpage{84}, \hyperpage{94}, \hyperpage{111}, 
-		\hyperpage{126}, \hyperpage{129}
-  \item Cycle time, \hyperpage{25}, \hyperpage{36}, \hyperpage{44}, 
-		\hyperpage{77}
-  \item Cycle, of error correction, \hyperpage{3}, \hyperpage{36}
+		\hyperpage{123}
+  \item Correlated error, \hyperpage{22}, \hyperpage{36}, 
+		\hyperpage{56}, \hyperpage{114}
+  \item Crosstalk, \hyperpage{86}, \hyperpage{96}, \hyperpage{113}, 
+		\hyperpage{129}, \hyperpage{132}
+  \item Cycle time, \hyperpage{25}, \hyperpage{35}, \hyperpage{43}, 
+		\hyperpage{79}
+  \item Cycle, of error correction, \hyperpage{3}, \hyperpage{35}
 
   \indexspace
 
   \item Decoder, \hyperpage{5}, \hyperpage{14}, \hyperpage{19}, 
-		\hyperpage{25}, \hyperpage{35}, \hyperpage{41}, 
-		\hyperpage{48}, \hyperpage{51}, \hyperpage{72}, 
-		\hyperpage{78, 79}, \hyperpage{86}, \hyperpage{95}, 
-		\hyperpage{103}, \hyperpage{108}, \hyperpage{120}, 
-		\hyperpage{125}, \hyperpage{129}, \hyperpage{133}
+		\hyperpage{25}, \hyperpage{31}, \hyperpage{34}, 
+		\hyperpage{40}, \hyperpage{47}, \hyperpage{50}, 
+		\hyperpage{68}, \hyperpage{74}, \hyperpage{80, 81}, 
+		\hyperpage{88}, \hyperpage{98}, \hyperpage{105}, 
+		\hyperpage{111}, \hyperpage{117}, \hyperpage{121}, 
+		\hyperpage{127}, \hyperpage{132}, \hyperpage{136}
   \item Dennis, Kitaev, Landahl and Preskill, \hyperpage{20}
-  \item Detection event, \hyperpage{22}, \hyperpage{36}, \hyperpage{64}, 
-		\hyperpage{84}, \hyperpage{121}, \hyperpage{130}
+  \item Detection event, \hyperpage{22}, \hyperpage{35}, \hyperpage{65}, 
+		\hyperpage{87}, \hyperpage{122}, \hyperpage{133}
   \item Distance, code, \hyperpage{2}, \hyperpage{8}, \hyperpage{14}, 
-		\hyperpage{18}, \hyperpage{27}, \hyperpage{33}, 
-		\hyperpage{36}, \hyperpage{47}, \hyperpage{51}, 
-		\hyperpage{55}, \hyperpage{63}, \hyperpage{72}, 
-		\hyperpage{83}, \hyperpage{100}, \hyperpage{102}, 
-		\hyperpage{128}, \hyperpage{133}
-  \item Distillation, \hyperpage{78}
+		\hyperpage{18}, \hyperpage{27}, \hyperpage{32}, 
+		\hyperpage{35}, \hyperpage{46}, \hyperpage{50}, 
+		\hyperpage{56}, \hyperpage{62}, \hyperpage{74}, 
+		\hyperpage{85}, \hyperpage{102}, \hyperpage{104}, 
+		\hyperpage{131}, \hyperpage{136}
+  \item Distillation, \hyperpage{80}, \hyperpage{136}
 
   \indexspace
 
-  \item Encoding rate, \hyperpage{6}, \hyperpage{27}, \hyperpage{49}, 
-		\hyperpage{61}, \hyperpage{96}, \hyperpage{133}
-  \item Error budget, \hyperpage{6}, \hyperpage{21}, \hyperpage{51}, 
-		\hyperpage{85}, \hyperpage{110}, \hyperpage{130}, 
-		\hyperpage{133}
+  \item Encoding rate, \hyperpage{6}, \hyperpage{27}, \hyperpage{48}, 
+		\hyperpage{61}, \hyperpage{98}, \hyperpage{137}
+  \item Error budget, \hyperpage{6}, \hyperpage{22}, \hyperpage{50}, 
+		\hyperpage{87}, \hyperpage{112}, \hyperpage{133}, 
+		\hyperpage{136}
 
   \indexspace
 
-  \item Fault tolerance, \hyperpage{33}, \hyperpage{46}, \hyperpage{56}, 
-		\hyperpage{64}, \hyperpage{67}, \hyperpage{69}, 
-		\hyperpage{84}, \hyperpage{93}, \hyperpage{97}, 
-		\hyperpage{103}, \hyperpage{115}, \hyperpage{132}
+  \item Fault tolerance, \hyperpage{33}, \hyperpage{45}, \hyperpage{57}, 
+		\hyperpage{65}, \hyperpage{69}, \hyperpage{71}, 
+		\hyperpage{86}, \hyperpage{91}, \hyperpage{95}, 
+		\hyperpage{99}, \hyperpage{105}, \hyperpage{118}, 
+		\hyperpage{135}
   \item Fowler, Mariantoni, Martinis and Cleland, \hyperpage{19}
-  \item Frontier decoder, \hyperpage{41}, \hyperpage{79}, 
-		\hyperpage{121}
+  \item Frontier decoder, \hyperpage{40}, \hyperpage{81}, 
+		\hyperpage{123}
 
   \indexspace
 
-  \item GKP code, \hyperpage{46}, \hyperpage{52}
-  \item Google Quantum AI, \hyperpage{35}, \hyperpage{93}, 
-		\hyperpage{99}
-  \item Gross code, \hyperpage{88}
+  \item GKP code, \hyperpage{45}, \hyperpage{51}
+  \item Google Quantum AI, \hyperpage{34}, \hyperpage{95}, 
+		\hyperpage{101}
+  \item Gross code, \hyperpage{90}
 
   \indexspace
 
-  \item Helios, \hyperpage{3}, \hyperpage{39}, \hyperpage{45}, 
-		\hyperpage{54}, \hyperpage{111}, \hyperpage{120}, 
-		\hyperpage{126}
+  \item Helios, \hyperpage{3}, \hyperpage{38}, \hyperpage{44}, 
+		\hyperpage{55}, \hyperpage{114}, \hyperpage{122}
 
   \indexspace
 
-  \item Leakage, \hyperpage{16}, \hyperpage{22}, \hyperpage{35}, 
-		\hyperpage{42}, \hyperpage{45}, \hyperpage{55}, 
-		\hyperpage{85}, \hyperpage{94}, \hyperpage{111}, 
-		\hyperpage{115}, \hyperpage{129}, \hyperpage{133}
-  \item Leakage reduction unit, \hyperpage{42}
-  \item Li and colleagues, \hyperpage{52}, \hyperpage{56}
+  \item Leakage, \hyperpage{16}, \hyperpage{22}, \hyperpage{34}, 
+		\hyperpage{41}, \hyperpage{44}, \hyperpage{56}, 
+		\hyperpage{87}, \hyperpage{96}, \hyperpage{113}, 
+		\hyperpage{118}, \hyperpage{127}, \hyperpage{132}, 
+		\hyperpage{137}
+  \item Leakage reduction unit, \hyperpage{41}
+  \item Li and colleagues, \hyperpage{52}, \hyperpage{57}
   \item Logical error rate, \hyperpage{2}, \hyperpage{18}, 
-		\hyperpage{26}, \hyperpage{33}, \hyperpage{40}, 
-		\hyperpage{45}, \hyperpage{51}, \hyperpage{66}, 
-		\hyperpage{72}, \hyperpage{74}, \hyperpage{79}, 
-		\hyperpage{84}, \hyperpage{98}, \hyperpage{102}, 
-		\hyperpage{108}, \hyperpage{110}, \hyperpage{114}, 
-		\hyperpage{121}, \hyperpage{129}
-  \item Logical gate, \hyperpage{4}, \hyperpage{33}, \hyperpage{40}, 
-		\hyperpage{72}, \hyperpage{83}, \hyperpage{88}, 
-		\hyperpage{102}, \hyperpage{111}, \hyperpage{133}
+		\hyperpage{26}, \hyperpage{31}, \hyperpage{39}, 
+		\hyperpage{44}, \hyperpage{50}, \hyperpage{67}, 
+		\hyperpage{74}, \hyperpage{76}, \hyperpage{81}, 
+		\hyperpage{86}, \hyperpage{92}, \hyperpage{101}, 
+		\hyperpage{104}, \hyperpage{110}, \hyperpage{112}, 
+		\hyperpage{116}, \hyperpage{123}, \hyperpage{127}, 
+		\hyperpage{132}, \hyperpage{136}
+  \item Logical gate, \hyperpage{4}, \hyperpage{33}, \hyperpage{39}, 
+		\hyperpage{69}, \hyperpage{74}, \hyperpage{86}, 
+		\hyperpage{90}, \hyperpage{104}, \hyperpage{114}, 
+		\hyperpage{137}
   \item logical qubit, \hyperpage{2}
 
   \indexspace
 
-  \item Magic state, \hyperpage{83}
+  \item Magic state, \hyperpage{86}
   \item Measurement, non-destructive, \hyperpage{13}
-  \item Minimum-weight perfect matching, \hyperpage{79}, \hyperpage{94}, 
-		\hyperpage{120}
+  \item Minimum-weight perfect matching, \hyperpage{81}, \hyperpage{96}, 
+		\hyperpage{121}
 
   \indexspace
 
-  \item Neutral atom, \hyperpage{45}, \hyperpage{51}, \hyperpage{95}, 
-		\hyperpage{99}, \hyperpage{128}
-  \item Ni and colleagues, \hyperpage{46}
+  \item Neutral atom, \hyperpage{44}, \hyperpage{51}, \hyperpage{98}, 
+		\hyperpage{101}, \hyperpage{131}
+  \item Ni and colleagues, \hyperpage{45}
 
   \indexspace
 
   \item Pauli error, \hyperpage{14}
   \item Physical error rate, \hyperpage{15}, \hyperpage{18}, 
-		\hyperpage{48}, \hyperpage{66}, \hyperpage{84}, 
-		\hyperpage{93}, \hyperpage{131}, \hyperpage{133}
+		\hyperpage{31}, \hyperpage{47}, \hyperpage{67}, 
+		\hyperpage{86}, \hyperpage{95}, \hyperpage{125}, 
+		\hyperpage{134}, \hyperpage{137}
 
   \indexspace
 
-  \item qLDPC code, \hyperpage{51}, \hyperpage{58}, \hyperpage{63}, 
-		\hyperpage{93}
+  \item qLDPC code, \hyperpage{50}, \hyperpage{59}, \hyperpage{64}, 
+		\hyperpage{95}
   \item Quantinuum, \hyperpage{3}, \hyperpage{16}, \hyperpage{21}, 
-		\hyperpage{26}, \hyperpage{33}, \hyperpage{36}, 
-		\hyperpage{45}, \hyperpage{50}, \hyperpage{54}, 
-		\hyperpage{61}, \hyperpage{67}, \hyperpage{70}, 
-		\hyperpage{76}, \hyperpage{79}, \hyperpage{84}, 
-		\hyperpage{93}, \hyperpage{99}, \hyperpage{102}, 
-		\hyperpage{106}, \hyperpage{112}, \hyperpage{116}, 
-		\hyperpage{120}, \hyperpage{130}
-  \item Quantum Benchmarking Initiative, \hyperpage{97}
+		\hyperpage{26}, \hyperpage{33}, \hyperpage{35}, 
+		\hyperpage{44}, \hyperpage{49}, \hyperpage{55}, 
+		\hyperpage{62}, \hyperpage{68}, \hyperpage{72}, 
+		\hyperpage{80, 81}, \hyperpage{86}, \hyperpage{95}, 
+		\hyperpage{101}, \hyperpage{104}, \hyperpage{108}, 
+		\hyperpage{115}, \hyperpage{119}, \hyperpage{121}, 
+		\hyperpage{127}, \hyperpage{133}
+  \item Quantum Benchmarking Initiative, \hyperpage{99}
 
   \indexspace
 
   \item Repetition code, \hyperpage{9}, \hyperpage{13}, \hyperpage{36}, 
-		\hyperpage{125}, \hyperpage{128}
-  \item Round-token transformer, \hyperpage{27}, \hyperpage{41}
+		\hyperpage{131}
+  \item Round-token transformer, \hyperpage{27}, \hyperpage{40}
 
   \indexspace
 
-  \item Scaling law, \hyperpage{16}, \hyperpage{18}, \hyperpage{37}, 
-		\hyperpage{55}, \hyperpage{66}, \hyperpage{77}, 
-		\hyperpage{80}, \hyperpage{84}, \hyperpage{108}, 
-		\hyperpage{116}, \hyperpage{125}
+  \item Scaling law, \hyperpage{16}, \hyperpage{18}, \hyperpage{36}, 
+		\hyperpage{56}, \hyperpage{67}, \hyperpage{79}, 
+		\hyperpage{83}, \hyperpage{86}, \hyperpage{110}, 
+		\hyperpage{119}, \hyperpage{127}, \hyperpage{136}
   \item Shor code, \hyperpage{11}, \hyperpage{14}
   \item Stabiliser, \hyperpage{7, 8}, \hyperpage{13}, \hyperpage{20}, 
-		\hyperpage{26}, \hyperpage{40}, \hyperpage{49}, 
-		\hyperpage{61}, \hyperpage{120}
+		\hyperpage{26}, \hyperpage{39}, \hyperpage{48}, 
+		\hyperpage{61}, \hyperpage{121}
   \item Suppression factor, \hyperpage{3}, \hyperpage{29}, 
-		\hyperpage{36}, \hyperpage{41}, \hyperpage{58}, 
-		\hyperpage{71}, \hyperpage{77}, \hyperpage{79}, 
-		\hyperpage{104}, \hyperpage{121}, \hyperpage{132}
+		\hyperpage{35}, \hyperpage{40}, \hyperpage{59}, 
+		\hyperpage{79}, \hyperpage{81}, \hyperpage{92}, 
+		\hyperpage{107}, \hyperpage{117}, \hyperpage{123}, 
+		\hyperpage{135}
   \item Surface code, \hyperpage{3}, \hyperpage{16}, \hyperpage{19}, 
-		\hyperpage{27}, \hyperpage{33}, \hyperpage{35}, 
-		\hyperpage{44}, \hyperpage{49}, \hyperpage{55}, 
-		\hyperpage{62}, \hyperpage{67}, \hyperpage{75}, 
-		\hyperpage{85}, \hyperpage{88}, \hyperpage{93}, 
-		\hyperpage{108}, \hyperpage{111}, \hyperpage{120}, 
-		\hyperpage{128}, \hyperpage{132}
+		\hyperpage{27}, \hyperpage{33, 34}, \hyperpage{43}, 
+		\hyperpage{48}, \hyperpage{56}, \hyperpage{62}, 
+		\hyperpage{68}, \hyperpage{78}, \hyperpage{87}, 
+		\hyperpage{90}, \hyperpage{96}, \hyperpage{110}, 
+		\hyperpage{113}, \hyperpage{121}, \hyperpage{131}, 
+		\hyperpage{135}
   \item Syndrome, \hyperpage{3}, \hyperpage{9}, \hyperpage{13}, 
 		\hyperpage{19}, \hyperpage{25}, \hyperpage{37}, 
-		\hyperpage{40}, \hyperpage{50}, \hyperpage{54}, 
-		\hyperpage{61}, \hyperpage{71}, \hyperpage{77}, 
-		\hyperpage{79}, \hyperpage{84}, \hyperpage{104}, 
-		\hyperpage{110}, \hyperpage{120}
+		\hyperpage{39}, \hyperpage{49}, \hyperpage{55}, 
+		\hyperpage{62}, \hyperpage{68}, \hyperpage{74}, 
+		\hyperpage{79}, \hyperpage{81}, \hyperpage{86}, 
+		\hyperpage{106}, \hyperpage{112}, \hyperpage{117}, 
+		\hyperpage{121}, \hyperpage{136}
 
   \indexspace
 
-  \item Tesseract decoder, \hyperpage{27}, \hyperpage{41}, 
-		\hyperpage{54}, \hyperpage{79}
-  \item Threshold, \hyperpage{15}, \hyperpage{18}, \hyperpage{32}, 
-		\hyperpage{47}, \hyperpage{49}, \hyperpage{58}, 
-		\hyperpage{66}, \hyperpage{69}, \hyperpage{81}, 
-		\hyperpage{94}, \hyperpage{99}, \hyperpage{121}, 
-		\hyperpage{132}
-  \item Transversal gate, \hyperpage{39}, \hyperpage{45}, 
-		\hyperpage{50}, \hyperpage{56}, \hyperpage{93}
-  \item Trapped ion, \hyperpage{33}, \hyperpage{39}, \hyperpage{45}, 
-		\hyperpage{52}, \hyperpage{55}, \hyperpage{67}, 
-		\hyperpage{81}, \hyperpage{99}, \hyperpage{107}, 
-		\hyperpage{121}, \hyperpage{132}
+  \item Tesseract decoder, \hyperpage{27}, \hyperpage{40}, 
+		\hyperpage{55}, \hyperpage{81}
+  \item Threshold, \hyperpage{15}, \hyperpage{18}, \hyperpage{31}, 
+		\hyperpage{46}, \hyperpage{48}, \hyperpage{59}, 
+		\hyperpage{67}, \hyperpage{71}, \hyperpage{83}, 
+		\hyperpage{96}, \hyperpage{101}, \hyperpage{122}, 
+		\hyperpage{135}
+  \item Transversal gate, \hyperpage{38}, \hyperpage{44}, 
+		\hyperpage{49}, \hyperpage{57}, \hyperpage{69}, 
+		\hyperpage{95}
+  \item Trapped ion, \hyperpage{33}, \hyperpage{38}, \hyperpage{44}, 
+		\hyperpage{52}, \hyperpage{56}, \hyperpage{68}, 
+		\hyperpage{83}, \hyperpage{101}, \hyperpage{109}, 
+		\hyperpage{122}, \hyperpage{135}
 
   \indexspace
 
-  \item Utilities, of a code, \hyperpage{95}, \hyperpage{97}
+  \item Utilities, of a code, \hyperpage{97}, \hyperpage{99}
 
   \indexspace
 
-  \item Willow, \hyperpage{35}, \hyperpage{44}, \hyperpage{54}, 
-		\hyperpage{120}
+  \item Willow, \hyperpage{34}, \hyperpage{43}, \hyperpage{55}, 
+		\hyperpage{122}
 
   \indexspace
 
-  \item Xu and colleagues, \hyperpage{51}, \hyperpage{56}, 
-		\hyperpage{63}
+  \item Xu and colleagues, \hyperpage{50}, \hyperpage{57}, 
+		\hyperpage{64}
 
 \end{theindex}

@@ -9,22 +9,26 @@
 
 In a well-made scientific paper, the thing that decides whether a
 headline is true is almost never in the abstract. It is in the
-supplementary material, in the error budget\idx{Error budget} figure, in the sentence
+supplementary material, in the error budget\idx{Error budget}
+figure, in the sentence
 that says what was excluded. This chapter is a reading guide to those
 places, using the two papers of this book as the worked examples.
 
 \section{Place one: the normalisation sentence}
 
-In arXiv:2610.24077, the LER\idx{Logical error rate} definition is in the methods section, not
+In arXiv:2610.24077, the LER\idx{Logical error rate}
+definition is in the methods section, not
 the abstract:
 
 \begin{quote}
 Here we estimate LER from a single $r = 20$ point instead, using
 $\mathrm{LER} = \frac{n_F/n}{r + 1/2}$, with $n_F$ and $n$ denoting the
 total number of failures and total number of shots (summed over all
-bases) respectively, and $r = 20$ denoting the number of syndrome\idx{Syndrome}
+bases) respectively, and $r = 20$ denoting the
+number of syndrome\idx{Syndrome}
 extraction cycles. The factor of $1/2$ accounts for the logical state
-preparation error, as it is essentially half of a syndrome extraction\idx{Ancilla measurement}
+preparation error, as it is essentially half
+of a syndrome extraction\idx{Ancilla measurement}
 cycle.
 \end{quote}
 
@@ -36,7 +40,8 @@ meaningless without the convention.
 
 \section{Place two: the code parameters sentence}
 
-Also in the methods: the triangular colour code\idx{Colour code}'s parameters are
+Also in the methods: the triangular colour code\idx{Colour code}'s
+parameters are
 $\left[(3d^{2}+1)/4,\;1,\;d\right]$, and the syndrome extraction is
 SWAP-superdense. From those two facts the entire cost law
 $(3d^{2}-1)/2$ follows, and with it the number $2{,}053$ that the whole
@@ -57,13 +62,15 @@ different denominator from the paper --- and the paper is right.
 
 Google's paper has a figure that decomposes $1/\Lambda$ into
 contributions from the physical error sources: CZ error, readout error,
-data qubit idle, leakage\idx{Leakage}, crosstalk\idx{Crosstalk}, and so on. It is the single most
+data qubit idle, leakage\idx{Leakage}, crosstalk\idx{Crosstalk},
+and so on. It is the single most
 informative figure in the paper, because it says which of the hardware's
 problems is currently the binding constraint.
 
 It shows that data qubit idle contributes about 20\% of $1/\Lambda$,
 with leakage and crosstalk contributing substantially more. In other
-words, Google's surface code\idx{Surface code} is not currently limited by its two-qubit
+words, Google's surface code\idx{Surface code}
+is not currently limited by its two-qubit
 gate fidelity; it is limited by the idle errors and the leakage that
 accompany them.
 
@@ -77,14 +84,17 @@ Both papers have sentences that limit their own claims, and both are
 easy to miss.
 
 arXiv:2610.24077 notes that the $d=7$ two-qubit randomised-benchmarking
-circuits require more qubits than are available on Helios\idx{Helios}-1, and were
+circuits require more qubits than are available
+on Helios\idx{Helios}-1, and were
 therefore run on the emulator. The Clifford benchmarks that produce the
-$7\times10^{-5}$ logical gate\idx{Logical gate} error at $d=5$ are hardware results; the
+$7\times10^{-5}$ logical gate\idx{Logical gate}
+error at $d=5$ are hardware results; the
 ones at $d=7$ are not. The gap between the two is not the distance
 scaling of the gate error, because the $d=7$ number is not a measurement.
 
 arXiv:2408.13687 notes that its repetition-code experiments to distance
-29 were not limited by the code but by correlated error\idx{Correlated error} events occurring
+29 were not limited by the code but by correlated
+error\idx{Correlated error} events occurring
 about once an hour, and it reports the detection probabilities for each
 distance rather than only the fitted $\Lambda$.
 
@@ -114,7 +124,8 @@ every case, whether a milestone means what the announcement says.
 \item The deciding facts live in the methods, not the abstracts: the
 normalisation convention, the code parameters, the error budget, and the
 exceptions.
-\item The Quantinuum\idx{Quantinuum} normalisation and the colour code's cost law are
+\item The Quantinuum\idx{Quantinuum} normalisation
+and the colour code's cost law are
 both methods-section sentences, and the whole of Part~III rests on
 them.
 \item Google's error budget shows the binding constraint is idle error

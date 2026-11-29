@@ -7,7 +7,8 @@
 
 \thispagestyle{opener}
 
-The 2024 Google Quantum AI\idx{Google Quantum AI} result is the anchor of the modern field, and
+The 2024 Google Quantum AI\idx{Google Quantum AI}
+result is the anchor of the modern field, and
 it is also the result that most people think of when they think of
 ``quantum error correction''. It is worth reading carefully, because it
 contains both the record that the 2026 announcements are measured
@@ -16,15 +17,18 @@ months.
 
 \section{The experiment}
 
-The paper is \emph{Quantum error correction below the surface code\idx{Surface code}
+The paper is
+\emph{Quantum error correction below the surface code\idx{Surface code}
 threshold}, posted on arXiv as arXiv:2408.13687 on 24 August 2024 and
 published in \emph{Nature} \textbf{638}, 920--926 on 9 December 2024.
-The device is Willow\idx{Willow}, a 105-qubit superconducting processor; the code is
+The device is Willow\idx{Willow}, a 105-qubit
+superconducting processor; the code is
 the ZXXZ surface code, a planar variant.
 
 Two memories are reported. The larger is a distance-seven code: the paper
 describes it as comprising \emph{49 data qubits, 48 measure qubits, and
-4 additional leakage\idx{Leakage} removal qubits}, which is 101 of Willow's 105
+4 additional leakage\idx{Leakage} removal
+qubits}, which is 101 of Willow's 105
 qubits. The smaller is a distance-five code on a 72-qubit processor, run
 with a real-time decoder\idx{Decoder}.
 
@@ -34,14 +38,15 @@ the distance as ``indicating $2d^{2}-1$ physical qubits per logical
 qubit'', and $2\times7^{2}-1 = 97$ is exactly $49+48$. The four extra
 qubits are for leakage removal, not for the code. So the denominator for
 this record is 97 physical qubits per logical qubit --- the cheapest
-quotient in the field is 73, from the colour code\idx{Colour code}, but the best-known
+quotient in the field is 73, from the colour
+code\idx{Colour code}, but the best-known
 \emph{memory} result is this one.
 \end{deeper}
 
 \section{The numbers}
 
 \begin{center}
-\begin{tabular}{lll}
+\begin{tabularx}{\textwidth}{@{}p{1.15in} X X X}
 \toprule
 Quantity & Value & Unit \\
 \midrule
@@ -53,24 +58,28 @@ Cycle time & $1.1$ & microseconds \\
 Decoder latency & $63$ & microseconds, at $d=5$ \\
 Detection probability & $7.7\%$, $8.5\%$, $8.7\%$ & at $d = 3, 5, 7$ \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 Three of these deserve comment.
 
-\textbf{The cycle time\idx{Cycle time} is 1.1 microseconds and the decoder takes 63.} The
+\textbf{The cycle time\idx{Cycle time} is 1.1 microseconds and the decoder takes 63.}
+The
 decoder is roughly sixty times slower than the hardware it is decoding.
 That is fine --- the classical processor runs in parallel --- but it sets
 a hard architectural constraint. Every increase in distance increases the
-number of detection event\idx{Detection event}s the decoder must process, and the decoder must
+number of detection event\idx{Detection event}s
+the decoder must process, and the decoder must
 keep up. A distance-11 surface code has, according to a 2026
 hardware-aware study, 1,320 detection events against 24 at distance
 three. The classical load grows faster than the quantum load.
 
 \textbf{$\Lambda = 2.14$ is a modest number.} For comparison, the
-Quantinuum\idx{Quantinuum} colour-code result in the same year is $\Lambda = 12$, and
+Quantinuum\idx{Quantinuum} colour-code result
+in the same year is $\Lambda = 12$, and
 the theoretical asymptote for a good decoder on the surface code is
-about 30. A suppression factor\idx{Suppression factor} of 2.14 means that doubling the
+about 30. A suppression factor\idx{Suppression factor}
+of 2.14 means that doubling the
 suppression requires roughly five steps of distance: $2.14^{5} \approx
 44$,
 $2.14^{6} \approx 95$. Each step of two in distance multiplies the
@@ -79,10 +88,13 @@ physical-qubit cost by about four. This is the arithmetic that Chapter~
 the surface code and the colour code end up in such different places.
 
 \textbf{Correlated errors set a floor.} The paper also reports
-high-distance repetition code\idx{Repetition code}s, up to distance 29, run to find where the
-memory stops improving. It stops improving because of correlated error\idx{Correlated error}
+high-distance repetition code\idx{Repetition code}s,
+up to distance 29, run to find where the
+memory stops improving. It stops improving because
+of correlated error\idx{Correlated error}
 events occurring about once an hour, or roughly $3\times10^{9}$ cycles.
-Whatever the scaling law\idx{Scaling law} predicts, the hardware has a correlated-error
+Whatever the scaling law\idx{Scaling law} predicts,
+the hardware has a correlated-error
 floor that the scaling law does not contain.
 
 \section{The figure that was wrong}
@@ -131,7 +143,8 @@ distance, and each step costs four times the hardware.
 49 data, 48 measure, 4 leakage removal. The code itself costs
 $2d^{2}-1 = 97$ physical qubits per logical qubit.
 \item $\Lambda = 2.14 \pm 0.02$ per two in distance, with
-$0.143\% \pm 0.003\%$ per cycle and break-even\idx{Break-even} at $2.4 \pm 0.3$.
+$0.143\% \pm 0.003\%$ per cycle and break-even\idx{Break-even}
+at $2.4 \pm 0.3$.
 \item The decoder runs about sixty times slower than the 1.1-microsecond
 cycle, and the classical load grows faster than the quantum load.
 \item A correlated-error floor at roughly one event per hour limits the

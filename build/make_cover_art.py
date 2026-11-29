@@ -327,7 +327,7 @@ def back_plate():
     fig, ax = ground()
 
     x0, x1 = 1.20, 5.62
-    y0, y1 = 1.45, 3.95
+    y0, y1 = 1.05, 3.45
     dmin, dmax = 3.0, 60.0
     cmin, cmax = 10.0, 8000.0
 
@@ -353,7 +353,7 @@ def back_plate():
         ax.plot([px(d)], [py(QUBITS[d])], marker="o", ms=9.0, color=PAPER,
                 mec=INK, mew=2.0, zorder=6)
 
-    legend(ax, 1.35, 3.70, [
+    legend(ax, 1.35, 3.20, [
         ("line", r"(3d$^2-1$)/2"),
         ("dot", "measured, d = 3, 5, 7"),
     ])

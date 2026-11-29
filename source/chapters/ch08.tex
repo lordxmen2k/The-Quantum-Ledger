@@ -1,5 +1,6 @@
 % =====================================================================
-%  Chapter 8 — Quantinuum\idx{Quantinuum}'s Colour-Code Result, and Where 99.9995 % Comes From
+%  Chapter 8 — Quantinuum\idx{Quantinuum}'s
+Colour-Code Result, and Where 99.9995 % Comes From
 % =====================================================================
 
 \chapter{Quantinuum's Colour-Code Result, and Where 99.9995 \% Comes From}
@@ -20,18 +21,21 @@ This chapter takes the paper apart.
 arXiv:2610.24077, submitted 16 October 2026 by Ali Lavasani, Adam P.
 Reed, Joan M. Dreiling and twenty colleagues at Quantinuum.
 
-The device is Helios\idx{Helios}, a trapped-ion processor using $^{137}\mathrm{Ba}^{+}$
+The device is Helios\idx{Helios}, a trapped-ion
+processor using $^{137}\mathrm{Ba}^{+}$
 ions. The code is the triangular colour code, a self-dual CSS code whose
 parameters are
 
 \begin{equation}
-\left[\!\left[\frac{3d^{2}+1}{4},\; 1,\; d\right]\!\right]
+\bigl[\!\bigl[\frac{3d^{2}+1}{4},\; 1,\; d\bigr]\!\bigr]
 \label{eq:colourparams}
 \end{equation}
 
 for odd $d$. Because the code is self-dual, the logical Hadamard and
-phase gates are transversal\idx{Transversal gate}, and with the all-to-all\idx{Connectedness, all-to-all} connectivity of
-trapped-ion\idx{Trapped ion} devices the logical CNOT between two code blocks is
+phase gates are transversal\idx{Transversal gate},
+and with the all-to-all\idx{Connectedness, all-to-all} connectivity of
+trapped-ion\idx{Trapped ion} devices the logical
+CNOT between two code blocks is
 transversal too. The whole Clifford group can therefore be applied
 transversally. The paper is explicit that this makes the colour code
 particularly interesting for ion-trap platforms.
@@ -41,13 +45,16 @@ Three distances were run: three, five and seven.
 \section{The setup, and the word ``per round''}
 
 Each experiment prepares the code state in one of the six logical Pauli
-bases, measures the full set of stabiliser\idx{Stabiliser} generators for $r = 20$
+bases, measures the full set of stabiliser\idx{Stabiliser}
+generators for $r = 20$
 cycles, and then performs a logical measurement in the appropriate
-basis. The syndrome\idx{Syndrome} extraction is SWAP-superdense, with the mapping
+basis. The syndrome\idx{Syndrome} extraction
+is SWAP-superdense, with the mapping
 between wires and qubits changing every three rounds so that each data
 qubit is eventually swapped with a fresh syndrome qubit.
 
-The logical error rate\idx{Logical error rate} is computed from a single run length rather than
+The logical error rate\idx{Logical error rate}
+is computed from a single run length rather than
 from a fit over several run lengths, because at these error rates
 estimating the failure probability with a usable error bar at more than
 one value of $r$ is impractical. The estimator is
@@ -68,7 +75,8 @@ distance-seven colour code, measured over twenty rounds, normalised by
 20.5, pooled over six logical states, on a trapped-ion processor.
 
 It is not a fidelity of a computation. It is not the probability that a
-logical gate\idx{Logical gate} is correct. It is not a comparison with Google's number. It
+logical gate\idx{Logical gate} is correct. It
+is not a comparison with Google's number. It
 is a good, carefully measured memory figure, and it is a figure about a
 particular experiment.
 \end{seamnote}
@@ -78,7 +86,7 @@ particular experiment.
 Table~I of the paper, transcribed:
 
 \begin{center}
-\begin{tabular}{lrrrr}
+\begin{tabularx}{\textwidth}{@{}p{1.15in} X X X X X}
 \toprule
 & shots ($r=20$) & failures & LER (Tesseract\idx{Tesseract decoder}) & LER (Frontier) \\
 \midrule
@@ -86,12 +94,13 @@ $d=3$ & 15,840 & 178 & $5.5^{+0.4}_{-0.4}\times10^{-4}$ & $5.1\times10^{-4}$ \\
 $d=5$ & 21,600 & 17  & $3.8^{+1}_{-0.8}\times10^{-5}$ & $4.0\times10^{-5}$ \\
 $d=7$ & 29,000 & 3   & $5^{+4}_{-2}\times10^{-6}$ & $5\times10^{-6}$ \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 The neural decoder\idx{Decoder}s are close: the convolutional network gives
 $5.3\times10^{-4}$, $8\times10^{-5}$, $5\times10^{-6}$ and the
-round-token transformer\idx{Round-token transformer} $5.3\times10^{-4}$, $7\times10^{-5}$,
+round-token transformer\idx{Round-token transformer}
+$5.3\times10^{-4}$, $7\times10^{-5}$,
 $8\times10^{-6}$. The paper's conclusion is that the algorithmic decoders
 are technically indistinguishable within one standard deviation of the
 neural ones.
@@ -100,13 +109,15 @@ Three observations that matter more than the table.
 
 \textbf{The denominator is exact.} The paper states that distances three,
 five and seven require 13, 37 and 73 qubits per memory experiment. From
-the code parameters and the SWAP-superdense ancilla\idx{Ancilla qubit} count that is a
+the code parameters and the SWAP-superdense
+ancilla\idx{Ancilla qubit} count that is a
 derivation, not a coincidence: $(3d^{2}-1)/2$ gives 13, 37, 73 exactly.
 The qubit cost of the colour code is known in closed form.
 
 \textbf{$\Lambda$ is a fitted parameter, and there are four of them.} The
 paper fits $\log(\mathrm{LER}(d)) = -(\log\Lambda/2)\,d + c$ and reports
-$\Lambda = 12^{+3}_{-2}$ for Tesseract, 11 for Frontier\idx{Frontier decoder}, 8 for the
+$\Lambda = 12^{+3}_{-2}$ for Tesseract, 11 for
+Frontier\idx{Frontier decoder}, 8 for the
 round-token transformer and 7 for the convolutional network. The naive
 endpoint ratio is $5.5\times10^{-4}/5\times10^{-6} = 110$ over two
 doublings, or about 10.5 per doubling. The weighted fit gives 12. Both
@@ -118,7 +129,8 @@ extrapolation.
 randomised-benchmarking circuits encoded in the code, with a logical
 two-qubit Clifford error of $7^{+3}_{-3}\times10^{-5}$ at $d=5$, against
 $9.5\times10^{-4}$ unencoded and $7\times10^{-4}$ at $d=3$. The
-suppression factor\idx{Suppression factor} for the Clifford benchmarks is $\Lambda = 9^{+8}_{-3}$.
+suppression factor\idx{Suppression factor} for
+the Clifford benchmarks is $\Lambda = 9^{+8}_{-3}$.
 So the memory error at $d=5$ is $3.8\times10^{-5}$ and the gate error at
 $d=5$ is $7\times10^{-5}$: about twice as bad. And the memory error at
 $d=7$ is $5\times10^{-6}$, an order of magnitude better than the gate
@@ -147,15 +159,18 @@ headline, and none of them appeared in the announcement.
 \textbf{Leakage reduction.} The Helios processor pumps leaked population
 back into the computational subspace using state-selective optical
 transitions. Three repump cycles give a 6.5-fold suppression of the
-leaked fraction. The paper reports that hardware-level leakage\idx{Leakage} repump
+leaked fraction. The paper reports that hardware-level
+leakage\idx{Leakage} repump
 improves the observed logical error rate by a factor of four at $d=3$ and
-eight at $d=5$, compared with circuit-level leakage reduction\idx{Leakage reduction unit} alone.
+eight at $d=5$, compared with circuit-level
+leakage reduction\idx{Leakage reduction unit} alone.
 That is an enormous effect --- larger than the distance-scaling effect
 itself at low distance --- and it is a hardware story, not a code story.
 
 \textbf{Neural decoders that run in real time.} The decoder's inference
 latency is a few hundred microseconds, which the paper notes is of the
-order of an order of magnitude faster than the syndrome extraction\idx{Ancilla measurement} rate.
+order of an order of magnitude faster than the
+syndrome extraction\idx{Ancilla measurement} rate.
 Per-round latencies for the convolutional decoder are 0.22, 0.25 and
 0.35 milliseconds at $d=3,5,7$. The decoder is no longer the obvious
 bottleneck on this platform, which is not true of the superconducting

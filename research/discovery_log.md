@@ -465,3 +465,46 @@ is the width of the honest answer, and it is reported rather than hidden.
    *round* error. The bridge between them is the number of rounds per
    operation, which is itself a function of the code distance. This is the
    least clean step in the chain and the book flags it as such.
+
+---
+
+## 29 November 2026, final: the build
+
+**The book.** 186 pages including the full-bleed front and back covers;
+184 pages of text, 37,401 words, twenty-eight chapters in five parts,
+nine figures, twenty-eight tables, sixty glossary terms, an index of
+seventy-odd headwords built from 391 marks.
+
+**The cover.** The style was drawn at random from the house pool and
+came up woodcut/linocut (seed 28681944072425766, recorded in
+`research/cover_draw.json`). It suits the subject: the front plate is
+the numerator and the back plate the denominator, cut as two plates
+from the same block on cream paper, with the vermilion second colour
+carrying the target distance. The typography is set in LaTeX over the
+plate, in ink on paper rather than light on ground.
+
+**What the build found.** The list labels in every mythbox and
+description list had to be repaired: in a tcolorbox the optional
+argument of `\item` is read as a macro argument, so the house idiom is
+`\item \textbf{...}` with no bracket; in a description list the label
+must be the whole argument and must close on the same source line. Four
+parts had their `\part{}` command after the `\chapter{}` rather than
+before it, which put six chapters in the wrong branch of the PDF
+outline; hyperref's own level check then had to be turned off, because
+it promotes a part that follows a section to the chapter level and the
+chapters after it are filed under the previous part. Every table was
+converted to `tabularx` so that it reflows to the measure.
+
+**Verification.** The log is clean: no errors, no missing characters, no
+overfull boxes, no warnings. Every one of the 186 pages was rendered and
+looked at. A `pdftotext -bbox` sweep over the whole book finds no word
+outside the text block other than the folios, which sit in the footer by
+design, and the cover typography, which is outside the text block by
+design. The extracted text contains no stray markup.
+
+**What is still open, and is not in the book.** The Quantinuum paper
+does not state a wall-clock syndrome-round duration, so none is quoted.
+The Infleqtion primary papers were not obtained in a form this house
+accepts, and no Infleqtion figure is used. Vendor fidelities with no
+paper behind them are excluded, which is why the book makes no
+comparative claim about silicon spin.

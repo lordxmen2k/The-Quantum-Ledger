@@ -25,13 +25,15 @@ P(\text{success}) \;\approx\; (1-\epsilon)^{N} \;\approx\; e^{-N\epsilon}.
 To succeed with probability $1-\delta$, you need $N\epsilon \lesssim
 -\ln(1-\delta) \approx \delta$ for small $\delta$.
 
-For $\delta = 1/3$, the familiar ``two out of three chances'' threshold\idx{Threshold},
+For $\delta = 1/3$, the familiar ``two out of
+three chances'' threshold\idx{Threshold},
 $N\epsilon \lesssim 1.1$. For $\delta = 10^{-3}$, you need $N\epsilon
 \lesssim 0.001$.
 
 Now put in an operation count. A chemistry simulation with a few hundred
 qubits and an orbital depth in the thousands runs on the order of
-$N = 10^{9}$ logical operations. A fault-tolerant\idx{Fault tolerance} algorithm that
+$N = 10^{9}$ logical operations. A fault-tolerant\idx{Fault tolerance}
+algorithm that
 meaningfully samples a deep circuit can reach $N = 10^{12}$. With
 $\delta = 10^{-3}$ and $N = 10^{12}$, the per-operation budget is
 
@@ -44,7 +46,8 @@ $\delta = 10^{-3}$ and $N = 10^{12}$, the per-operation budget is
 The budget people quote is usually the one for a billion-gate algorithm
 with a safety margin: $\epsilon = 10^{-21}$ implies $N\epsilon =
 10^{-12}$ at $N = 10^{9}$, so the chance of a logical failure across the
-whole run is around one in a trillion. That is the figure the Quantinuum\idx{Quantinuum}
+whole run is around one in a trillion. That
+is the figure the Quantinuum\idx{Quantinuum}
 paper's own abstract gestures at with ``megaquop-scale'', and it is a
 defensible choice. But it is a choice, and the honest statement is
 $N\epsilon \lesssim \delta$, with $N$ and $\delta$ both specified.
@@ -59,16 +62,16 @@ re-run or discarded.
 \section{Three budgets, three different targets}
 
 \begin{center}
-\begin{tabular}{p{1.7in} p{1.25in} p{1.5in}}
+\begin{tabularx}{\textwidth}{@{}p{1.72in} X X}
 \toprule
 Application & $N$ (operations) & implied per-operation budget \\
 \midrule
 Shallow algorithm, one shot & $10^{4}$ & $10^{-7}$ at $\delta = 10^{-3}$ \\
 Billion-gate simulation & $10^{9}$ & $10^{-12}$ at $\delta = 10^{-3}$ \\
 Deep sampling with re-runs & $10^{12}$ & $10^{-15}$ at $\delta = 10^{-3}$ \\
-$Billion gates, trillion-failure margin & $10^{9}$ & $10^{-21}$ \\
+Billion gates, trillion-failure margin & $10^{9}$ & $10^{-21}$ \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 The last row is the one that circulates, and it is the most demanding
@@ -115,14 +118,16 @@ The papers measure a logical error \emph{per round of syndrome\idx{Syndrome}
 extraction}. The algorithm needs an error \emph{per operation}. These are
 not the same, and the conversion is not trivial.
 
-To apply one logical gate\idx{Logical gate} in a code of distance $d$\idx{Distance, code}, you must typically
+To apply one logical gate\idx{Logical gate}
+in a code of distance $d$\idx{Distance, code}, you must typically
 extract the syndrome several times --- enough rounds to be confident that
 the accumulated error is still correctable. The number of rounds per
 logical operation $R(d)$ grows with distance. So the effective per-
 operation error is roughly
 
 \begin{equation}
-\epsilon_{\mathrm{op}} \;\approx\; R(d) \times \mathrm{LER\idx{Logical error rate}}_{\mathrm{round}}(d),
+\epsilon_{\mathrm{op}} \;\approx\; R(d) \times
+\mathrm{LER\idx{Logical error rate}}_{\mathrm{round}}(d),
 \label{eq:op-error}
 \end{equation}
 
@@ -136,19 +141,13 @@ $3.8\times10^{-5}$ per round. The ratio is roughly what a handful of
 rounds per gate would produce.
 
 \begin{seamnote}{The honest version of the extrapolation}
-The chain is:
-
-\[
-\text{budget } \epsilon
-\;\longrightarrow\;
-\text{distance } d
-\;\longrightarrow\;
-\text{physical qubits } n_{\mathrm{phys}}(d)
-\]
-
+The chain is
+$\text{budget } \epsilon \;\longrightarrow\; \text{distance } d
+\;\longrightarrow\; \text{physical qubits } n_{\mathrm{phys}}(d)$,
 with a correction factor $R(d)$ between the first two steps that depends
 on how the code is operated, and with a fitted $\Lambda$ that depends on
-the code, the decoder\idx{Decoder}, the device and the noise model. Every link in that
+the code, the decoder\idx{Decoder}, the device
+and the noise model. Every link in that
 chain is an assumption. Chapter~\ref{ch:extrapolation} makes the
 calculation anyway, and Chapter~\ref{ch:caveats} takes the chain apart
 link by link.

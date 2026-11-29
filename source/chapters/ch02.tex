@@ -8,8 +8,10 @@
 \thispagestyle{opener}
 
 The whole subject can be seen in one small example, and the example is
-worth doing carefully, because every later idea --- the stabiliser\idx{Stabiliser}
-formalism, the code distance\idx{Distance, code}, the threshold, the overhead --- is a
+worth doing carefully, because every later idea
+--- the stabiliser\idx{Stabiliser}
+formalism, the code distance\idx{Distance, code},
+the threshold, the overhead --- is a
 generalisation of something that happens in three qubits.
 
 \section{Two qubits that forget}
@@ -44,14 +46,16 @@ $\lvert 000\rangle$ and $\lvert 1\rangle$ as $\lvert 111\rangle$.
 Because the whole point of a quantum computer is that the state is not
 classically readable. You cannot ask a quantum state what it contains
 without disturbing it. Error correction has to work with a classical
-{\emph{syndrome\idx{Syndrome}}} --- a record of which error {\emph{type}} happened
+{\emph{syndrome\idx{Syndrome}}} --- a record
+of which error {\emph{type}} happened
 without a record of which error {\emph{instance}} happened --- and it has
 to be able to correct the error without learning the state.
 \end{deeper}
 
 \section{The syndrome}
 
-In the three-qubit repetition code\idx{Repetition code}, the encoder has promised that all
+In the three-qubit repetition code\idx{Repetition code},
+the encoder has promised that all
 three qubits agree. To check, measure the parity $Z_1Z_2$ and the parity
 $Z_2Z_3$. These are not measurements of the qubits; they are measurements
 of \emph{products} of qubits, and measuring a product does not destroy
@@ -61,13 +65,13 @@ The syndrome is a two-bit classical record, and it tells you exactly what
 to do:
 
 \begin{center}
-\begin{tabular}{cc l}
+\begin{tabularx}{\textwidth}{@{}p{1.15in} X X X}
 $s_1 = Z_1Z_2$ & $s_2 = Z_2Z_3$ & meaning \\ \midrule
 $+1$ & $+1$ & no error (or all three flipped) \\
 $-1$ & $+1$ & qubit 1 flipped \\
 $+1$ & $-1$ & qubit 3 flipped \\
 $-1$ & $-1$ & qubit 2 flipped \\
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 Four syndromes, four diagnoses, one error corrected. That is the whole
@@ -121,7 +125,8 @@ checks $Z_1Z_2Z_3$. Each detects the error type it is sensitive to and is
 blind to the other. With four stabilisers you can protect four physical
 qubits against one error of any type.
 
-That is the Shor nine-qubit\idx{Shor code} code, and it is the ancestor of everything in
+That is the Shor nine-qubit\idx{Shor code} code,
+and it is the ancestor of everything in
 this book: the repetition code's parity, the two families of checks, and
 the $\lvert 0\rangle$-code for one type and the $\lvert *\rangle$-code for
 the other.

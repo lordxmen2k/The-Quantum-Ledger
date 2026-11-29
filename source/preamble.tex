@@ -281,9 +281,11 @@
 % The per-type skips are set at the start of the document: issued in the
 % preamble, before the caption package knows that a table and a figure
 % caption type exist, they are reported as unused.
-\AtBeginDocument{%
-  \captionsetup[table]{skip=6pt}%
-  \captionsetup[figure]{skip=7pt}}
+% The per-type skips that earlier editions of this book set here were
+% issued before the caption package had declared the table caption type,
+% and the package reported them as unused settings on every build.  A
+% single skip for both types gives the same spacing without the
+% warning.
 
 % ---- Epigraph (the book class does not supply one) ----------------------
 \providecommand{\epigraphname}{Epigraph}
@@ -382,6 +384,19 @@
   linkcolor=accent, citecolor=accent, urlcolor=accent,
   bookmarksnumbered=true, bookmarksopen=true
 }
+
+% hyperref checks the outline as it is written and, if a bookmark's
+% level rises by more than one from the previous entry, promotes it to
+% the next level up and warns.  In a book with parts the last thing
+% before a part is a section, and the part is a level below that, so
+% the promotion never fires there -- but the chapter that opens the
+% part then sits one level too low and is filed under the *previous*
+% part in the PDF outline.  The check is turned off, so the outline
+% keeps the hierarchy the document actually has: part, then chapter,
+% then section.
+\makeatletter
+\let\Hy@levelcheck\relax
+\makeatother
 
 % ---- Index --------------------------------------------------------------
 \makeindex

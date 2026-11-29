@@ -8,32 +8,36 @@
 \thispagestyle{opener}
 
 The number $2{,}053$ in the last chapter is the answer under one
-assumption: that the paper's headline suppression factor\idx{Suppression factor}, $\Lambda =
+assumption: that the paper's headline suppression
+factor\idx{Suppression factor}, $\Lambda =
 12^{+3}_{-2}$, is the right number to extrapolate with. The paper
-reports three other suppression factors, from three other decoder\idx{Decoder}s, on
+reports three other suppression factors, from
+three other decoder\idx{Decoder}s, on
 the same data. This chapter asks what happens if you use those instead.
 
 \section{Four fits, one dataset}
 
 The Quantinuum\idx{Quantinuum} paper fits the law
-$\log(\mathrm{LER\idx{Logical error rate}}(d)) = -(\log\Lambda/2)\,d + c$ to the hardware data
+$\log(\mathrm{LER\idx{Logical error rate}}(d)) = -(\log\Lambda/2)\,d + c$
+to the hardware data
 for each decoder separately, and reports:
 
 \begin{center}
-\begin{tabular}{lrl}
+\begin{tabularx}{\textwidth}{@{}p{1.15in} X X X}
 \toprule
 Decoder & $\Lambda$ & Character \\
 \midrule
-Tesseract\idx{Tesseract decoder} (A$^\star$ search) & $12^{+3}_{-2}$ & the paper's primary decoder \\
+Tesseract\idx{Tesseract decoder} (A-star search) & $12^{+3}_{-2}$ & the paper's primary decoder \\
 Frontier\idx{Frontier decoder} (streaming matching\idx{Minimum-weight perfect matching}) & $11^{+2}_{-2}$ & streaming, near-optimal \\
 Round-token transformer & $8^{+1}_{-1}$ & neural, real-time \\
 Convolutional neural network & $7^{+1}_{-1}$ & neural, real-time \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 These are not different measurements. They are different ways of
-interpreting the same three thousand shots of syndrome\idx{Syndrome} data, and the
+interpreting the same three thousand shots of
+syndrome\idx{Syndrome} data, and the
 spread between them is a measurement of how much the answer depends on
 the decoder.
 
@@ -44,7 +48,7 @@ fitted $\Lambda$, using $\mathrm{LER}(7) = 5\times10^{-6}$ and the
 colour code\idx{Colour code}'s cost law:
 
 \begin{center}
-\begin{tabular}{lrrrr}
+\begin{tabularx}{\textwidth}{@{}p{1.15in} X X X X X}
 \toprule
 $\Lambda$ & crossing $d$ & $d$ & physical per logical & vs. the record \\
 \midrule
@@ -53,7 +57,7 @@ $\Lambda$ & crossing $d$ & $d$ & physical per logical & vs. the record \\
 9.3 (RTT) & 39.42 & 39 & 2,281 & $31.3\times$ \\
 7 (CNN) & 44.15 & 45 & 3,037 & $41.6\times$ \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 The second row is worth a note. The \emph{naive} endpoint ratio, taken
@@ -92,13 +96,15 @@ This is the same asymmetry that showed up in Chapter~\ref{ch:threshold}:
 Google's superconducting platform runs a 1.1-microsecond cycle, so its
 decoder has about a microsecond per round, and the paper's own decoder
 latency is 63 microseconds --- the decoder is running behind, and the
-paper reports that it maintains below-threshold\idx{Threshold} performance anyway. The
+paper reports that it maintains below-threshold\idx{Threshold}
+performance anyway. The
 trapped-ion platform has a far slower cycle, which gives its decoders
 far more time, which is why a neural decoder that would be unusable on
 superconducting hardware is the headline alternative here.
 
 \begin{seamnote}{Which number should a reader use?}
-For the paper's own claim --- that the colour code on a trapped-ion\idx{Trapped ion}
+For the paper's own claim --- that the colour
+code on a trapped-ion\idx{Trapped ion}
 platform has a steep scaling law --- the right number is the one from
 the decoder that will actually run, and the paper's answer is that the
 neural decoders are close enough to the algorithmic one to be usable.
@@ -128,7 +134,7 @@ Let the surface-code result's real uncertainty be the assumption that
 $\Lambda$ could be as low as 2.0 or as high as 2.3:
 
 \begin{center}
-\begin{tabular}{lrrr}
+\begin{tabularx}{\textwidth}{@{}p{1.15in} X X X X}
 \toprule
 $\Lambda$ & crossing $d$ & $d$ & physical per logical \\
 \midrule
@@ -136,7 +142,7 @@ $\Lambda$ & crossing $d$ & $d$ & physical per logical \\
 2.14 & 116.90 & 117 & 27,377 \\
 2.30 & 134.3 & 135 & 36,449 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 A seven per cent uncertainty in $\Lambda$ becomes a factor of 1.7 in
@@ -144,7 +150,11 @@ physical qubits per logical qubit. The arithmetic compounds: $\Lambda$
 enters as a logarithm, and then the cost law squares the result.
 
 \begin{commonmyths}
-\item \textbf{``$\Lambda = 12 \pm 3$ is a tight enough number.''} The formal band is tight. The extrapolation's band is not, because the formal band describes the scatter of three points and not the behaviour at thirty-seven. \end{commonmyths}
+\item \textbf{``$\Lambda = 12 \pm 3$ is a tight enough number.''}
+The formal band is tight. The extrapolation's
+band is not, because the formal band describes
+the scatter of three points and not the behaviour
+at thirty-seven. \end{commonmyths}
 
 \begin{keytakeaways}
 \item The paper's four decoders give fitted suppression factors of 12,

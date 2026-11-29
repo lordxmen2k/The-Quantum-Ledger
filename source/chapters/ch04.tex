@@ -15,11 +15,15 @@ in this area.
 \section{The statement}
 
 \begin{quote}
-\textbf{The threshold\idx{Threshold} theorem.} Let $\mathcal{C}$ be a family of quantum
-error-correcting codes with distance $d$\idx{Distance, code} growing without bound as the
-physical error rate\idx{Physical error rate} $p$ falls. Then there exists a constant
+\textbf{The threshold\idx{Threshold} theorem.}
+Let $\mathcal{C}$ be a family of quantum
+error-correcting codes with distance $d$\idx{Distance, code}
+growing without bound as the
+physical error rate\idx{Physical error rate}
+$p$ falls. Then there exists a constant
 $p_{\mathrm{th}} > 0$ such that, for every $p < p_{\mathrm{th}}$, there
-is a code in $\mathcal{C}$ with logical error rate\idx{Logical error rate} $p_L$ as small as
+is a code in $\mathcal{C}$ with logical error
+rate\idx{Logical error rate} $p_L$ as small as
 desired.
 \end{quote}
 
@@ -30,7 +34,8 @@ about the case $p > p_{\mathrm{th}}$, and in that regime the behaviour is
 not merely worse --- it is qualitatively different. The logical error
 rate \emph{increases} with distance. Adding qubits makes the code
 \emph{less} reliable, because each extra qubit is another opportunity to
-fail. The distance-scaling law\idx{Scaling law} of the previous chapter, the one with
+fail. The distance-scaling law\idx{Scaling law}
+of the previous chapter, the one with
 $p/p_{\mathrm{th}}$ in it, makes this explicit: the ratio is greater
 than one above the threshold, so the exponent does the wrong thing.
 
@@ -43,7 +48,8 @@ $10^{6}$ but what a code at distance $10^{6}$ costs and whether anyone
 can build one.
 
 \textbf{``Constant.''} The threshold $p_{\mathrm{th}}$ is a property of
-a triple --- a code, a noise model, and a decoder\idx{Decoder} --- and not of the code
+a triple --- a code, a noise model, and a decoder\idx{Decoder}
+--- and not of the code
 alone. Change any of the three and the number moves.
 
 \begin{deeper}{What the threshold is not}
@@ -62,7 +68,7 @@ a journalist --- is to quote a threshold without the noise model. The
 three standard models differ by a factor of twenty:
 
 \begin{center}
-\begin{tabular}{lll}
+\begin{tabularx}{\textwidth}{@{}p{1.46in} X X X}
 \toprule
 Noise model & What is assumed noisy & Threshold \\
 \midrule
@@ -73,12 +79,14 @@ Phenomenological & data qubits and measurements; gates are perfect
 Circuit level & every gate, idle step, preparation and measurement
   & $0.00502 \pm 0.00001$ \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
-These are the values from Fowler, Mariantoni\idx{Fowler, Mariantoni, Martinis and Cleland}, Martinis and Cleland,
+These are the values from Fowler, Mariantoni\idx{Fowler, Mariantoni, Martinis and Cleland},
+Martinis and Cleland,
 \emph{Quantum Information and Computation} \textbf{14}, 529 (2014),
-arXiv:1311.5003, for the rotated surface code\idx{Surface code} with a depth-eight
+arXiv:1311.5003, for the rotated surface code\idx{Surface code}
+with a depth-eight
 syndrome-extraction circuit. Across the assumptions that paper surveys,
 the circuit-level threshold ranges from $0.502(1)\%$ to $1.140(1)\%$ per
 gate.
@@ -86,7 +94,8 @@ gate.
 Read down the table and the mechanism is visible. Each layer of realism
 --- first the gates, then the measurements --- adds places for the error
 to hide. The code-capacity threshold of ten per cent is a statement about
-a world in which you can read the stabiliser\idx{Stabiliser} outcomes perfectly; it is
+a world in which you can read the stabiliser\idx{Stabiliser}
+outcomes perfectly; it is
 not a statement about any machine that has been built.
 
 \section{Rigorous thresholds are much smaller, and that is a fact about proofs}
@@ -95,7 +104,8 @@ The numbers above are numerical thresholds, obtained by simulating codes
 at finite distance and fitting. The rigorous bounds --- proved, not
 estimated --- are orders of magnitude lower.
 
-Dennis, Kitaev, Landahl\idx{Dennis, Kitaev, Landahl and Preskill} and Preskill, \emph{Journal of Mathematical
+Dennis, Kitaev, Landahl\idx{Dennis, Kitaev, Landahl and Preskill}
+and Preskill, \emph{Journal of Mathematical
 Physics} \textbf{43}, 4452 (2002), proved a threshold of $1.14\%$ for
 independent qubit and measurement errors, and $1.7\times10^{-4}$ per
 qubit and time step for the toric code with a CNOT syndrome-extraction
@@ -125,7 +135,8 @@ p_L \;\approx\; A \left(\frac{p}{p_{\mathrm{th}}}\right)^{(d+1)/2},
 \end{equation}
 
 with $A$ a constant of order unity that depends on the code and the
-decoder. This is the form Google uses, and it is the form the Quantinuum\idx{Quantinuum}
+decoder. This is the form Google uses, and it
+is the form the Quantinuum\idx{Quantinuum}
 paper fits, with the fit written as
 $\log \mathrm{LER}(d) = -(\log\Lambda/2)\,d + c$.
 
@@ -165,20 +176,24 @@ that are not captured by $p$ alone:
 \begin{itemize}
 \item \textbf{The syndrome circuit gets more complicated.} At $d=7$ the
 Google experiment ran a depth-eight circuit per round. The number of
-operations per round grows with $d$, so more of the physical error budget\idx{Error budget}
+operations per round grows with $d$, so more
+of the physical error budget\idx{Error budget}
 is spent on the correction rather than on the computation.
 \item \textbf{Decoder latency grows.} A distance-$d$ surface code has
-order $d^{2}$ stabilisers and order $d^{3}$ detection event\idx{Detection event}s in the
+order $d^{2}$ stabilisers and order $d^{3}$
+detection event\idx{Detection event}s in the
 space-time decoding graph. At $d=11$ a recent hardware-aware study
 counts 1,320 detectors against 24 at $d=3$. The decoder has to keep up
 with the syndrome stream in real time, and the classical work per round
 grows faster than the quantum work.
 \item \textbf{Correlated errors do not scale down.} If a rare event
-corrupts many qubits at once --- a cosmic ray, a leakage\idx{Leakage} cascade, a
+corrupts many qubits at once --- a cosmic ray,
+a leakage\idx{Leakage} cascade, a
 spectator coupling --- the distance-scaling law's assumption of
 independent errors fails, and it fails in the direction that matters. The
 Google paper quantifies this: its repetition-code experiments to distance
-29 were limited by correlated error\idx{Correlated error} events occurring about once an hour,
+29 were limited by correlated error\idx{Correlated error}
+events occurring about once an hour,
 or roughly $3\times10^{9}$ cycles.
 \end{itemize}
 

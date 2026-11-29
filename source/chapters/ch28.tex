@@ -7,7 +7,8 @@
 
 \thispagestyle{opener}
 
-``When will fault-tolerant\idx{Fault tolerance} quantum computing arrive?'' is the question
+``When will fault-tolerant\idx{Fault tolerance}
+quantum computing arrive?'' is the question
 the field is asked most and answers least well. This chapter gives the
 best answer available, which is conditional, and explains why a date
 would be a worse answer than a structure.
@@ -17,7 +18,8 @@ would be a worse answer than a structure.
 Three reasons, and none of them is modesty.
 
 A date requires a forecast of four quantities at once: the physical error
-rate that will be achieved, the suppression factor\idx{Suppression factor} that will be
+rate that will be achieved, the suppression
+factor\idx{Suppression factor} that will be
 sustained, the code family's rate, and the overhead per logical
 operation. Each is uncertain on its own. The result of
 Chapter~\ref{ch:extrapolation} is a product of a logarithm and a square,
@@ -26,9 +28,12 @@ range of any of the inputs. A date computed from it would have the
 appearance of precision and none of the substance.
 
 The second reason is that the interesting milestones have already
-happened in some sense. Below threshold\idx{Threshold} has been demonstrated. Break-even
-has been demonstrated, on a superconducting surface code\idx{Surface code} in 2024, on a
-photonic bosonic code\idx{Bosonic code} in 2026, and on a single trapped ion\idx{Trapped ion} by autonomous
+happened in some sense. Below threshold\idx{Threshold}
+has been demonstrated. Break-even
+has been demonstrated, on a superconducting
+surface code\idx{Surface code} in 2024, on a
+photonic bosonic code\idx{Bosonic code} in 2026,
+and on a single trapped ion\idx{Trapped ion} by autonomous
 correction. What has not been demonstrated is a machine on which a
 useful computation runs correctly. Those are different questions, and
 ``when will it work'' conflates them.
@@ -44,9 +49,12 @@ What can be said is a structure rather than a date. In the language of
 this book:
 
 \begin{quote}
-A useful quantum computation becomes possible when, at the code distance\idx{Distance, code}
-required by the application's error budget\idx{Error budget}, the logical error rate
-achieved by a decoder\idx{Decoder} that can actually run is below the budget --- and
+A useful quantum computation becomes possible
+when, at the code distance\idx{Distance, code}
+required by the application's error budget\idx{Error budget},
+the logical error rate
+achieved by a decoder\idx{Decoder} that can
+actually run is below the budget --- and
 when the number of physical qubits that requires can be built, cooled,
 controlled and decoded.
 \end{quote}
@@ -58,33 +66,48 @@ actually working on.
   labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
 
 \item[\textbf{The logical error rate\idx{Logical error rate} at the required distance.}]
-This is the clause the 2026 records speak to, and the slope of the scaling law\idx{Scaling law} is the best available guide. The colour code\idx{Colour code}'s $\Lambda = 12$ and the surface code's $2.14$ are the two numbers that matter most in the published record.
+This is the clause the 2026 records speak to,
+and the slope of the scaling law\idx{Scaling law}
+is the best available guide. The colour code\idx{Colour code}'s
+$\Lambda = 12$ and the surface code's $2.14$
+are the two numbers that matter most in the published record.
 
 \item[\textbf{The physical qubits.}]
-This is the clause the code family speaks to, and it is the one moving fastest. Rates above one half, and a twenty-fivefold reduction in the cost of a logical qubit, would change the arithmetic of Chapter~\ref{ch:extrapolation} substantially.
+This is the clause the code family speaks to,
+and it is the one moving fastest. Rates above
+one half, and a twenty-fivefold reduction in
+the cost of a logical qubit, would change the
+arithmetic of Chapter~\ref{ch:extrapolation} substantially.
 
 \item[\textbf{The decoder and the overhead.}]
-This is the clause nobody can skip. The decoder's classical cost grows as $d^{3}$, and the overhead per logical operation --- the number of rounds of syndrome\idx{Syndrome} extraction, and for non-Clifford gates the magic-state distillation\idx{Distillation} --- is not in any of the headline numbers. \end{description}
+This is the clause nobody can skip. The decoder's
+classical cost grows as $d^{3}$, and the overhead
+per logical operation --- the number of rounds
+of syndrome\idx{Syndrome} extraction, and for
+non-Clifford gates the magic-state distillation\idx{Distillation}
+--- is not in any of the headline numbers. \end{description}
 
 \section{What to watch, concretely}
 
 \begin{center}
-\begin{tabular}{p{2.0in} p{3.4in}}
+\begin{tabularx}{\textwidth}{@{}p{1.45in} X}
 \toprule
 If you see & it means \\
 \midrule
 A two-dimensional code at distance 11 or more
   & the scaling law's first test beyond the fitted range \\
-A logical gate\idx{Logical gate} error within a factor of ten of the logical memory error
+A logical gate\idx{Logical gate} error within
+a factor of ten of the logical memory error
   & the gap that currently separates memory from computation is closing \\
-A physical error rate\idx{Physical error rate} below one per cent with leakage\idx{Leakage} under control
+A physical error rate\idx{Physical error rate}
+below one per cent with leakage\idx{Leakage} under control
   & the regime the surface-code threshold is actually reached in \\
 An encoding rate\idx{Encoding rate} above one half in hardware
   & the denominator has changed by an order of magnitude \\
 A decoder running in real time at distance 11
   & the classical bottleneck is not yet binding \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 None of these is a prediction. They are the observables that would
@@ -118,7 +141,11 @@ uniformly --- would do more for the clarity of this field than any
 additional experiment.
 
 \begin{commonmyths}
-\item \textbf{``Nobody can say when fault tolerance arrives.''} That is not the same as saying nothing. The structure of the answer is known exactly: distance, rate, overhead and decoder, in that order. What is unknown is the values of three of the four. \end{commonmyths}
+\item \textbf{``Nobody can say when fault tolerance arrives.''}
+That is not the same as saying nothing. The
+structure of the answer is known exactly: distance,
+rate, overhead and decoder, in that order. What
+is unknown is the values of three of the four. \end{commonmyths}
 
 \section{The last word}
 
@@ -140,7 +167,8 @@ about.
 \begin{keytakeaways}
 \item A date would require a simultaneous forecast of four uncertain
 quantities, and the extrapolation compounds them.
-\item Below threshold and break-even\idx{Break-even} have been demonstrated; a useful
+\item Below threshold and break-even\idx{Break-even}
+have been demonstrated; a useful
 computation running correctly has not.
 \item The useful answer is a structure with three clauses: the logical
 error rate at the required distance, the physical qubits, and the

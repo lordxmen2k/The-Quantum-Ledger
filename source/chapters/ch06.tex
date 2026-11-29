@@ -2,12 +2,15 @@
 %  Chapter 6 — Below Threshold: What the Word Means
 % =====================================================================
 
+\part{The Records}
+
 \chapter{Below Threshold: What the Word Means}
 \label{ch:below}
 
 \thispagestyle{opener}
 
-``Below threshold\idx{Threshold}'' is the phrase the field uses when a code has started
+``Below threshold\idx{Threshold}'' is the phrase
+the field uses when a code has started
 to beat itself, and it is the phrase in both 2026 headlines. It is also
 the phrase with the most ambiguous content in the entire literature, so
 it is worth taking apart before the records themselves.
@@ -18,13 +21,32 @@ it is worth taking apart before the records themselves.
   labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
 
 \item[\textbf{1. The code is asymptotically better.}]
-The logical error rate\idx{Logical error rate} falls as the distance increases, with the fitted exponent negative. This is a statement about the trend across the measured points, and it is the weakest of the three readings. A falling trend over three points is a fit; it is not a proof, and it is not a statement about distances that have not been built.
+The logical error rate\idx{Logical error rate}
+falls as the distance increases, with the fitted
+exponent negative. This is a statement about
+the trend across the measured points, and it
+is the weakest of the three readings. A falling
+trend over three points is a fit; it is not
+a proof, and it is not a statement about distances that have not been built.
 
 \item[\textbf{2. The device is below the threshold of its code.}]
-The physical error rate\idx{Physical error rate} $p$ of the hardware is below $p_{\mathrm{th}}$ for the code, the noise model and the decoder\idx{Decoder} in use. This is a stronger statement, because it is a comparison between two numbers, and it depends entirely on the noise model being the right one. Google's circuit-level threshold is around half a per cent to one per cent; the code-capacity threshold is ten per cent. A device can be below one of those and above the other.
+The physical error rate\idx{Physical error rate}
+$p$ of the hardware is below $p_{\mathrm{th}}$
+for the code, the noise model and the decoder\idx{Decoder}
+in use. This is a stronger statement, because
+it is a comparison between two numbers, and
+it depends entirely on the noise model being
+the right one. Google's circuit-level threshold
+is around half a per cent to one per cent; the
+code-capacity threshold is ten per cent. A device
+can be below one of those and above the other.
 
 \item[\textbf{3. The device has crossed break-even\idx{Break-even}.}]
-The logical qubit now outlives its own physical components. This is a third statement again, about lifetimes rather than rates, and it is the one most often conflated with the first two in press coverage. \end{description}
+The logical qubit now outlives its own physical
+components. This is a third statement again,
+about lifetimes rather than rates, and it is
+the one most often conflated with the first
+two in press coverage. \end{description}
 
 \section{Why the third is different in kind}
 
@@ -59,7 +81,8 @@ only linear.
 
 Google's 2024 experiment reports a factor of $2.4 \pm 0.3$ against the
 best physical qubit in the device --- against a median physical lifetime
-of $85 \pm 7$ microseconds and a best of $119 \pm 13$. Their distance-5\idx{Distance, code}
+of $85 \pm 7$ microseconds and a best of $119 \pm 13$.
+Their distance-5\idx{Distance, code}
 memories were beyond break-even, and the distance-7 memory preserved
 quantum information for more than twice as long as its best constituent
 physical qubit.
@@ -71,12 +94,16 @@ get a headline for ``the logical error rate decreased between our two
 code sizes''. It gets one for ``below threshold''.
 
 And in the 2026 cases the phrase is earned, in at least reading 1, with
-room to spare. The Quantinuum\idx{Quantinuum} paper fits $\Lambda = 12^{+3}_{-2}$ from
+room to spare. The Quantinuum\idx{Quantinuum}
+paper fits $\Lambda = 12^{+3}_{-2}$ from
 three points spanning a factor of 110 in logical error rate; that is a
-clear below-threshold trend. The colour code\idx{Colour code}'s advantage is not that it
+clear below-threshold trend. The colour code\idx{Colour code}'s
+advantage is not that it
 has a high threshold --- colour codes are generally believed to have
-\emph{lower} thresholds than the surface code\idx{Surface code} under circuit-level noise
---- but that the trapped-ion\idx{Trapped ion} platform's physical error rates are low
+\emph{lower} thresholds than the surface code\idx{Surface code}
+under circuit-level noise
+--- but that the trapped-ion\idx{Trapped ion}
+platform's physical error rates are low
 enough that the operating point is comfortably inside the threshold.
 
 \begin{commonmyths}
@@ -84,12 +111,14 @@ enough that the operating point is comfortably inside the threshold.
 trend is favourable. A code can be below threshold and still be many
 orders of magnitude away from the error rate an application needs.
 
-\item \textbf{``Break-even means it is fault tolerant\idx{Fault tolerance}.''} It means the
+\item \textbf{``Break-even means it is fault tolerant\idx{Fault tolerance}.''}
+It means the
 memory is worth having. Fault tolerance is a statement about the whole
 computation, and it additionally requires that logical \emph{gates} be
 as reliable as logical memory. The Quantinuum paper's own numbers show
 the gap: $5\times10^{-6}$ per round for the memory, $7\times10^{-5}$ per
-logical two-qubit Clifford\idx{Logical gate} --- more than an order of magnitude worse.
+logical two-qubit Clifford\idx{Logical gate}
+--- more than an order of magnitude worse.
 \end{commonmyths}
 
 \begin{keytakeaways}

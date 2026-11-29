@@ -2,22 +2,26 @@
 %  Chapter 19 — Who Is Building What
 % =====================================================================
 
+\part{The Industry}
+
 \chapter{Who Is Building What}
 \label{ch:industry}
 
 \thispagestyle{opener}
 
-The companies building fault-tolerant\idx{Fault tolerance} quantum computers are not all
+The companies building fault-tolerant\idx{Fault tolerance}
+quantum computers are not all
 building the same thing, and the differences are structural rather than
 cosmetic. Three axes separate them: the code family, the modality, and
-where on the curve from a physical error rate\idx{Physical error rate} to a logical one the design
+where on the curve from a physical error rate\idx{Physical error rate}
+to a logical one the design
 sits. This chapter is a map, and it is drawn from published sources
 rather than from press coverage.
 
 \section{By code family}
 
 \begin{center}
-\begin{tabular}{p{1.35in} p{1.6in} p{1.6in}}
+\begin{tabularx}{\textwidth}{@{}p{1.11in} X X}
 \toprule
 Family & Who & The structural question \\
 \midrule
@@ -33,18 +37,20 @@ Autonomous & several, academic
   & whether the absence of ancilla\idx{Ancilla qubit}s is a saving or a change of
     accounting \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 The interesting observation about this table is how few companies are
-running the same experiment. Google's surface code\idx{Surface code} and Quantinuum's
-colour code\idx{Colour code} are not competitors in the sense that one will beat the
+running the same experiment. Google's surface
+code\idx{Surface code} and Quantinuum's
+colour code\idx{Colour code} are not competitors
+in the sense that one will beat the
 other; they are different bets on which constraint binds first.
 
 \section{By modality}
 
 \begin{center}
-\begin{tabular}{p{1.5in} p{1.5in} p{1.5in}}
+\begin{tabularx}{\textwidth}{@{}p{1.23in} X X}
 \toprule
 Modality & Strength & The constraint it imposes \\
 \midrule
@@ -56,12 +62,14 @@ Photonic & no cryostat & loss; the need for a matter mediator \\
 Silicon spin & density; manufacturability & gate speed; spectral spread \\
 Bosonic & single-mode overhead & continuous errors; squeezing \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
-Every row in that table has a matching\idx{Minimum-weight perfect matching} row in Chapter~\ref{ch:modalities},
+Every row in that table has a matching\idx{Minimum-weight perfect matching}
+row in Chapter~\ref{ch:modalities},
 and every one of them is currently represented by at least one company
-with a published below-threshold\idx{Threshold} result or a credible route to one.
+with a published below-threshold\idx{Threshold}
+result or a credible route to one.
 
 \section{What the field's own scorecard says}
 
@@ -84,7 +92,8 @@ are running ahead of its evidence.
 \item \textbf{Money is real.} Roughly \$2.5 billion in tracked grants.
 \item \textbf{There is a cycle-time asymmetry.} Superconducting
 platforms run cycles measured in microseconds; ion and atom platforms
-run cycles measured in milliseconds. Every utility\idx{Utilities, of a code} calculation has to
+run cycles measured in milliseconds. Every utility\idx{Utilities, of a code}
+calculation has to
 carry this, and most press coverage does not.
 \item \textbf{Government programmes are proliferating.} DARPA's QBI,
 ProQure and PROQCIMA appear alongside the commercial efforts.
@@ -111,7 +120,8 @@ The first is the ASQC project --- Application-Aware Error Correction
 Codesign for Scientific Quantum Computing --- a \$12 million Phase II
 award under the Department of Energy's Genesis Mission, announced on 20
 November 2026 by Harvard and on 23 November by QuEra, to design codes
-and decoder\idx{Decoder}s by artificial intelligence and test them on hardware at
+and decoder\idx{Decoder}s by artificial intelligence
+and test them on hardware at
 QuEra, Harvard and MIT. It builds on an April 2026 preprint by Lukin,
 Yelin and colleagues in which a neural decoder reduced error rates by up
 to seventeen times while running thousands of times faster.
@@ -128,7 +138,8 @@ error rate.
 machine.''} There are a dozen companies building machines with different codes, different modalities and different bottlenecks, and the field's leading error-correction results come from two of them.
 
 \item \textbf{``Quantum computing is a commercial question now, so the
-physics is settled.''} The physics of error correction is not settled. Chapter~\ref{ch:decoder} is about a bottleneck that no product decision resolves. \end{commonmyths}
+physics is
+settled.''} The physics of error correction is not settled. Chapter~\ref{ch:decoder} is about a bottleneck that no product decision resolves. \end{commonmyths}
 
 \begin{keytakeaways}
 \item The companies are not building the same machine: they differ in
@@ -142,6 +153,7 @@ than capability.
 platforms runs through every utility calculation, and most coverage
 omits it.
 \item The two most notable late-2026 investments --- an AI-designed-code
-programme and encoding rate\idx{Encoding rate}s above one half --- both target the
+programme and encoding rate\idx{Encoding rate}s
+above one half --- both target the
 denominator.
 \end{keytakeaways}

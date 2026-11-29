@@ -40,6 +40,10 @@ def scan_close(s, i):
     depth = 0
     n = len(s)
     while i < n:
+        # display-math delimiters are not brackets
+        if s.startswith("\\[", i) or s.startswith("\\]", i):
+            i += 2
+            continue
         c = s[i]
         if c == "{":
             depth += 1
@@ -77,7 +81,7 @@ def body_end(rest):
     """The end of an item body that has no closing bracket: the next
     blank line or the next item, whichever comes first."""
     stop = len(rest)
-    for pat in ("\n\n", "\n\\item"):
+    for pat in ("\n\n", "\\item[", "\\end{"):
         k = rest.find(pat)
         if 0 <= k < stop:
             stop = k

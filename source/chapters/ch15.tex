@@ -17,7 +17,7 @@ checked, redone, or disagreed with.
 \section{The inputs}
 
 \begin{center}
-\begin{tabular}{lll}
+\begin{tabularx}{\textwidth}{@{}p{1.15in} X X X}
 \toprule
 Input & Value & Source \\
 \midrule
@@ -30,7 +30,7 @@ Surface code, $\varepsilon_7$ & $1.43\times10^{-3}$ per cycle
 Surface code, $\Lambda$ & $2.14 \pm 0.02$ & the same, fitted \\
 Surface code, cost law & $2d^{2}-1$ & the same, stated \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 The fitted law is $\mathrm{LER}(d) = \mathrm{LER}(7)\times
@@ -50,11 +50,12 @@ families exist only at odd $d$.
 With $\mathrm{LER}(7) = 5\times10^{-6}$ and $\Lambda = 12$:
 
 \[
-d(\epsilon) \;=\; 7 + 2\log_{12}\!\left(\frac{5\times10^{-6}}{\epsilon}\right).
+d(\epsilon) \;=\; 7 +
+2\log_{12}\!\left(\frac{5\times10^{-6}}{\epsilon}\right).
 \]
 
 \begin{center}
-\begin{tabular}{lrrrl}
+\begin{tabularx}{\textwidth}{@{}p{1.15in} X X X X X}
 \toprule
 Budget $\epsilon$ & crossing & $d$ & $n_{\mathrm{phys}} = (3d^{2}-1)/2$ & ratio to record \\
 \midrule
@@ -62,10 +63,11 @@ $10^{-12}$ & 19.42 & 21 & 661 & $9.1\times$ \\
 $10^{-15}$ & 24.98 & 25 & 937 & $12.8\times$ \\
 $10^{-21}$ & 36.09 & 37 & \textbf{2,053} & $28.1\times$ \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
-The published record for a distance-seven colour code\idx{Colour code} is 73 physical
+The published record for a distance-seven colour
+code\idx{Colour code} is 73 physical
 qubits per logical qubit, on a 98-qubit machine. Reaching the $10^{-21}$
 budget by this route means a factor of twenty-eight more qubits per
 logical qubit.
@@ -75,11 +77,12 @@ logical qubit.
 With $\varepsilon_7 = 1.43\times10^{-3}$ and $\Lambda = 2.14$:
 
 \[
-d(\epsilon) \;=\; 7 + 2\log_{2.14}\!\left(\frac{1.43\times10^{-3}}{\epsilon}\right).
+d(\epsilon) \;=\; 7 +
+2\log_{2.14}\!\left(\frac{1.43\times10^{-3}}{\epsilon}\right).
 \]
 
 \begin{center}
-\begin{tabular}{lrrrl}
+\begin{tabularx}{\textwidth}{@{}p{1.15in} X X X X X}
 \toprule
 Budget $\epsilon$ & crossing & $d$ & $n_{\mathrm{phys}} = 2d^{2}-1$ & ratio to record \\
 \midrule
@@ -87,10 +90,11 @@ $10^{-12}$ & 62.41 & 63 & 7,937 & $81.8\times$ \\
 $10^{-15}$ & 80.57 & 81 & 13,121 & $135\times$ \\
 $10^{-21}$ & 116.90 & 117 & \textbf{27,377} & $282\times$ \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
-Google's distance-seven surface code\idx{Surface code} used 97 physical qubits per logical
+Google's distance-seven surface code\idx{Surface code}
+used 97 physical qubits per logical
 qubit. Reaching the $10^{-21}$ budget by the surface-code route means
 about $2.8\times10^{4}$ physical qubits per logical qubit.
 
@@ -104,7 +108,7 @@ about $2.8\times10^{4}$ physical qubits per logical qubit.
 \section{The comparison, which is the point}
 
 \begin{center}
-\begin{tabular}{lrrr}
+\begin{tabularx}{\textwidth}{@{}p{1.15in} X X X X}
 \toprule
 Budget & colour code ($\Lambda=12$) & surface code ($\Lambda=2.14$) & ratio \\
 \midrule
@@ -112,17 +116,19 @@ $10^{-12}$ & 661 & 7,937 & 12.0 \\
 $10^{-15}$ & 937 & 13,121 & 14.0 \\
 $10^{-21}$ & 2,053 & 27,377 & 13.3 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 \begin{seamnote}{The headline this book was written for}
 At every budget, the colour-code route costs between twelve and fourteen
 times fewer physical qubits per logical qubit than the surface-code
-route. The gap comes from a factor of $5.6$ in the suppression factor\idx{Suppression factor},
+route. The gap comes from a factor of $5.6$
+in the suppression factor\idx{Suppression factor},
 compounded through the logarithm and then squared by the cost law.
 
 Neither of these is a claim that the colour code wins. It is a claim
-about the \emph{slope} of the two codes' scaling law\idx{Scaling law}s, and the slope is
+about the \emph{slope} of the two codes' scaling
+law\idx{Scaling law}s, and the slope is
 what determines the price of a distant goal. The comparison in the press
 --- $5\times10^{-6}$ against $1.43\times10^{-3}$ --- is a factor of
 286 in error rate today. This one is a factor of 13 in price at the
@@ -136,7 +142,7 @@ A logical qubit is not the deliverable; an algorithm is. Take a
 chemistry simulation that wants 100 logical qubits.
 
 \begin{center}
-\begin{tabular}{lrrr}
+\begin{tabularx}{\textwidth}{@{}p{1.15in} X X X X}
 \toprule
 Route & distance & physical qubits & at $10^{-21}$ per operation \\
 \midrule
@@ -145,7 +151,7 @@ Surface code & 117 & 2,737,700 & \\
 Colour code at $10^{-12}$ & 21 & 66,100 & \\
 Colour code at $10^{-15}$ & 25 & 93,700 & \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 Two hundred thousand physical qubits and thirteen million are different
@@ -153,8 +159,10 @@ engineering problems, and the second is a country-scale fabrication
 programme rather than a chip.
 
 There is also a time axis, and it deserves a rough calculation. Google's
-cycle time\idx{Cycle time} is 1.1 microseconds. If one logical operation costs on the
-order of $d$ syndrome\idx{Syndrome} rounds --- a crude but standard estimate --- then at
+cycle time\idx{Cycle time} is 1.1 microseconds.
+If one logical operation costs on the
+order of $d$ syndrome\idx{Syndrome} rounds ---
+a crude but standard estimate --- then at
 distance 117 a logical operation takes about $117 \times 1.1\,\mu$s
 $\approx$ 129 microseconds, and a billion-gate algorithm takes about
 36 hours of device time. At distance 37 the same estimate gives about 45
@@ -163,22 +171,28 @@ microseconds per operation and 12.5 hours.
 Those figures are illustrations, not forecasts: the assumption that a
 logical operation costs $d$ rounds is crude, the colour-code platform's
 cycle time is not stated in the paper that reports it, and the overhead of
-non-Clifford gates --- magic-state distillation\idx{Distillation} --- is not in either
+non-Clifford gates --- magic-state distillation\idx{Distillation}
+--- is not in either
 number. But the ratio survives all of that: the distance that the budget
 demands sets the clock rate of the whole computation.
 
 \begin{commonmyths}
-\item \textbf{``The two records are 286 times apart.''} Their error rates are not comparable. Their prices at a given budget differ by about thirteen, and that is the comparison the vocabulary supports.
+\item \textbf{``The two records are 286 times apart.''}
+Their error rates are not comparable. Their
+prices at a given budget differ by about thirteen,
+and that is the comparison the vocabulary supports.
 
 \item \textbf{``A colour code is always cheaper.''} At a fixed distance,
 yes, by about a quarter. But the distance needed for a budget is set by
 $\Lambda$, and the colour code's larger $\Lambda$ is what produces the
-factor of thirteen. If a surface-code decoder\idx{Decoder} improved $\Lambda$ from
+factor of thirteen. If a surface-code decoder\idx{Decoder}
+improved $\Lambda$ from
 $2.14$ to $12$, the two routes would meet.
 \end{commonmyths}
 
 \begin{keytakeaways}
-\item From the Quantinuum\idx{Quantinuum} paper's own fitted law and its own cost
+\item From the Quantinuum\idx{Quantinuum} paper's
+own fitted law and its own cost
 formula, a $10^{-21}$ per-operation budget requires distance 37 and
 2,053 physical qubits per logical qubit.
 \item From Google's own fitted law and its own stated cost law, the same
