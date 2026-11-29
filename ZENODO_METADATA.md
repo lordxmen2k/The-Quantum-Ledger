@@ -1,29 +1,5 @@
-# Zenodo submission — *The Quantum Ledger*
-
-The form data, in the house format. Copy the title, the description and
-the two word lists into the Zenodo form for
-`10.5281/zenodo.24659436`, and upload `output/The-Quantum-Ledger.pdf`.
-
-## DOI status, checked 29 November 2026
-
-| DOI | Status |
-|---|---|
-| `10.5281/zenodo.24659436` (this book) | **not yet live** — `doi.org` returns 404 and DataCite holds no metadata. The number is reserved and correct; the record has to be published for it to resolve. |
-| `10.5281/zenodo.24642653` (Two Motions of One Electron) | **not yet live** — same. |
-| `10.5281/zenodo.24635047` (Nobody Has Checked) | **live** — resolves to the published record, confirmed in DataCite as *"Nobody Has Checked: A Critical Audit of the Closest Attempt at P vs NP — Circuit Lower Bounds, the Exponential Time Hypothesis, and the Gap That Remains"*, publication year 2026. |
-
-A 404 from `doi.org` for a reserved Zenodo DOI is normal until the
-record is published; the DOI number itself is not in question.
-
----
-
-## Title
-
-```
-The Quantum Ledger: What Fault Tolerance Actually Costs
-```
-
-## Description
+Description
+-----------
 
 In October 2026 Quantinuum published a paper with a trapped-ion
 processor and a triangular colour code attached to it, claiming
@@ -117,61 +93,48 @@ are Dennis, Kitaev, Landahl and Preskill's. This book reads that
 literature, does the arithmetic from its own numbers, and reports what it
 establishes and what it does not.
 
-## 10 generic search words
+Subject headings
+---------------
 
-```
-quantum computing
-quantum error correction
-fault tolerance
-quantum computing book
-quantum technology
-quantum information
-error correction
-research monograph
-quantum computing hardware
-quantum computing roadmap
-```
+Quantum error correction; Fault-tolerant quantum computing; Logical
+qubits; Surface codes; Colour codes; Quantum low-density parity-check
+codes; Bosonic codes; Threshold theorem; Code distance; Quantum
+computing -- industrial; Quantum processors; Quantum computing -- United
+States -- Agencies and bureaus.
 
-## 10 specific search words
+Keywords
+--------
 
-```
-logical qubit
-code distance
-suppression factor
-surface code
-colour code
-qLDPC code
-bosonic code
-threshold theorem
-encoding rate
-physical qubit overhead
-```
+Generic (10): quantum computing; quantum error correction; fault tolerance;
+quantum computing book; quantum technology; quantum information; error
+correction; research monograph; quantum computing hardware; quantum computing
+roadmap.
 
-## Subject headings (if the form asks)
+Specific (10): logical qubit; code distance; suppression factor; surface code;
+colour code; qLDPC code; bosonic code; threshold theorem; encoding rate;
+physical qubit overhead.
 
-```
-Quantum error correction; Fault-tolerant quantum computing; Logical qubits; Surface codes; Colour codes; Quantum low-density parity-check codes; Bosonic codes; Threshold theorem; Code distance; Quantum computing -- industrial; Quantum processors; Quantum computing -- United States -- Agencies and bureaus
-```
+Notes
+-----
 
-## Other form fields
+Facts current as of 29 November 2026, 13:55 UTC. The 2026 results reported in
+Part II -- the Quantinuum colour-code result of 16 October 2026, Google's
+surface-code result of 9 December 2024 and its 28 April 2026 correction, the
+high-rate qLDPC codes, the autonomous error-correction results and the DARPA
+Quantum Benchmarking Initiative stage lists -- are cited from the journal
+papers, the preprints and the agency's own pages, and are dated at the point
+of use.
 
-* **Creators** `Mc Kenzie, Gerald Enrique Nelson`
-* **Publication type** `Book`
-* **Publisher** `Tico Internet LLC`
-* **Publication date** `2026-11-29`
-* **Version** `v1`
-* **Language** `eng`
-* **Rights** `Copyright (c) 2026 Gerald Enrique Nelson Mc Kenzie. All rights reserved.`
-* **Licence** `Apache License 2.0` (upload the licence text with the record; the repository carries no copy)
-* **ISBN** `978-1-0000-0000-0` — placeholder, to be assigned on publication; the copyright page says so
-* **Related identifiers** `10.5281/zenodo.24635047` (Nobody Has Checked);
-  `10.5281/zenodo.24642653` (Two Motions of One Electron);
-  `https://github.com/lordxmen2k/The-Quantum-Ledger` (source repository)
+DOI status, checked 29 November 2026. 10.5281/zenodo.24659436 was reserved but
+the record was not yet published, so doi.org returned 404 at the time of
+checking; the number is the one printed in the book's cover, copyright page
+and colophon, and the record must be published for it to resolve. The two
+companion titles, 10.5281/zenodo.24635047 (Nobody Has Checked) and
+10.5281/zenodo.24642653 (Two Motions of One Electron), are in the same
+position. The first of the three is already live.
 
-## Notes for the record
+Source code, the research ledger and the build notes are published at
+github.com/lordxmen2k/The-Quantum-Ledger.
 
-The three titles are marketed as a set: the first audits a contested
-claim, the second applies the same discipline to undisputed physics, and
-this one applies it to a field's own headline numbers. The book's
-currency date is 29 November 2026, 13:55 UTC, and every time-sensitive
-statement is dated where it appears.
+This book is published under the Apache License, Version 2.0. The complete
+licence text is available at apache.org/licenses/LICENSE-2.0.
