@@ -1,0 +1,87 @@
+% =====================================================================
+%  Front cover — Two Motions of One Electron
+%  Typeset standalone at the 6 x 9 in trim, full bleed.
+%  Vertical positions are measured in inches from the foot of the page.
+% =====================================================================
+\documentclass{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{microtype}
+
+\setmainfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setsansfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setmonofont[
+  UprightFont={DejaVu Sans Mono}, BoldFont={DejaVu Sans Mono Bold},
+  Ligatures={TeX}]{DejaVu Sans Mono}
+
+\definecolor{ink}{HTML}{0C1016}
+\definecolor{accent}{HTML}{8FD6C0}
+\definecolor{txt}{HTML}{E6EBEF}
+\definecolor{dim}{HTML}{8B9BA7}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+  % ---- the plate, full bleed ---------------------------------------------
+  \node[anchor=south west,inner sep=0] at (current page.south west)
+    {\includegraphics[width=\paperwidth,height=\paperheight]{../figures/cover_front_art.jpg}};
+
+  % ---- identity block ----------------------------------------------------
+  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.60in,yshift=8.40in]current page.south west)
+    {\fontsize{7.0}{8.4}\selectfont\sffamily
+     \addfontfeatures{LetterSpace=18}ORBITAL MOTION, SPIN, AND THE COUPLING};
+
+  \node[anchor=south west,inner sep=0,text=txt] at ([xshift=0.60in,yshift=7.74in]current page.south west)
+    {\fontsize{27.5}{32}\selectfont\sffamily\bfseries TWO MOTIONS};
+
+  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.60in,yshift=7.265in]current page.south west)
+    {\fontsize{27.5}{32}\selectfont\sffamily\bfseries OF ONE ELECTRON};
+
+  \fill[accent] ([xshift=0.60in,yshift=6.79in]current page.south west)
+         rectangle ([xshift=5.48in,yshift=6.82in]current page.south west);
+
+  \node[anchor=south west,inner sep=0,text=txt,align=left] at ([xshift=0.60in,yshift=6.05in]current page.south west)
+    {\fontsize{10.4}{13}\selectfont\sffamily
+     Two angular momenta, one electron, and the\\
+     coupling that made spintronics a technology};
+
+  \node[anchor=south west,inner sep=0,text=dim,align=left] at ([xshift=0.60in,yshift=5.34in]current page.south west)
+    {\fontsize{9.4}{13.5}\selectfont\sffamily\itshape
+     Spin is not the orbit. Relativity is why\\
+     they cannot be kept apart.};
+
+  % ---- credits -----------------------------------------------------------
+  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.60in,yshift=2.60in]current page.south west)
+    {\fontsize{8.4}{10}\selectfont\sffamily On the mathematics of Dirac, Bloch and Schr\"odinger};
+
+  \node[anchor=south west,inner sep=0,text=txt] at ([xshift=0.60in,yshift=2.38in]current page.south west)
+    {\fontsize{12.2}{14}\selectfont\sffamily\bfseries GERALD ENRIQUE};
+
+  \node[anchor=south west,inner sep=0,text=txt] at ([xshift=0.60in,yshift=2.175in]current page.south west)
+    {\fontsize{12.2}{14}\selectfont\sffamily\bfseries NELSON MC KENZIE};
+
+  \fill[accent] ([xshift=0.60in,yshift=1.915in]current page.south west)
+         rectangle ([xshift=1.16in,yshift=1.938in]current page.south west);
+
+  \node[anchor=south west,inner sep=0,text=dim,align=left] at ([xshift=0.60in,yshift=1.14in]current page.south west)
+    {\fontsize{8.4}{11.8}\selectfont\sffamily
+     Tico Internet LLC\\
+     2026 First Edition\\
+     Licensed under the Apache License 2.0\\
+     DOI 10.5281/zenodo.24642653};
+\end{tikzpicture}
+\null
+\end{document}

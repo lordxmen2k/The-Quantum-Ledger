@@ -1,0 +1,266 @@
+% =====================================================================
+%  Two Motions of One Electron
+%  Front matter: half-title, title page, copyright, dedication, epigraph,
+%  contents, figures, tables, preface, how to use.
+% =====================================================================
+
+% ---- Half-title ---------------------------------------------------------
+\pagestyle{plain}
+\clearpage
+\thispagestyle{empty}
+\vspace*{1.15in}
+{\sffamily\fontsize{22}{26}\selectfont\color{txt}\bookTitle\par}
+\vspace{10pt}
+{\sffamily\fontsize{11}{14}\selectfont\color{txtdim}\bookSubtitle\par}
+\vfill
+{\sffamily\small\color{txtdim}\bookAuthor\par}
+\vspace{6pt}
+{\sffamily\small\color{txtdim}\bookImprint\par}
+\clearpage
+
+% ---- Title page ---------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{0.75in}
+{\sffamily\fontsize{26}{30}\selectfont\bfseries\color{txt}\bookTitle\par}
+\vspace{12pt}
+{\sffamily\fontsize{12}{16}\selectfont\color{accent}\bookSubtitle\par}
+\vspace{22pt}
+\noindent{\color{accent}\rule{\textwidth}{1.8pt}}\par
+\vspace{18pt}
+{\sffamily\large\color{txt}\bookAuthor\par}
+\vspace{6pt}
+{\sffamily\small\color{accent}On the mathematics of Dirac, Bloch and Schr\"odinger\par}
+\vspace{8pt}
+{\sffamily\color{txtdim}\bookImprint, publisher\par}
+\vspace{4pt}
+{\sffamily\color{txtdim}\bookEdition\par
+\vspace{18pt}
+{\sffamily\small\color{txtdim}
+Facts current as of \bookFactsDate.\par}
+\vfill
+\clearpage
+
+% ---- Copyright page -----------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\color{txt}\bookTitle}\par
+\noindent{\sffamily\small\color{txtdim}\bookSubtitle}\par
+\vspace{14pt}
+\noindent\rule{\textwidth}{0.4pt}\par
+\vspace{14pt}
+\noindent{\color{txtdim}
+Copyright \textcopyright\ \bookCopyright\ \bookAuthor. All rights reserved.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+\bookImprint, publisher.\par}
+\vspace{4pt}
+\noindent{\color{txtdim}
+Edition: \bookEdition.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Subject headings: Quantum mechanics; Electron spin; Spin-orbit coupling; Dirac
+equation; Bloch sphere; Angular momentum; Spintronics; Nuclear magnetic
+resonance; Quantum computing.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Licence. This work is published under the Apache License, Version 2.0. The complete
+licence text is available at apache.org/licenses/LICENSE-2.0. The book may be copied,
+modified and redistributed, including for commercial purposes, provided that this
+notice and the attribution required by the licence are retained.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+DOI: \bookDOI.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+ISBN: 978-1-0000-0000-0 (placeholder; to be assigned on publication).\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Source code. The sources of this book, the build scripts, the research ledger and
+the figures are published at \texttt{\bookRepository}.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Attribution. The mathematics examined in this book is standard physics --- the
+work of Schr\"odinger, Pauli, Dirac, Uhlenbeck and Goudsmit, Bloch and their
+successors. This book reads that mathematics, develops it in one treatment, and
+reports what it establishes and what it does not.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Disclaimer. The author of this book is not a particle physicist and does not
+claim to be one. Where the mathematics depends on a specialist judgement, that
+dependence is named. Nothing here should be read as a claim of new physics:
+the results are standard, the treatment is the contribution, and the 2026
+results reported in Part~IV are cited from the papers that carry them, dated
+where they appear.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Facts current as of \bookFactsDate. Statements that are likely to change --- the
+logical-qubit records, the spintronics and orbitronics figures --- are
+date-stamped where they appear. Nothing in this book should be read as a
+statement about events after that date.\par}
+\vspace{8pt}
+\noindent{\color{accent}\rule{\textwidth}{0.4pt}}\par
+\vspace{8pt}
+\clearpage
+
+% ---- Dedication ---------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{1.6in}
+{\sffamily\large\color{txtdim}
+To the people who keep the two boxes apart,\par}
+\vspace{6pt}
+{\sffamily\large\color{txtdim}
+and to the one who noticed they could not be.\par}
+\clearpage
+
+% ---- Epigraph ------------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{1.35in}
+{\sffamily\itshape\fontsize{12}{17}\selectfont\color{txtdim}
+``The rotation generator that commutes with the Dirac Hamiltonian is
+$\mathbf{J} = \mathbf{L} + \mathbf{S}$, which simultaneously rotates position,
+momenta, and spin states. Neither $\mathbf{L}$ nor $\mathbf{S}$ are separately
+conserved.''\par}
+\vspace{14pt}
+{\sffamily\small\color{txtdim}
+--- MIT 8.06 \emph{Quantum Physics III}, Lecture 2: \emph{Hydrogen Fine
+Structure}\par}
+\vspace{30pt}
+{\sffamily\small\color{txtdim}
+That sentence is the seam. This book is about what is on either side of it, and
+what happens when the two sides are joined.\par}
+\clearpage
+
+% ---- Contents -----------------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\tableofcontents
+\clearpage
+
+% ---- List of figures ----------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\listoffigures
+\clearpage
+
+% ---- List of tables -----------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\listoftables
+\clearpage
+
+% ---- Preface ------------------------------------------------------------
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{Preface}{Preface}
+
+An electron carries two angular momenta. One of them says where the electron
+is. The other says nothing about where the electron is, because it is not
+about where the electron is: it is intrinsic, a quantum number attached to the
+particle the way mass and charge are, with no position to point to and no
+little ball inside spinning. For most of the twentieth century these two were
+taught in separate boxes --- the orbital one in the quantum mechanics course,
+the spin one in the solid-state course, and the interaction between them
+somewhere in the middle where nobody looked --- and the separation was a
+convenience that the physics eventually refused to extend.
+
+Relativity is what refuses it. The Dirac equation does not contain an orbital
+angular momentum and a spin angular momentum as independent quantities that
+happen to interact; it contains one four-component spinor, and the
+separation into $\mathbf{L}$ and $\mathbf{S}$ is a decomposition of that
+spinor rather than a description of two independent things. The generator of
+rotations for the Dirac Hamiltonian is $\mathbf{J} = \mathbf{L} + \mathbf{S}$,
+and the general theorem --- that $\mathbf{L}$ and $\mathbf{S}$ are not
+separately conserved --- is not a refinement or a curiosity. It is the
+statement that the two boxes cannot be kept apart.
+
+\begin{quote}
+\textbf{What this book is.} It is a treatment of the electron as two systems,
+developed separately and then joined: the orbital motion, with its wave
+function and its current and its quantised angular momentum; the spin motion,
+with its two-level algebra, its eigenvectors and its Bloch vector; and then
+the seam, where spin-orbit coupling appears, Thomas precession contributes
+its factor of one half, the Darwin term appears out of nowhere, and the Dirac
+equation says why all three were always in one equation. Then the payoff:
+what the coupling is worth, from the fine structure of the atom to the
+magnetic memory cell and the silicon spin qubit.
+
+\textbf{What this book is not.} It is not a claim of new physics. Every result
+in it is standard, and the sources are named. The Dirac hydrogen spectrum
+reproduces the fine structure; the Bloch vector precesses at the Larmor
+frequency; the spin-orbit term carries a factor of one half because of Thomas
+precession. What is new is the treatment: one book that develops both motions
+and then says exactly where they fail to be separable, and then follows the
+failure into the devices that are now built out of it.
+\end{quote}
+
+Three things about the method are worth stating at the front, because they
+shape everything that follows.
+
+\textbf{First, the mathematics is inline.} The Dirac equation is derived, not
+quoted. The Pauli equation is obtained from it. The spin-orbit term is
+computed, with its Thomas-precession factor, from the expansion of the
+relativistic energy. The Bloch vector is built from expectation values and
+shown to be a point on a sphere. The $1/c^2$ expansion is carried out term
+by term. A reader who can follow the calculus can follow the argument, and a
+reader who cannot will be told what each step was for.
+
+\textbf{Second, the history is not decoration, and it is not standard.} Felix
+Bloch did three unrelated things with the same surname: the band theory of
+solids in 1929, the theory of the domain wall in a ferromagnet in 1929, and
+the vector that carries a spin in a magnetic field in 1946 --- the last of
+them while working out nuclear induction at Stanford, at the same time as
+Purcell's group at Harvard was arriving at the same result from the other
+direction. And the equation now called Bloch's was written by Majorana
+fourteen years before Bloch published his version of it. None of this is
+hidden, and none of it is in the textbooks.
+
+\textbf{Third, the 2026 material is sourced from the papers.} Part~IV
+reports what the seam is worth now: the orbital Hall effect, which is two to
+three orders of magnitude larger than the spin effect it was expected to be
+smaller than; the silicon spin qubits that reached fault-tolerant logical
+operations in March 2026; the exchange-only processors of July 2026. These are
+dated where they appear, and where a figure came from a press release rather
+than a paper, the book says so or does not use it.
+
+A reader who wants the physics and a reader who wants the history can take
+the book in different directions: Parts~I and~II are the two motions, Part~III
+is the seam, Part~IV is the payoff, and Part~V is what is still open --- the
+$g = 2$ puzzle, the cost of a spin qubit, and the fact that the working
+theory of electron motion is still the non-relativistic one that cannot
+support the coupling.
+
+% ---- How to Use This Book ------------------------------------------------
+\chapter*{How to Use This Book}
+\addcontentsline{toc}{chapter}{How to Use This Book}
+\markboth{How to Use This Book}{How to Use This Book}
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
+
+\item[\textbf{If you want the physics.}] Parts I to III. Part I develops the
+orbital motion: the wave function and what it means for an electron to be
+somewhere, the probability current, Ehrenfest's theorem, the quantisation of
+orbital angular momentum, and the hydrogen atom as the worked example. Part II
+develops the spin motion: the two-level system, the eigenvectors as a fixed
+basis, the Bloch vector, Larmor precession, Rabi oscillations, relaxation, and
+the experiment that made spin necessary. Part III joins them.
+
+\item[\textbf{If you want the join.}] Part III alone, and in particular
+Chapter 14, where the Pauli equation is obtained from the Dirac equation and
+the three terms of order $1/c^2$ are computed rather than asserted.
+
+\item[\textbf{If you want to know why it matters now.}] Part IV, on
+spin-orbit torque memory, the topological-insulator spin source, orbitronics,
+and the silicon spin-qubit records of 2026.
+
+\item[\textbf{If you want the history.}] Chapters 19 to 21, on the three
+Bloch papers, on Majorana's prior claim, and on how the separation was taught.
+
+\item[\textbf{If you want to know what is still open.}] Part V.
+
+\item[\textbf{If you are in a hurry.}] Chapter 1 for the claim, Chapter 14 for
+the seam, and Chapter 24 for the 2026 payoff.
+\end{description}

@@ -1,0 +1,103 @@
+% =====================================================================
+%  Back cover — Two Motions of One Electron
+%  Typeset standalone at the 6 x 9 in trim, full bleed.
+%  Vertical positions are measured in inches from the foot of the page.
+% =====================================================================
+\documentclass{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{microtype}
+
+\setmainfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setsansfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setmonofont[
+  UprightFont={DejaVu Sans Mono}, BoldFont={DejaVu Sans Mono Bold},
+  Ligatures={TeX}]{DejaVu Sans Mono}
+
+\definecolor{ink}{HTML}{0C1016}
+\definecolor{accent}{HTML}{8FD6C0}
+\definecolor{txt}{HTML}{E6EBEF}
+\definecolor{dim}{HTML}{8B9BA7}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+  % ---- the plate, full bleed (a different crop from the front) ------------
+  \node[anchor=south west,inner sep=0] at (current page.south west)
+    {\includegraphics[width=\paperwidth,height=\paperheight]{../figures/cover_back_art.jpg}};
+
+  % ---- title strip -------------------------------------------------------
+  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.60in,yshift=8.26in]current page.south west)
+    {\fontsize{9.2}{11}\selectfont\sffamily\bfseries
+     {\addfontfeatures{LetterSpace=15}THE ELECTRON'S TWO MOTIONS}};
+
+  \fill[accent] ([xshift=0.60in,yshift=8.00in]current page.south west)
+         rectangle ([xshift=5.48in,yshift=8.02in]current page.south west);
+
+  \node[anchor=south west,inner sep=0,text=dim] at ([xshift=0.60in,yshift=7.66in]current page.south west)
+    {\fontsize{9.8}{12}\selectfont\sffamily Gerald Enrique Nelson Mc Kenzie};
+
+  % ---- blurb -------------------------------------------------------------
+  \node[anchor=north west,inner sep=0,text=txt,align=left] at ([xshift=0.60in,yshift=7.22in]current page.south west)
+    {\fontsize{8.3}{11.4}\selectfont\sffamily
+     An electron carries two angular momenta. One, the orbital, says where\\
+     the electron is. The other, the spin, is intrinsic: there is no position\\
+     to point to, and no little ball inside spinning. For most of the\\
+     twentieth century they were kept in separate boxes. Relativity does not\\
+     allow it.\\[7pt]
+     The Dirac equation couples them, and the coupling is not a footnote: it\\
+     is the fine structure of the atom, the mechanism in every spin-orbit\\
+     torque memory cell written since, the reason a silicon spin qubit is\\
+     hard to build --- and the reason the newest effect in the field, the\\
+     orbital Hall effect, is two to three orders of magnitude larger than\\
+     the spin effect it was expected to be smaller than.\\[7pt]
+     \textbf{The separation is a teaching convenience with an expiry date.}\\
+     This book develops both motions from first principles, derives the\\
+     coupling, and then shows that the coupling is the engineering.\\[7pt]
+     The mathematics is standard, and the history is not: Felix Bloch did\\
+     three unrelated things with the same surname --- the band theorem, Bloch\\
+     walls, and the Bloch sphere --- and the equation now called Bloch's was\\
+     written by Majorana fourteen years before Bloch published it.\\
+     \\
+     Written for readers who can follow the mathematics and want to know\\
+     where it stops.};
+
+  % ---- parts -------------------------------------------------------------
+  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.60in,yshift=3.18in]current page.south west)
+    {\fontsize{6.8}{8}\selectfont\sffamily\bfseries {\addfontfeatures{LetterSpace=18}INSIDE}};
+
+  \node[anchor=north west,inner sep=0,text=txt,align=left] at ([xshift=0.60in,yshift=3.04in]current page.south west)
+    {\fontsize{8.6}{11.6}\selectfont\sffamily
+     I \quad The Orbital Motion\\
+     II \quad The Spin Motion\\
+     III \quad The Seam\\
+     IV \quad The Payoff\\
+     V \quad What Remains Open};
+
+  % ---- footer ------------------------------------------------------------
+  \fill[dim,opacity=0.45] ([xshift=0.60in,yshift=0.92in]current page.south west)
+         rectangle ([xshift=5.48in,yshift=0.93in]current page.south west);
+
+  \node[anchor=south west,inner sep=0,text=dim] at ([xshift=0.60in,yshift=0.66in]current page.south west)
+    {\fontsize{7.6}{9.6}\selectfont\sffamily
+     Tico Internet LLC \quad\textperiodcentered\quad 2026 First Edition
+     \quad\textperiodcentered\quad Apache License 2.0};
+
+  \node[anchor=south west,inner sep=0,text=dim] at ([xshift=0.60in,yshift=0.46in]current page.south west)
+    {\fontsize{7.6}{9.6}\selectfont\sffamily DOI 10.5281/zenodo.24642653};
+\end{tikzpicture}
+\null
+\end{document}
