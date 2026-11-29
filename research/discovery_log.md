@@ -377,3 +377,91 @@ It also gives the last Part its material: the comparison of the six
 modalities, the roadmaps priced in physical qubits, DARPA's test, NIST's
 clock, and the answer to the question everybody asks, which is not yet
 answerable and should not be pretended to be.
+
+---
+
+## 29 November 2026, late: the Quantinuum paper, read in full
+
+The paper (arXiv:2610.24077) has been read from the PDF, not from the
+authors' release and not from a secondary table. What changed, and what
+the arithmetic now says.
+
+### What the paper actually says
+
+- Triangular colour codes at d = 3, 5, 7 on Quantinuum's Helios trapped-ion
+  processor (137Ba+ ions).
+- "Distances d = 3, 5 and 7 require 13, 37 and 73 qubits per memory
+  experiment." These are the paper's own numbers.
+- The code parameters are [[(3d^2+1)/4, 1, d]] for odd d. The syndrome
+  extraction is SWAP-superdense, so the ancilla count equals the data
+  count. The physical qubits per logical qubit are therefore exactly
+  (3d^2 - 1)/2: 13, 37 and 73. The cost law is a derivation, not a fit.
+- Each shot ran r = 20 syndrome-extraction rounds. The reported rate is
+  LER = (n_F/n)/(r + 1/2) = (n_F/n)/20.5, the half-round being the
+  logical state preparation. Failures and shots are pooled over the six
+  logical Pauli bases.
+- Table I, Tesseract decoder: d = 3, 15,840 shots, 178 failures,
+  5.5e-4; d = 5, 21,600 shots, 17 failures, 3.8e-5; d = 7, 29,000 shots,
+  3 failures, 5e-6.
+- Lambda is a fitted parameter. The paper fits
+  log(LER(d)) = -(log(Lambda)/2) d + c and reports Lambda = 12 (+3/-2) for
+  Tesseract, 11 for Frontier, 8 for the round-token transformer, 7 for the
+  CNN. The naive endpoint ratio is 5.5e-4/5e-6 = 110 over two doublings,
+  i.e. about 10.5 per doubling. The two are not the same number and the
+  book will say so.
+- The logical two-qubit Clifford error at d = 5 is 7e-5 per gate, with
+  Lambda = 9 (+8/-3). Unencoded, 9.5e-4; encoded at d = 3, 7e-4.
+- The paper does not state a wall-clock syndrome-round duration. It says
+  the neural decoders run "an order of magnitude faster than the syndrome
+  extraction rate", and gives decoder latencies of 0.22, 0.25 and 0.35 ms
+  per round for the CNN at d = 3, 5, 7. The book will not quote a round
+  duration, because the paper does not give one.
+
+### The arithmetic, redone
+
+From 5e-6 per round at d = 7 with Lambda = 12:
+
+    LER(d) = 5e-6 x 12^((7-d)/2)
+
+For an error budget of 1e-21 per operation (roughly what a billion-gate
+algorithm tolerates):
+
+    12^((7-d)/2) = 1e-21 / 5e-6 = 2e-16
+    (7-d)/2 = ln(2e-16)/ln(12) = -14.5457
+    d = 36.09
+
+The triangular colour code exists only at odd distances, so the answer is
+d = 37. At that distance:
+
+    n_phys = (3 x 37^2 - 1)/2 = 2,053 physical qubits per logical qubit.
+
+Against a record of 73 physical qubits per logical qubit at d = 7 on a
+98-qubit machine (78, 74 and 73 used per shot at d = 3, 5 and 7).
+
+### The sensitivity, which is the honest answer
+
+    Lambda = 12.0  (paper's weighted fit)   -> d = 37   2,053 physical
+    Lambda = 10.5  (naive endpoint ratio)    -> d = 37   2,053 physical
+    Lambda =  9.3  (round-token transformer) -> d = 39   2,281 physical
+    Lambda =  7.0  (CNN)                     -> d = 45   3,037 physical
+
+So the robust statement is: **the high thirties in distance, and roughly
+two to three thousand physical qubits per logical qubit**, against a
+published record of 73. The spread across the paper's own four decoders
+is the width of the honest answer, and it is reported rather than hidden.
+
+### Caveats that go with the number
+
+1. The extrapolation assumes Lambda continues at distances never built.
+   The paper's own data stops at d = 7.
+2. It assumes the error model, the code family and the decoder are all
+   unchanged as the distance grows. In practice the code's own overhead
+   grows with it, and every extra round of syndrome extraction is another
+   chance to fail.
+3. It assumes the target of 1e-21 per operation. The budget is a choice,
+   not a law, and Chapter 16 works through what different algorithms
+   actually need.
+4. The 1e-21 target is an *operation* error; the measured quantity is a
+   *round* error. The bridge between them is the number of rounds per
+   operation, which is itself a function of the code distance. This is the
+   least clean step in the chain and the book flags it as such.

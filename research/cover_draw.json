@@ -1,0 +1,38 @@
+{
+  "seed_material": "The Quantum Ledger: What Fault Tolerance Actually Costs | Tico Internet LLC | 2026-11-30",
+  "seed": 28681944072425766,
+  "method": "int.from_bytes(sha256(seed_material)[:8], 'big') % 2**55, then python random.Random(seed).randrange on a shrinking list, 14 draws",
+  "pool": [
+    "watercolour",
+    "Swiss / International style",
+    "blueprint / technical drawing",
+    "holographic gradient",
+    "vaporwave",
+    "minimalist geometric",
+    "retro sci-fi pulp",
+    "woodcut / linocut",
+    "isometric 3D",
+    "paper-cut layers",
+    "vintage NASA poster",
+    "cyberpunk neon",
+    "art deco",
+    "ink and line art"
+  ],
+  "draw_order": [
+    "woodcut / linocut",
+    "ink and line art",
+    "cyberpunk neon",
+    "Swiss / International style",
+    "minimalist geometric",
+    "blueprint / technical drawing",
+    "vintage NASA poster",
+    "paper-cut layers",
+    "holographic gradient",
+    "vaporwave",
+    "retro sci-fi pulp",
+    "watercolour",
+    "isometric 3D",
+    "art deco"
+  ],
+  "DRAWN": "woodcut / linocut"
+}

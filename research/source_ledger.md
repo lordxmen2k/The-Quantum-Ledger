@@ -9,7 +9,7 @@ newsletter — usable as a pointer, never as support for a technical claim.
 
 | # | Source | Identified by | Supports | Status |
 |---|---|---|---|---|
-| A1 | *Quantum error correction well below the color code threshold*, Quantinuum (23 authors) | arXiv:2610.24077, submitted 16 Oct 2026 | colour codes at d=3,5,7 on Helios; logical memory error per round 5.5e-4 / 3.8e-5 / 5e-6; Lambda = 12; logical Clifford error 7e-4 / 7e-5, Lambda = 9; the distance-scaling law | **[read]** — abstract and the results as quoted by the authors' own release |
+| A1 | *Quantum error correction well below the color code threshold*, Quantinuum (23 authors) | arXiv:2610.24077, submitted 16 Oct 2026 | colour codes at d=3,5,7 on Helios; logical memory error per round 5.5e-4 / 3.8e-5 / 5e-6; Lambda = 12; logical Clifford error 7e-4 / 7e-5, Lambda = 9; the distance-scaling law | **[read]** — the full PDF, read 29 Nov 2026: Table I transcribed, the normalisation, the fitted Lambda and the code parameters all taken from the paper itself |
 | A2 | *Quantum error correction below the surface code threshold*, Google Quantum AI and Collaborators | arXiv:2408.13687; *Nature* **638**(8052), 920--926 (9 Dec 2024); DOI `10.1038/s41586-024-08449-y` | distance-7 surface code on 101 qubits; 0.143% +/- 0.003% per cycle; Lambda = 2.14 +/- 0.02; break-even crossed by a factor of 2.4 | **[read]** |
 | A3 | *Author Correction* to the above | *Nature* **653**(8114), E5 (28 Apr 2026); DOI `10.1038/s41586-026-10559-8` | the Fig. 3a mislabelling: "Surface code distance, d" for a repetition-code panel, and a key reading "d = 3 (ref. 17)" and "d = 5" for "Ref. 17" and "This work" | **[read]** — the notice quoted in full |
 | A4 | Quantinuum, *Quantinuum Closes In on One Million Error-Free Operations* | `quantinuum.com/blog`, 19 Oct 2026 | the company's own framing: 99.9995% as "five uncorrectable errors per million operations"; 10x its September record, 100x the best published elsewhere; factor 12 per distance step; the projected error rate for a superconducting architecture | **[secondary]** — the company's own marketing, used only as evidence of what was claimed |
@@ -59,6 +59,33 @@ newsletter — usable as a pointer, never as support for a technical claim.
 
 ## D. What the ledger does not yet contain
 
-The Quantinuum paper's Table 1 in full, read from the paper; the QuEra and
-Infleqtion primary papers; the surface-code threshold under circuit-level
-noise; and the physical books at C1 and C3.
+The QuEra and Infleqtion primary papers; the surface-code threshold under
+circuit-level noise; and the physical books at C1 and C3.
+
+## D-bis. Verification note, 29 November 2026
+
+A1 was re-read in full from the arXiv PDF rather than from the authors'
+release or a secondary tabulation. Five things changed, and they are the
+load-bearing facts of the book:
+
+1. **The qubit counts are the paper's.** "Distances d = 3, 5 and 7 require
+   13, 37 and 73 qubits per memory experiment", read from the paper. The
+   word *memory experiment* matters: these are the qubits used by one
+   code block, including its syndrome ancillas.
+2. **The code parameters fix the cost law exactly.** The triangular colour
+   code has parameters [[(3d^2+1)/4, 1, d]]. With SWAP-superdense syndrome
+   extraction the ancilla count equals the data count, so the physical
+   qubits per logical qubit are exactly (3d^2 - 1)/2: 13, 37, 73 at
+   d = 3, 5, 7. This is a derivation, not a fit.
+3. **The normalisation of the headline number is now known.**
+   LER = (n_F/n)/(r + 1/2) with r = 20, so 20.5. The half-round is the
+   logical state preparation. Pooled over six logical Pauli bases.
+4. **Lambda is a fitted parameter, not a ratio.** The paper fits
+   log(LER(d)) = -(log(Lambda)/2) d + c. The naive endpoint ratio is
+   5.5e-4/5e-6 = 110 over two doublings, i.e. about 10.5 per doubling; the
+   uncertainty-weighted fit gives 12 (+3/-2). The other three decoders
+   give Lambda = 11 (Frontier), 8 (round-token transformer) and 7 (CNN).
+5. **Table I is transcribed.** Tesseract: d=3, 15,840 shots, 178 failures,
+   5.5e-4; d=5, 21,600 shots, 17 failures, 3.8e-5; d=7, 29,000 shots, 3
+   failures, 5e-6. The paper does not state a wall-clock syndrome-round
+   duration, so the book will not quote one.
