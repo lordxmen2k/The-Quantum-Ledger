@@ -23,45 +23,45 @@ permit?
 A superconducting qubit is a nonlinear oscillator --- a transmon --- whose
 anharmonicity makes $\lvert 0\rangle$ and $\lvert 1\rangle$ distinguishable
 in frequency. The physics is fast: gate times of tens to hundreds of
-nanoseconds, and in Google's Willow device a cycle time of 1.1
+nanoseconds, and in Google's Willow\idx{Willow} device a cycle time\idx{Cycle time} of 1.1
 microseconds. Coherence is the problem: the paper reports a mean $T_1$
 of 68 microseconds and a mean $T_{2,\mathrm{CPMG}}$ of 89, with a median
 qubit lifetime of $85 \pm 7$ microseconds and a best of $119 \pm 13$.
 
 The connectivity is the constraint. Transmon qubits are laid out on a
 two-dimensional chip and coupled to nearest neighbours through
-resonators and couplers. That geometry is exactly what the surface code
+resonators and couplers. That geometry is exactly what the surface code\idx{Surface code}
 wants, and it is why the surface code has been the default choice for
 superconducting hardware for a decade.
 
 \section{Trapped ions}
 
-A trapped-ion qubit is an atom held in an electromagnetic trap, with the
+A trapped-ion\idx{Trapped ion} qubit is an atom held in an electromagnetic trap, with the
 quantum information in a hyperfine or Zeeman level of one of its
 electronic states. The gate is a laser pulse, and the gate time is
 microseconds to milliseconds --- three to six orders of magnitude slower
 than a superconducting gate.
 
 In exchange, the ion is an excellent carrier of quantum information. The
-leakage structure that hurts other platforms is well controlled: in
-Helios, the qubit's computational subspace is a pair of hyperfine levels,
+leakage\idx{Leakage} structure that hurts other platforms is well controlled: in
+Helios\idx{Helios}, the qubit's computational subspace is a pair of hyperfine levels,
 and leaked population is optically pumped back by state-selective
 transitions to the $^{2}D_{5/2}$ manifold and then down to the ground
-state. The Quantinuum paper measures the result: three repump cycles
+state. The Quantinuum\idx{Quantinuum} paper measures the result: three repump cycles
 give a 6.5-fold suppression of the leaked fraction, and the repump
-improves the logical error rate by a factor of four at $d=3$ and eight at
+improves the logical error rate\idx{Logical error rate} by a factor of four at $d=3$ and eight at
 $d=5$.
 
 The connectivity is the other advantage and it is a large one: ions in a
 trap are coupled to each other by the shared motional modes, and modern
-trapped-ion systems offer all-to-all connectivity. That is what makes the
-colour code's transversal Clifford group possible at all, and it is
+trapped-ion systems offer all-to-all\idx{Connectedness, all-to-all} connectivity. That is what makes the
+colour code\idx{Colour code}'s transversal Clifford group possible at all, and it is
 why the Quantinuum paper can say that the whole Clifford group is
-transversal for this code family on this platform.
+transversal\idx{Transversal gate} for this code family on this platform.
 
 \section{Neutral atoms}
 
-A neutral-atom qubit is an atom --- usually rubidium or cesium --- held
+A neutral-atom\idx{Neutral atom} qubit is an atom --- usually rubidium or cesium --- held
 in an optical tweezer array, with the qubit in a hyperfine state and the
 operations performed by laser pulses. Two properties matter for error
 correction.
@@ -75,8 +75,8 @@ routing.
 
 The second is \emph{mid-circuit reuse}. After a logical operation, the
 atoms that are no longer needed can be reconfigured into new logical
-qubits rather than left idle. Bluvstein and colleagues reported in
-\emph{Nature} in November 2025 a fault-tolerant architecture on up to 448
+qubits rather than left idle. Bluvstein\idx{Bluvstein and colleagues} and colleagues reported in
+\emph{Nature} in November 2025 a fault-tolerant\idx{Fault tolerance} architecture on up to 448
 atoms that uses this to raise cycle rates by two orders of magnitude,
 with dozens of logical qubits and hundreds of logical teleportations on
 $\left[\!\left[7,1,3\right]\!\right]$ and
@@ -99,26 +99,26 @@ mediator --- a heralding, feed-forward scheme that is slow and lossy.
 Photonic error correction has taken a different route from the others: the
 logical qubit lives in a cavity mode rather than in a register of atoms
 or circuits, and the protection comes from engineered dissipation rather
-than from repeated measurement. Ni and colleagues reported in
+than from repeated measurement. Ni and colleagues\idx{Ni and colleagues} reported in
 \emph{Nature Physics} in November 2026 a photonic logical qubit in a
 superconducting cavity, protected by dissipation, with a lifetime around
 2.0 milliseconds --- 18\% longer than the best physical qubit in the
-setup --- and, separately, a $\sqrt{17}$ bosonic code reaching about
-1.75 milliseconds, roughly 2\% beyond break-even.
+setup --- and, separately, a $\sqrt{17}$ bosonic code\idx{Bosonic code} reaching about
+1.75 milliseconds, roughly 2\% beyond break-even\idx{Break-even}.
 
 \section{Bosonic codes}
 
 A bosonic code encodes into a single mode --- one oscillator, one
 harmonic degree of freedom --- using a lattice of states in phase space.
-The GKP code displaces the oscillator by a lattice; the cat code
+The GKP\idx{GKP code} code displaces the oscillator by a lattice; the cat code\idx{Cat code}
 superposes two coherent states; the binomial code delocalises the
 oscillator across a number of levels.
 
 The economics are entirely different from the qubit-lattice codes. One
 mode encodes one logical qubit. The overhead is not a number of physical
 qubits but a number of oscillator levels and a squeezing parameter, and
-the overhead does not grow with the code distance in the same quadratic
-way --- which is the attraction, and also the reason the threshold
+the overhead does not grow with the code distance\idx{Distance, code} in the same quadratic
+way --- which is the attraction, and also the reason the threshold\idx{Threshold}
 question is harder for them.
 
 Bosonic codes also have a property no other family has: the error is
@@ -153,14 +153,14 @@ silicon-spin entry below threshold, so silicon spin appears in this book
 as a modality without a record, and that is the whole of the claim.
 
 \begin{commonmyths}
-\item[\textbf{``Trapped ions are slow, so they are behind.''}] Gate
+\item \textbf{``Trapped ions are slow, so they are behind.''} Gate
 time and logical throughput are different quantities, and the ion-trap
 platform in the 2026 record has the lowest per-round logical error of any
-published result, plus a decoder fast enough to keep up with it.
+published result, plus a decoder\idx{Decoder} fast enough to keep up with it.
 
-\item[\textbf{``Fewer physical qubits is always better.''}] Fewer qubits
+\item \textbf{``Fewer physical qubits is always better.''} Fewer qubits
 at the same distance means a better code, not a better machine. If the
-platform's physical error rate is worse, the distance needed to reach the
+platform's physical error rate\idx{Physical error rate} is worse, the distance needed to reach the
 same logical error rate goes up and the qubit saving disappears.
 \end{commonmyths}
 

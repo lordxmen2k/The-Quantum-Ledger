@@ -13,16 +13,16 @@ a subtle thing. It is the whole distance.
 
 \section{The largest two-dimensional code ever operated}
 
-The surface code has been operated at distances three, five and seven.
-The colour code has been operated at distances three, five and seven.
+The surface code\idx{Surface code} has been operated at distances three, five and seven.
+The colour code\idx{Colour code} has been operated at distances three, five and seven.
 The largest distance of any two-dimensional topological code ever run on
 a physical device, in either family, is \textbf{seven}.
 
 The exception proves the rule rather than breaking it. Google's
 repetition-code experiments reached distance 29, which is a genuine
-distance-29 code and an impressive measurement. But a repetition code is
+distance-2\idx{Distance, code}9 code and an impressive measurement. But a repetition code\idx{Repetition code} is
 one-dimensional: it has no geometry, it does not test the surface code's
-interleaving, its ancilla routing, or its boundary conditions, and its
+interleaving, its ancilla\idx{Ancilla qubit} routing, or its boundary conditions, and its
 cost law is linear rather than quadratic. It is a probe of the hardware,
 not a step towards the distance that the two-dimensional codes need.
 
@@ -30,7 +30,7 @@ Every other large-distance result in the 2026 record is a simulation. The
 $\left[\!\left[2304,\;1156,\;<14\right]\!\right]$ code of Xu and
 colleagues is a simulated result at $p = 0.1\%$ circuit-level noise. The
 distance-117 surface code and the distance-37 colour code of
-Chapter~\ref{ch:extrapolation} are extrapolations. The neutral-atom
+Chapter~\ref{ch:extrapolation} are extrapolations. The neutral-atom\idx{Neutral atom}
 results of Bluvstein and colleagues use
 $\left[\!\left[7,1,3\right]\!\right]$ and
 $\left[\!\left[16,6,4\right]\!\right]$ --- distances three and four.
@@ -55,7 +55,7 @@ Stated precisely, the assumption that has not been tested is this:
 \begin{quote}
 That a two-dimensional topological code at distance $d$, operated on
 hardware whose per-operation error rate is comparable to the present
-machines', with a decoder that keeps up, will have a logical error rate
+machines', with a decoder\idx{Decoder} that keeps up, will have a logical error rate\idx{Logical error rate}
 close to the fitted law's prediction --- and that the physical qubits
 consumed will be close to the cost law's prediction --- simultaneously,
 at distances far beyond any built.
@@ -74,8 +74,8 @@ whether the law holds, bends, or saturates.
 $(3d^{2}-1)/2$ are identities, not fits --- and so this part is not in
 doubt as arithmetic. What is in doubt is whether a device of that size
 can hold the same per-operation error rate. A larger device has more
-qubits, more neighbours, more crosstalk partners, more opportunities for
-leakage to spread, and more heat. There is no evidence in the record
+qubits, more neighbours, more crosstalk\idx{Crosstalk} partners, more opportunities for
+leakage\idx{Leakage} to spread, and more heat. There is no evidence in the record
 that $p$ stays constant as the device grows, and there is a reason to
 think it will not.
 
@@ -89,7 +89,7 @@ usable at distance thirty-seven.
 Three reasons to be less pessimistic than the above suggests, and they
 are not small.
 
-The first is that the Quantinuum paper's hardware-level leakage repump
+The first is that the Quantinuum\idx{Quantinuum} paper's hardware-level leakage repump
 changed the logical error rate by a factor of four and eight. If
 engineering improvements of that size are available in the error
 mechanisms rather than only in the gates, then the effective $p$ can
@@ -102,22 +102,22 @@ which means the distance-37 device could be 2,053 qubits or 82. The
 number that has to be built gets smaller, and smaller devices are
 easier to build and easier to keep coherent.
 
-The third is that the error budget itself is a choice. If the
+The third is that the error budget\idx{Error budget} itself is a choice. If the
 application needs $10^{-12}$ rather than $10^{-21}$, the colour-code
 route asks for distance 21 and 661 physical qubits per logical qubit
 rather than distance 37 and 2,053 --- a factor of three nearer to what
 exists.
 
 \begin{commonmyths}
-\item[\textbf{``Distance 7 to distance 37 is just more of the same.''}]
+\item \textbf{``Distance 7 to distance 37 is just more of the same.''}
 It is five times more qubits, a decoder with twenty-eight times more
-detection events, a larger device with different crosstalk, and a
+detection event\idx{Detection event}s, a larger device with different crosstalk, and a
 probability that new failure modes appear. It is the first time in the
 field's history that a code would have to cross a regime nobody has
 entered.
 
-\item[\textbf{``The extrapolation is hopeless because of the
-correction.''}] The correction is a well-understood mathematical object
+\item \textbf{``The extrapolation is hopeless because of the
+correction.''} The correction is a well-understood mathematical object
 and the correction itself was published and noticed within five months.
 The extrapolation's fragility is about scale, not about sloppiness.
 \end{commonmyths}
@@ -127,7 +127,7 @@ The extrapolation's fragility is about scale, not about sloppiness.
 hardware is distance seven, and every larger distance in the 2026 record
 is a simulation or an extrapolation.
 \item The untested assumption has three independent parts --- the
-logical error rate at scale, the constancy of the physical error rate as
+logical error rate at scale, the constancy of the physical error rate\idx{Physical error rate} as
 the device grows, and the decoder's ability to keep up --- and each can
 fail without the others.
 \item There are three reasons for cautious optimism: leakage-repump

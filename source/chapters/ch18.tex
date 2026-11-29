@@ -43,15 +43,15 @@ $100{,}000$ physical qubits for $2{,}000$ logical qubits is
 
 Now apply the cost laws of Chapter~\ref{ch:cost}. A surface code at
 fifty physical qubits per logical qubit satisfies $2d^{2}-1 = 50$,
-which gives $d \approx 5.05$. A colour code at fifty physical qubits
+which gives $d \approx 5.05$. A colour code\idx{Colour code} at fifty physical qubits
 per logical qubit satisfies $(3d^{2}-1)/2 = 50$, which gives $d \approx
 5.80$.
 
 So whatever distance IBM's Blue Jay logical qubits run at, it is
 approximately distance five --- not distance seven, and certainly not
 distance twenty-one. IBM's own choice of code family matters here: the
-Gross code is a low-overhead code chosen partly because its rate is
-higher than the surface code's, which is how fifty physical qubits per
+Gross code\idx{Gross code} is a low-overhead code chosen partly because its rate is
+higher than the surface code\idx{Surface code}'s, which is how fifty physical qubits per
 logical qubit is achievable at all. At the surface code's planar rate of
 $1/d^{2}$, fifty physical qubits per logical qubit would be a distance of
 about seven, and IBM is claiming something better than that.
@@ -64,7 +64,7 @@ five'', and the distance is what determines whether the machine can run
 an algorithm.
 
 It is also worth noting what the roadmap's other number implies. One
-billion logical gates at distance five, with a logical operation costing
+billion logical gate\idx{Logical gate}s at distance five, with a logical operation costing
 roughly $d$ rounds, is on the order of a million seconds of device time
 for the gates alone --- a hundred days of continuous running, before
 anything else. The gate count and the distance are not independent, and
@@ -96,18 +96,18 @@ evidence of what the field's own roadmaps look like and what they leave
 out, which is the distance.
 
 \begin{commonmyths}
-\item[\textbf{``IBM will have 2,000 fault-tolerant logical qubits in
-2033.''}} It will have 2,000 logical qubits at approximately distance
-five, on the arithmetic of IBM's own published physical-qubit count. At
-distance five the code corrects two errors, not the thousands a
-large-scale application needs.
+\item \textbf{``IBM will have 2,000 fault-tolerant\idx{Fault tolerance} logical qubits in
+2033.''} It will have 2,000 logical qubits at approximately distance five, on the arithmetic of IBM's own published physical-qubit count. At distance five the code corrects two errors, not the thousands a large-scale application needs.
 
-\item[\textbf{``Roadmap logical qubits are the same as record logical
-qubits.''}} The records in Chapter~\ref{ch:comparison} are single
-logical qubits at distance seven, on 73 and 97 physical qubits. A
-roadmap's logical qubits are a different object entirely, and the
-denominator is what tells them apart.
-\end{commonmyths}
+\item \textbf{``Roadmap logical qubits are the same as record logical
+qubits.''} The records in Chapter~\ref{ch:comparison} are single logical qubits at distance seven, on 73 and 97 physical qubits. A roadmap's logical qubits are a different object entirely, and the denominator is what tells them apart. \end{commonmyths}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_roadmap.pdf}
+\caption{Physical qubits per logical qubit, implied by the published roadmaps. The vertical lines mark the published record at distance seven for the two codes of this book. IBM's Blue Jay figure is computed from IBM's own published physical-qubit count; the QuEra figures are from the company's own roadmap and are used only as evidence of what a roadmap states.}
+\label{fig:roadmap}
+\end{figure}
 
 \section{What a roadmap should say}
 
@@ -116,33 +116,17 @@ Four numbers, and any of them can be checked against the others.
 \begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
   labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
 
-\item[\textbf{The physical qubit count.} The only number in the set that
-is not derivable from the others, and the only one that constrains
-anything.
+\item[\textbf{The physical qubit count.}]
+The only number in the set that is not derivable from the others, and the only one that constrains anything.
 
-\item[\textbf{The distance.} Which determines how many errors the code
-tolerates, and therefore how far the logical error rate is from the
-budget.
+\item[\textbf{The distance.}]
+Which determines how many errors the code tolerates, and therefore how far the logical error rate\idx{Logical error rate} is from the budget.
 
-\item[\textbf{The logical error rate per operation.} Which, combined
-with the distance, gives the suppression factor and therefore the
-extrapolation.
+\item[\textbf{The logical error rate per operation.}]
+Which, combined with the distance, gives the suppression factor\idx{Suppression factor} and therefore the extrapolation.
 
-\item[\textbf{The gate count, and the clock rate.} Which together give
-the wall-clock time, and which together with the distance give the
-device-time requirement.
-\end{description}
-
-\begin{seamnote}{The useful transformation}
-Any logical-qubit count can be turned into a distance if the physical
-count is given, because the cost laws are known:
-
-\[
-d \;=\; \sqrt{\frac{n_{\mathrm{phys}}+1}{2}}
-\quad\text{(surface code)},\qquad
-d \;=\; \sqrt{\frac{2\,n_{\mathrm{phys}}+1}{3}}
-\quad\text{(colour code)}.
-\]
+\item[\textbf{The gate count, and the clock rate.}]
+Which together give the wall-clock time, and which together with the distance give the device-time requirement. \end{description} \begin{seamnote}{The useful transformation} Any logical-qubit count can be turned into a distance if the physical count is given, because the cost laws are known: \[ d \;=\; \sqrt{\frac{n_{\mathrm{phys}}+1}{2}} \quad\text{(surface code)},\qquad d \;=\; \sqrt{\frac{2\,n_{\mathrm{phys}}+1}{3}} \quad\text{(colour code)}. \
 
 Do this for every roadmap in the field, and the roadmaps that survive
 the transformation are the ones that state a distance. The rest are

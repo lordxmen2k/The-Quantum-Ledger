@@ -7,7 +7,7 @@
 
 \thispagestyle{opener}
 
-The distance-scaling law is the single most-used object in this field and
+The distance-scaling law\idx{Scaling law} is the single most-used object in this field and
 the single most-misused. It is a fit to a straight line in a
 semi-logarithmic plot, and every one of its uses is an extrapolation
 unless the user says otherwise.
@@ -26,7 +26,7 @@ statement reparameterised so that the fitted quantity is a suppression
 factor:
 
 \begin{equation}
-\log \mathrm{LER}(d) = -\frac{\log\Lambda}{2}\,d + c.
+\log \mathrm{LER\idx{Logical error rate}}(d) = -\frac{\log\Lambda}{2}\,d + c.
 \label{eq:logical-law}
 \end{equation}
 
@@ -38,20 +38,20 @@ The two are identical. Matching them gives
 \end{equation}
 
 so that $\Lambda = p_{\mathrm{th}}/p$ in the limit where $A$ is absorbed
-into $c$ --- that is, $\Lambda$ is the ratio of the threshold to the
-actual physical error rate, expressed as a suppression per two steps in
+into $c$ --- that is, $\Lambda$ is the ratio of the threshold\idx{Threshold} to the
+actual physical error rate\idx{Physical error rate}, expressed as a suppression per two steps in
 distance.
 
 \begin{deeper}{Reading $\Lambda$ as a threshold statement}
 This is a useful translation. Google's $\Lambda = 2.14$ for a
-circuit-level surface code means its effective physical error rate sits at
-roughly half the threshold. Quantinuum's $\Lambda = 12$ means the
-trapped-ion platform's effective error rate sits at about an eighth of
+circuit-level surface code\idx{Surface code} means its effective physical error rate sits at
+roughly half the threshold. Quantinuum\idx{Quantinuum}'s $\Lambda = 12$ means the
+trapped-ion\idx{Trapped ion} platform's effective error rate sits at about an eighth of
 the threshold.
 
 That is a statement about operating margin, and it is the reason the
 trapped-ion result extrapolates so much further. It is also a statement
-about the code, not just the device: the colour code's threshold is
+about the code, not just the device: the colour code\idx{Colour code}'s threshold is
 generally believed to be lower than the surface code's under
 circuit-level noise, so the trapped-ion platform's larger margin is doing
 the work.
@@ -66,44 +66,23 @@ enumerating, because Chapter~\ref{ch:caveats} returns to each one.
 \begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
   labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
 
-\item[\textbf{1. The noise is independent.} Every gate fails on its
-own, with no correlation to any other. This is the assumption that real
-hardware breaks most often, and the one whose violation is easiest to
-detect: a correlated event that damages many qubits at once is invisible
-to the scaling law's logic, because the law counts independent
-opportunities.
+\item[\textbf{1. The noise is independent.}]
+Every gate fails on its own, with no correlation to any other. This is the assumption that real hardware breaks most often, and the one whose violation is easiest to detect: a correlated event that damages many qubits at once is invisible to the scaling law's logic, because the law counts independent opportunities.
 
-\item[\textbf{2. The noise model is the same at every distance.} The
-circuit that extracts the syndrome at $d=37$ is not the circuit that
-extracted it at $d=7$. It has more operations, more rounds, more
-ancillas, and more opportunities to fail. The law assumes the measured
-$p$ continues to describe the physical hardware.
+\item[\textbf{2. The noise model is the same at every distance.}]
+The circuit that extracts the syndrome\idx{Syndrome} at $d=37$ is not the circuit that extracted it at $d=7$. It has more operations, more rounds, more ancilla\idx{Ancilla qubit}s, and more opportunities to fail. The law assumes the measured $p$ continues to describe the physical hardware.
 
-\item[\textbf{3. The decoder stays optimal.} The $\Lambda$ you fit
-belongs to a decoder. A different decoder --- the paper's own four
-decoders gave 12, 11, 8 and 7 on identical data --- gives a different
-$\Lambda$, and a decoder that cannot keep up with the syndrome stream
-gives a worse one still, because the syndrome it misses is a logical
-error.
+\item[\textbf{3. The decoder\idx{Decoder} stays optimal.}]
+The $\Lambda$ you fit belongs to a decoder. A different decoder --- the paper's own four decoders gave 12, 11, 8 and 7 on identical data --- gives a different $\Lambda$, and a decoder that cannot keep up with the syndrome stream gives a worse one still, because the syndrome it misses is a logical error.
 
-\item[\textbf{4. The gate errors do not scale with distance.} Logical
-gates are applied transversally in the colour code, so a logical gate
-costs one physical gate per data qubit rather than one per logical gate.
-That is why the paper's Clifford error at $d=5$ is $7\times10^{-5}$
-rather than $3.8\times10^{-5}$: the gate is a different object from the
-memory, with a different error rate.
+\item[\textbf{4. The gate errors do not scale with distance.}]
+Logical gates are applied transversal\idx{Transversal gate}ly in the colour code, so a logical gate\idx{Logical gate} costs one physical gate per data qubit rather than one per logical gate. That is why the paper's Clifford error at $d=5$ is $7\times10^{-5}$ rather than $3.8\times10^{-5}$: the gate is a different object from the memory, with a different error rate.
 
-\item[\textbf{5. The extrapolation is linear in $d$.} The law says the
-log of the error rate falls linearly with distance, with no saturation.
-Below-threshold surface-code data shows exactly this behaviour over
-three or four points. Whether it continues for twenty more steps is not
-known.
+\item[\textbf{5. The extrapolation is linear in $d$.}]
+The law says the log of the error rate falls linearly with distance, with no saturation. Below-threshold surface-code data shows exactly this behaviour over three or four points. Whether it continues for twenty more steps is not known.
 
-\item[\textbf{6. The constant $A$ stays constant.} $A$ is a prefactor
-that depends on the code, the noise model and the decoder. It is usually
-fitted alongside the slope, which means it is not independently
-constrained, and it multiplies every extrapolated number.
-\end{description}
+\item[\textbf{6. The constant $A$ stays constant.}]
+$A$ is a prefactor that depends on the code, the noise model and the decoder. It is usually fitted alongside the slope, which means it is not independently constrained, and it multiplies every extrapolated number. \end{description}
 
 \section{Why the law is nonetheless the right tool}
 
@@ -114,7 +93,7 @@ nothing --- is not a plan.
 The threshold theorem says a code family exists whose logical error rate
 can be made arbitrarily small, provided $p$ is below threshold. The
 distance-scaling law says approximately how much distance that costs. A
-reader who wants to know what fault tolerance will cost has to use
+reader who wants to know what fault tolerance\idx{Fault tolerance} will cost has to use
 something of this shape, and the honest thing is to use it while saying
 what it assumes.
 
@@ -130,12 +109,12 @@ band, and it should be propagated. Chapter~\ref{ch:spread} does that.
 \end{seamnote}
 
 \begin{commonmyths}
-\item[\textbf{``The scaling law is proven.''}] The \emph{threshold
+\item \textbf{``The scaling law is proven.''} The \emph{threshold
 theorem} is proven, in the sense that a rigorous bound exists. The
 \emph{distance-scaling law} is empirical, fitted to finite data, and its
 continuation is an assumption.
 
-\item[\textbf{``$\Lambda$ is a property of the hardware.''}] It is a
+\item \textbf{``$\Lambda$ is a property of the hardware.''} It is a
 property of the hardware, the code, the noise model and the decoder
 together. The same data gave four different values.
 \end{commonmyths}

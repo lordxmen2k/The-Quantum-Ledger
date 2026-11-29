@@ -44,22 +44,22 @@ This is the least clean link, and it is usually omitted entirely.
 
 The papers measure a per-round error. The algorithm needs a per-operation
 error. The bridge is the number of rounds $R(d)$ required to execute one
-logical operation at distance $d$, and $R(d)$ is not a constant. It
-grows at least linearly with $d$, because a logical gate is itself a
+logical operation at distance $d$\idx{Distance, code}, and $R(d)$ is not a constant. It
+grows at least linearly with $d$, because a logical gate\idx{Logical gate} is itself a
 sequence of rounds, and for non-Clifford gates it is much larger, because
-those gates need magic states.
+those gates need magic state\idx{Magic state}s.
 
 Three separate consequences follow, and none of them is in the
 headline.
 
-First, the effective per-operation error is $R(d)\times\mathrm{LER}(d)$,
+First, the effective per-operation error is $R(d)\times\mathrm{LER\idx{Logical error rate}}(d)$,
 so a code at a given distance with a given per-round error is worse for
-computation than for memory. The Quantinuum paper's own numbers show
+computation than for memory. The Quantinuum\idx{Quantinuum} paper's own numbers show
 this: $5\times10^{-6}$ per round at $d=7$ for the memory, and
 $7\times10^{-5}$ per logical two-qubit Clifford at $d=5$.
 
 Second, the magic-state overhead is not in the calculation at all.
-Producing a non-Clifford gate fault-tolerantly requires distillation,
+Producing a non-Clifford gate fault-tolerant\idx{Fault tolerance}ly requires distillation,
 which costs additional logical qubits and additional time, and which
 contributes its own error. An estimate of fault-tolerance cost that
 counts only Clifford gates is an estimate of a computation nobody wants
@@ -67,7 +67,7 @@ to run.
 
 Third, $R(d)$ grows with $d$, so the per-round error must fall faster
 than the per-operation error would suggest. This tightens the
-requirement on the scaling law rather than loosening it.
+requirement on the scaling law\idx{Scaling law} rather than loosening it.
 
 \section{Link three: the fitted law continues}
 
@@ -82,12 +82,12 @@ Four things could break the continuation, and each has a mechanism.
 \begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
   labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
 
-\item[\textbf{The circuit changes.}] At $d=37$ the syndrome-extraction
+\item[\textbf{The circuit changes.}] At $d=37$ the syndrome\idx{Syndrome}-extraction
 circuit is a different circuit, with more operations per round and more
-rounds per logical gate. If the effective physical error rate of the
+rounds per logical gate. If the effective physical error rate\idx{Physical error rate} of the
 circuit rises with $d$ --- and it can, because a larger code is a
-larger target for crosstalk and leakage --- the scaling flattens. The
-rotated-surface-code study that counted 1,320 detection events at $d=11$
+larger target for crosstalk\idx{Crosstalk} and leakage --- the scaling flattens. The
+rotated-surface-code study that counted 1,320 detection event\idx{Detection event}s at $d=11$
 against 24 at $d=3$ is measuring the beginning of this effect.
 
 \item[\textbf{Correlated errors set a floor.}] If a rare event corrupts
@@ -95,19 +95,14 @@ many qubits at once, the independent-error logic fails and the logical
 error rate stops falling. Google's own repetition-code measurements to
 distance 29 found exactly this: the limit was correlated events
 occurring about once an hour, roughly $3\times10^{9}$ cycles. A
-distance-117 surface code running for 36 hours would experience about
+distance-117 surface code\idx{Surface code} running for 36 hours would experience about
 thirty such events.
 
-\item[\textbf{Leakage and crosstalk grow with the code.}} Leakage was
-the dominant error source in the Google experiment, and the paper's
-own error budget attributes a substantial share of $1/\Lambda$ to data
-qubit leakage. A code with fifty times as many qubits has fifty times
-as much leakage to manage.
+\item[\textbf{Leakage and crosstalk grow with the code.}]
+Leakage was the dominant error source in the Google experiment, and the paper's own error budget\idx{Error budget} attributes a substantial share of $1/\Lambda$ to data qubit leakage\idx{Leakage}. A code with fifty times as many qubits has fifty times as much leakage to manage.
 
-\item[\textbf{Decoder floor.}} As Chapter~\ref{ch:spread} showed, a
-real-time decoder's approximation gives a logical error floor. A floor
-does not fall with distance, so the law must eventually bend towards it.
-\end{description}
+\item[\textbf{Decoder floor.}]
+As Chapter~\ref{ch:spread} showed, a real-time decoder's approximation gives a logical error floor. A floor does not fall with distance, so the law must eventually bend towards it. \end{description}
 
 \section{Link four: the code family's rate stays put}
 
@@ -117,7 +112,7 @@ one half, and Chapter~\ref{ch:cost} showed what a rate change does to
 the bill: a factor of twenty-five.
 
 This cuts both ways, and it is the reason the arithmetic in this book
-should be read as a snapshot. The colour code's twenty-five per cent
+should be read as a snapshot. The colour code\idx{Colour code}'s twenty-five per cent
 saving over the surface code is a property of the colour code at $d=7$,
 on the assumption that the codes are otherwise comparable. It says
 nothing about the codes that will exist in ten years, and the direction
@@ -134,13 +129,13 @@ distance at which that becomes true rather than about whether it does.
 \end{seamnote}
 
 \begin{commonmyths}
-\item[\textbf{``The caveats mean the number is meaningless.''}] They mean
+\item \textbf{``The caveats mean the number is meaningless.''} They mean
 the number is an extrapolation with a stated method and a stated
 uncertainty, which is what every distance-to-budget calculation in this
 field is. The alternative --- quoting only today's error rate --- is not
 more honest, it is just less informative.
 
-\item[\textbf{``Only the experiment counts.''}] Distance 37 has not been
+\item \textbf{``Only the experiment counts.''} Distance 37 has not been
 built. Neither has distance 117. The difference between them is that one
 extrapolation is five times past the data and the other is seventeen
 times, and that is a difference worth reporting.
@@ -154,7 +149,7 @@ family's rate. Each is an assumption.
 always omitted; the magic-state overhead is not in the calculation at
 all.
 \item Four mechanisms could break the continuation: a changing circuit,
-correlated-error floors, growing leakage, and decoder floors.
+correlated-error floors, growing leakage, and decoder\idx{Decoder} floors.
 \item The caveats move the confidence, not the shape. The shape comes
 from a ratio of two slopes measured the same way.
 \end{keytakeaways}

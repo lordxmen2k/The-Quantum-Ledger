@@ -1,0 +1,38 @@
+\babel@toc {english}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces The three-qubit repetition code. The two parity checks $Z_{1}Z_{2}$ and $Z_{2}Z_{3}$ are measured rather than the qubits, so the encoded state survives the measurement, and the pair of outcomes names the error without naming the state.\relax }}{10}{figure.caption.3}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces The distance is the length of the shortest error chain that the stabilisers cannot detect. On a patch of lattice, a chain of $d$ errors runs from one boundary to the other, and no shorter chain produces the same syndrome as any other.\relax }}{15}{figure.caption.4}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {11.1}{\ignorespaces The two 2026 records as a ledger. The upper three rows are what the announcements report; the fourth is what the same two papers' numbers imply for a $10^{-21}$ per-operation budget. The gap between the two blocks is the subject of Part~III.\relax }}{57}{figure.caption.5}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {12.1}{\ignorespaces The denominator, as a function of distance. Both laws are exact: $2d^{2}-1$ physical qubits per logical qubit for the surface code and $(3d^{2}-1)/2$ for the colour code with SWAP-superdense syndrome extraction. The marked points are the published record at $d=7$ and the distances the two budgets of Chapter~15 demand.\relax }}{62}{figure.caption.6}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {14.1}{\ignorespaces The distance an error budget demands, on both routes, from the two papers' own fitted suppression factors. Both curves are steep on a log--log plot, which is the point: a factor of ten in the budget costs roughly a factor of four in distance, and hence roughly sixteen in physical qubits.\relax }}{71}{figure.caption.7}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {15.1}{\ignorespaces The two records on one axis. The open circles are the three measured points of the Quantinuum experiment; both curves are the papers' own fitted laws, extended past the measured range. The separation between the two curves is what this chapter converts into a price.\relax }}{76}{figure.caption.8}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {18.1}{\ignorespaces Physical qubits per logical qubit, implied by the published roadmaps. The vertical lines mark the published record at distance seven for the two codes of this book. IBM's Blue Jay figure is computed from IBM's own published physical-qubit count; the QuEra figures are from the company's own roadmap and are used only as evidence of what a roadmap states.\relax }}{89}{figure.caption.9}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {20.1}{\ignorespaces DARPA's three stages as of 8 October 2026, with the performers in each. Stage C is a test of whether a design can be constructed as intended; it is not a ranking of current logical error rates.\relax }}{98}{figure.caption.10}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {25.1}{\ignorespaces The classical cost of decoding against the quantum cost of the code, from the published detector and data-qubit counts at distances 3 and 11. The fitted exponents are $3.08$ and $2.00$: the classical work grows faster than the physical qubits.\relax }}{122}{figure.caption.11}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }

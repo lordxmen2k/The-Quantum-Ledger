@@ -21,7 +21,7 @@ checked, redone, or disagreed with.
 \toprule
 Input & Value & Source \\
 \midrule
-Colour code, $\mathrm{LER}(7)$ & $5\times10^{-6}$ per round
+Colour code, $\mathrm{LER\idx{Logical error rate}}(7)$ & $5\times10^{-6}$ per round
   & arXiv:2610.24077, Table~I \\
 Colour code, $\Lambda$ & $12^{+3}_{-2}$ & the same, fitted \\
 Colour code, cost law & $(3d^{2}-1)/2$ & the same, derived \\
@@ -65,7 +65,7 @@ $10^{-21}$ & 36.09 & 37 & \textbf{2,053} & $28.1\times$ \\
 \end{tabular}
 \end{center}
 
-The published record for a distance-seven colour code is 73 physical
+The published record for a distance-seven colour code\idx{Colour code} is 73 physical
 qubits per logical qubit, on a 98-qubit machine. Reaching the $10^{-21}$
 budget by this route means a factor of twenty-eight more qubits per
 logical qubit.
@@ -90,9 +90,16 @@ $10^{-21}$ & 116.90 & 117 & \textbf{27,377} & $282\times$ \\
 \end{tabular}
 \end{center}
 
-Google's distance-seven surface code used 97 physical qubits per logical
+Google's distance-seven surface code\idx{Surface code} used 97 physical qubits per logical
 qubit. Reaching the $10^{-21}$ budget by the surface-code route means
 about $2.8\times10^{4}$ physical qubits per logical qubit.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_compare.pdf}
+\caption{The two records on one axis. The open circles are the three measured points of the Quantinuum experiment; both curves are the papers' own fitted laws, extended past the measured range. The separation between the two curves is what this chapter converts into a price.}
+\label{fig:compare}
+\end{figure}
 
 \section{The comparison, which is the point}
 
@@ -111,11 +118,11 @@ $10^{-21}$ & 2,053 & 27,377 & 13.3 \\
 \begin{seamnote}{The headline this book was written for}
 At every budget, the colour-code route costs between twelve and fourteen
 times fewer physical qubits per logical qubit than the surface-code
-route. The gap comes from a factor of $5.6$ in the suppression factor,
+route. The gap comes from a factor of $5.6$ in the suppression factor\idx{Suppression factor},
 compounded through the logarithm and then squared by the cost law.
 
 Neither of these is a claim that the colour code wins. It is a claim
-about the \emph{slope} of the two codes' scaling laws, and the slope is
+about the \emph{slope} of the two codes' scaling law\idx{Scaling law}s, and the slope is
 what determines the price of a distant goal. The comparison in the press
 --- $5\times10^{-6}$ against $1.43\times10^{-3}$ --- is a factor of
 286 in error rate today. This one is a factor of 13 in price at the
@@ -146,8 +153,8 @@ engineering problems, and the second is a country-scale fabrication
 programme rather than a chip.
 
 There is also a time axis, and it deserves a rough calculation. Google's
-cycle time is 1.1 microseconds. If one logical operation costs on the
-order of $d$ syndrome rounds --- a crude but standard estimate --- then at
+cycle time\idx{Cycle time} is 1.1 microseconds. If one logical operation costs on the
+order of $d$ syndrome\idx{Syndrome} rounds --- a crude but standard estimate --- then at
 distance 117 a logical operation takes about $117 \times 1.1\,\mu$s
 $\approx$ 129 microseconds, and a billion-gate algorithm takes about
 36 hours of device time. At distance 37 the same estimate gives about 45
@@ -156,24 +163,22 @@ microseconds per operation and 12.5 hours.
 Those figures are illustrations, not forecasts: the assumption that a
 logical operation costs $d$ rounds is crude, the colour-code platform's
 cycle time is not stated in the paper that reports it, and the overhead of
-non-Clifford gates --- magic-state distillation --- is not in either
+non-Clifford gates --- magic-state distillation\idx{Distillation} --- is not in either
 number. But the ratio survives all of that: the distance that the budget
 demands sets the clock rate of the whole computation.
 
 \begin{commonmyths}
-\item[\textbf{``The two records are 286 times apart.''}} Their error
-rates are not comparable. Their prices at a given budget differ by about
-thirteen, and that is the comparison the vocabulary supports.
+\item \textbf{``The two records are 286 times apart.''} Their error rates are not comparable. Their prices at a given budget differ by about thirteen, and that is the comparison the vocabulary supports.
 
-\item[\textbf{``A colour code is always cheaper.''}] At a fixed distance,
+\item \textbf{``A colour code is always cheaper.''} At a fixed distance,
 yes, by about a quarter. But the distance needed for a budget is set by
 $\Lambda$, and the colour code's larger $\Lambda$ is what produces the
-factor of thirteen. If a surface-code decoder improved $\Lambda$ from
+factor of thirteen. If a surface-code decoder\idx{Decoder} improved $\Lambda$ from
 $2.14$ to $12$, the two routes would meet.
 \end{commonmyths}
 
 \begin{keytakeaways}
-\item From the Quantinuum paper's own fitted law and its own cost
+\item From the Quantinuum\idx{Quantinuum} paper's own fitted law and its own cost
 formula, a $10^{-21}$ per-operation budget requires distance 37 and
 2,053 physical qubits per logical qubit.
 \item From Google's own fitted law and its own stated cost law, the same

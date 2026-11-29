@@ -7,9 +7,9 @@
 
 \thispagestyle{opener}
 
-Every decoder is a machine for inverting an error model. It assumes
+Every decoder\idx{Decoder} is a machine for inverting an error model. It assumes
 something about how errors arrive, and it is right as often as that
-assumption holds. The scaling law of Chapter~\ref{ch:law} is likewise a
+assumption holds. The scaling law\idx{Scaling law} of Chapter~\ref{ch:law} is likewise a
 statement about an error model, and it inherits every weakness of one.
 
 \section{What the models assume}
@@ -26,99 +26,33 @@ fails.
 \begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
   labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
 
-\item[\textbf{Crosstalk.} A gate on one qubit perturbs a neighbour.
-This is a systematic, geometry-dependent correlation, and it scales with
-the density of the device --- which means it gets worse as the code gets
-bigger, in a way the law does not contain.
+\item[\textbf{Crosstalk.}]
+A gate on one qubit perturbs a neighbour. This is a systematic, geometry-dependent correlation, and it scales with the density of the device --- which means it gets worse as the code gets bigger, in a way the law does not contain.
 
-\item[\textbf{Leakage.} A qubit leaves its computational subspace and
-stays there. In the Google experiment leakage is a major contributor to
-$1/\Lambda$, and in the Quantinuum experiment the hardware repump scheme
-improves the logical error rate by factors of four and eight. Leakage is
-correlated across a leakage-reduction operation and it is persistent.
+\item[\textbf{Leakage.}]
+A qubit leaves its computational subspace and stays there. In the Google experiment leakage\idx{Leakage} is a major contributor to $1/\Lambda$, and in the Quantinuum\idx{Quantinuum} experiment the hardware repump scheme improves the logical error rate\idx{Logical error rate} by factors of four and eight. Leakage is correlated across a leakage-reduction operation and it is persistent.
 
-\item[\textbf{Spectator coupling.} A qubit that is idling during a
-distant two-qubit gate accumulates error that depends on what the gate
-is doing elsewhere. In a large code most qubits are idle most of the
-time, so idle error is a large term --- Google's budget attributes about
-20\% of $1/\Lambda$ to data qubit idle alone.
+\item[\textbf{Spectator coupling.}]
+A qubit that is idling during a distant two-qubit gate accumulates error that depends on what the gate is doing elsewhere. In a large code most qubits are idle most of the time, so idle error is a large term --- Google's budget attributes about 20\% of $1/\Lambda$ to data qubit idle alone.
 
-\item[\textbf{Finite-size effects.} Google's measured detection
-probabilities are 7.7\%, 8.5\% and 8.7\% at distances three, five and
-seven: the probability that an error is detected at all \emph{rises}
-with distance, because larger codes have more opportunities to produce a
-detectable pattern. The paper attributes this to finite-size effects and
-to parasitic couplings, and notes that both saturate at larger sizes.
-A law derived in the asymptotic limit is being fitted in the regime where
-the asymptotic corrections are still large.
+\item[\textbf{Finite-size effects.}]
+Google's measured detection probabilities are 7.7\%, 8.5\% and 8.7\% at distances three, five and seven: the probability that an error is detected at all \emph{rises} with distance, because larger codes have more opportunities to produce a detectable pattern. The paper attributes this to finite-size effects and to parasitic couplings, and notes that both saturate at larger sizes. A law derived in the asymptotic limit is being fitted in the regime where the asymptotic corrections are still large.
 
-\item[\textbf{Correlated events.} Rare, large, multi-qubit failures ---
-a cosmic ray, a laser glitch, a leakage cascade, a reset fault. These
-are the events that break the law outright, and they are the ones that
-set the floor.
-\end{description}
-
-\section{What the floor looks like in the data}
-
-Google's repetition-code experiments to distance 29 are the clearest
-measurement of the floor in the published record, and it is a striking
-one. The repetition code has distance 29 and it does not work, not
-because the code is wrong but because the hardware produces correlated
-error events roughly once an hour, or about every $3\times10^{9}$
-cycles. Below that rate the repetition code behaves; above it, the
-correlations dominate.
-
-Extrapolate that to the distances in Chapter~\ref{ch:extrapolation}. A
-distance-117 surface code running a billion-gate algorithm for about
-36 hours, as estimated there, would experience on the order of thirty
-such events. Each is, by the paper's own finding, enough to break the
-code.
-
-\begin{seamnote}{The mismatch, stated plainly}
-The distance-scaling law says the logical error rate at $d=117$ is
-$10^{-21}$ per operation. The hardware's correlated-error floor says
-that roughly once an hour something happens that the law does not
-describe, and that something is not correctable by a large distance
-because it hits many qubits at once.
-
-Neither number is wrong. The first is what the independent-error model
-predicts. The second is what the hardware does. A projection that
-quotes only the first is quoting a number from a model that the same
-paper has already shown to be incomplete.
-\end{seamnote}
-
-\section{The emulator's role, and its risk}
-
-A great deal of the 2026 decoder work is done against emulators rather
-than hardware, for obvious reasons: hardware experiments are slow,
-and the shot counts needed for small error rates are large.
-
-The Quantinuum paper's decoders were trained on Helios-1 emulator data
-and applied to hardware without fine-tuning, and worked. That is
-evidence the emulator is good.
-
-It is also a dependency. The decoder's prior is the emulator's noise
-model. If the emulator is wrong about the hardware in a way that matters
-at the error rates of interest, the decoder is wrong, and the error will
-not show up in the training curves --- it will show up as a floor in the
-hardware result.
-
-The same dependency runs through the simulation results. The Xu and
-colleagues' high-rate codes were characterised at $p = 0.1\%
-circuit-level noise, and the $\left[\!\left[2304,1156,<14\right]\!\right]$
+\item[\textbf{Correlated events.}]
+Rare, large, multi-qubit failures --- a cosmic ray, a laser glitch, a leakage cascade, a reset fault. These are the events that break the law outright, and they are the ones that set the floor. \end{description} \section{What the floor looks like in the data} Google's repetition-code experiments to distance 29 are the clearest measurement of the floor in the published record, and it is a striking one. The repetition code has distance 29 and it does not work, not because the code is wrong but because the hardware produces correlated error events roughly once an hour, or about every $3\times10^{9}$ cycles. Below that rate the repetition code behaves; above it, the correlations dominate. Extrapolate that to the distances in Chapter~\ref{ch:extrapolation}. A distance-117 surface code running a billion-gate algorithm for about 36 hours, as estimated there, would experience on the order of thirty such events. Each is, by the paper's own finding, enough to break the code. \begin{seamnote}{The mismatch, stated plainly} The distance-scaling law says the logical error rate at $d=117$ is $10^{-21}$ per operation. The hardware's correlated-error floor says that roughly once an hour something happens that the law does not describe, and that something is not correctable by a large distance because it hits many qubits at once. Neither number is wrong. The first is what the independent-error model predicts. The second is what the hardware does. A projection that quotes only the first is quoting a number from a model that the same paper has already shown to be incomplete. \end{seamnote} \section{The emulator's role, and its risk} A great deal of the 2026 decoder work is done against emulators rather than hardware, for obvious reasons: hardware experiments are slow, and the shot counts needed for small error rates are large. The Quantinuum paper's decoders were trained on Helios-1 emulator data and applied to hardware without fine-tuning, and worked. That is evidence the emulator is good. It is also a dependency. The decoder's prior is the emulator's noise model. If the emulator is wrong about the hardware in a way that matters at the error rates of interest, the decoder is wrong, and the error will not show up in the training curves --- it will show up as a floor in the hardware result. The same dependency runs through the simulation results. The Xu and colleagues' high-rate codes were characterised at $p = 0.1\% circuit-level noise, and the $\left[\!\left[2304,1156,<14\right\!\right]$
 code's $1.3\times10^{-13}$ logical error per round is a number produced
 by a decoder on a simulated noise model. That is a legitimate and
 important result --- it says the code is worth building --- but it is a
 statement about the code, not yet about a machine.
 
 \begin{commonmyths}
-\item[\textbf{``The error model is conservative, so the real machine will
-be better.''}] The error model is wrong in both directions at once.
-Leakage and crosstalk are under-modelled in most circuit-level models,
+\item \textbf{``The error model is conservative, so the real machine will
+be better.''} The error model is wrong in both directions at once.
+Leakage and crosstalk\idx{Crosstalk} are under-modelled in most circuit-level models,
 and so is the correlated-event tail. The net direction is not
 systematically conservative.
 
-\item[\textbf{``Simulation results are not real results.''}] They are
+\item \textbf{``Simulation results are not real results.''} They are
 real results about codes. The distinction is between a statement about
 a design and a statement about a device, and both are needed.
 \end{commonmyths}

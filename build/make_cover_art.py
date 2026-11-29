@@ -327,9 +327,9 @@ def back_plate():
     fig, ax = ground()
 
     x0, x1 = 1.20, 5.62
-    y0, y1 = 3.05, 5.52
+    y0, y1 = 1.45, 3.95
     dmin, dmax = 3.0, 60.0
-    cmin, cmax = 10.0, 6000.0
+    cmin, cmax = 10.0, 8000.0
 
     def px(d):
         return x0 + (math.log10(d) - math.log10(dmin)) / \
@@ -353,7 +353,7 @@ def back_plate():
         ax.plot([px(d)], [py(QUBITS[d])], marker="o", ms=9.0, color=PAPER,
                 mec=INK, mew=2.0, zorder=6)
 
-    legend(ax, 1.35, 5.30, [
+    legend(ax, 1.35, 3.70, [
         ("line", r"(3d$^2-1$)/2"),
         ("dot", "measured, d = 3, 5, 7"),
     ])
@@ -363,10 +363,12 @@ def back_plate():
             color=VERM, lw=1.6, ls=(0, (5, 4)), zorder=5)
     ax.plot([px(D_NEED)], [py(physical_qubits(D_NEED))], marker="o", ms=9.0,
             color=VERM, mec=PAPER, mew=2.0, zorder=6)
-    ax.text(1.35, 4.88, "2,053", ha="left", va="center", fontsize=11.0,
-            color=VERM, weight="bold")
-    ax.text(1.35, 4.63, "physical qubits\nper logical qubit", ha="left",
-            va="center", fontsize=8.0, color=VERM, linespacing=1.35)
+    ax.text(px(D_NEED) - 0.14, py(physical_qubits(D_NEED)) + 0.19,
+            "2,053", ha="right", va="center", fontsize=10.5, color=VERM,
+            weight="bold")
+    ax.text(px(D_NEED) - 0.14, py(physical_qubits(D_NEED)) + 0.04,
+            "physical qubits\nper logical qubit", ha="right", va="center",
+            fontsize=7.6, color=VERM, linespacing=1.3)
 
     for c in (10, 100, 1000, 5000):
         rough_line(ax, x0, py(c), x1, py(c), color=INKDIM, lw=0.5, seed=40)

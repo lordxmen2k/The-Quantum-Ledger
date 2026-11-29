@@ -30,7 +30,7 @@ Physical error rate $p$
     per qubit --- the units must be stated
   & another $p$ with the same units and the same noise model \\
 Logical error per round
-  & probability the logical state is corrupted in one round of syndrome
+  & probability the logical state is corrupted in one round of syndrome\idx{Syndrome}
     extraction
   & another per-round rate, same code family and same normalisation \\
 Logical error per gate
@@ -38,13 +38,13 @@ Logical error per gate
   & another per-gate rate, same gate set \\
 Suppression factor $\Lambda$
   & factor by which the logical error falls per two steps in distance
-  & another $\Lambda$, same code family and same decoder \\
+  & another $\Lambda$, same code family and same decoder\idx{Decoder} \\
 Encoding rate $k/n$
   & logical qubits per physical qubit
   & another rate; the cheapest code wins \\
 Break-even ratio
   & logical lifetime divided by best physical lifetime in the device
-  & another break-even ratio, same device and same workload \\
+  & another break-even\idx{Break-even} ratio, same device and same workload \\
 Logical-qubit count
   & number of logical qubits simultaneously available
   & another count --- and only if the distance is stated \\
@@ -53,7 +53,7 @@ Error budget
   & a budget, not a performance \\
 Cycle time
   & wall-clock duration of one round
-  & another cycle time \\
+  & another cycle time\idx{Cycle time} \\
 Decoder latency
   & time to decode one round of syndrome
   & the cycle time it must keep up with \\
@@ -71,15 +71,15 @@ The pair that produced the hundredfold headline of Chapter~1 is
 \textbf{logical error per round} against \textbf{logical error per cycle}.
 They sound identical and they are not even the same kind of thing.
 
-A \emph{round} of syndrome extraction is one pass of the check circuit:
-the measurement of every stabiliser, once. A \emph{cycle} of error
+A \emph{round} of syndrome extraction\idx{Ancilla measurement} is one pass of the check circuit:
+the measurement of every stabiliser\idx{Stabiliser}, once. A \emph{cycle} of error
 correction is the full error-correction procedure, which in Google's
 surface-code experiment is the depth-eight syndrome-extraction circuit
 followed by a decoding step --- in their notation, a cycle is one
 execution of the whole circuit.
 
 So a per-round rate and a per-cycle rate for the same code differ by the
-number of rounds per cycle. Quantinuum's paper is explicit about its
+number of rounds per cycle. Quantinuum\idx{Quantinuum}'s paper is explicit about its
 own unit and about the fact that its measurement is a memory experiment:
 twenty rounds of syndrome extraction, with the logical state prepared
 once at the start and read out once at the end.
@@ -88,7 +88,7 @@ The normalisation is the other half of the trap, and it is worth stating
 because it is not standard across papers. The Quantinuum figure is
 
 \begin{equation}
-\mathrm{LER} = \frac{n_F/n}{r + 1/2}, \qquad r = 20,
+\mathrm{LER\idx{Logical error rate}} = \frac{n_F/n}{r + 1/2}, \qquad r = 20,
 \label{eq:normalisation}
 \end{equation}
 
@@ -111,21 +111,21 @@ without its companion, which is the distance at which it was fitted and
 the decoder that produced it.
 
 Quantinuum's paper reports four of them, from four decoders on the same
-data: $\Lambda = 12^{+3}_{-2}$ for Tesseract, 11 for Frontier, 8 for the
-round-token transformer, and 7 for the convolutional neural network. The
+data: $\Lambda = 12^{+3}_{-2}$ for Tesseract\idx{Tesseract decoder}, 11 for Frontier, 8 for the
+round-token transformer\idx{Round-token transformer}, and 7 for the convolutional neural network\idx{Convolutional neural network decoder}. The
 headline is the first. The spread is the information.
 
 Google reports $\Lambda = 2.14 \pm 0.02$, obtained from a linear
 regression of $\ln(\varepsilon_d)$ against $d$ with a neural-network
-decoder, for the surface code.
+decoder, for the surface code\idx{Surface code}.
 
 These are not comparable to each other without qualification, and Chapter~
 \ref{ch:comparison} works through what the qualification costs.
 
 \textbf{Encoding rate.} $k/n$, the number of logical qubits per physical
 qubit. This is the denominator made explicit, and it is the number that
-converts a logical-qubit count into a hardware bill. Google's distance-7
-surface code holds one logical qubit in 49 data qubits, an encoding rate
+converts a logical-qubit count into a hardware bill. Google's distance-7\idx{Distance, code}
+surface code holds one logical qubit in 49 data qubits, an encoding rate\idx{Encoding rate}
 of about two per cent. IBM's stated 2033 target of 2,000 logical qubits
 on 100,000 physical qubits is fifty physical per logical --- which is
 not possible at distance seven for either of the codes in this book, and
@@ -197,7 +197,7 @@ performance''. They are not interchangeable.
 \item Per-round and per-cycle rates differ by the number of rounds per
 cycle; the Quantinuum normalisation divides by 20.5 for twenty rounds
 plus half a round of state preparation.
-\item The suppression factor is the slope of the extrapolation and the
+\item The suppression factor\idx{Suppression factor} is the slope of the extrapolation and the
 most valuable number in the field; it is meaningless without the
 distance range and the decoder that produced it.
 \item The encoding rate converts a logical-qubit count into a hardware

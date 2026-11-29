@@ -12,7 +12,7 @@
 In October 2026 two companies announced that they had built a quantum
 computer that corrects its own errors. Both announcements were true, both
 were reported widely, and the two numbers that came out of them --- one
-logical error rate of $5\times10^{-6}$ per round at code distance seven,
+logical error rate\idx{Logical error rate} of $5\times10^{-6}$ per round at code distance\idx{Distance, code} seven,
 the other $1.43\times10^{-3}$ per cycle at code distance seven --- look
 like a hundredfold difference in quality.
 
@@ -45,22 +45,22 @@ down. That balance is what this book is for.
 
 \section{What was actually announced}
 
-The Quantinuum result is arXiv:2610.24077, \emph{Quantum error correction
-well below the color code threshold}, submitted on 16 October 2026 by
+The Quantinuum\idx{Quantinuum} result is arXiv:2610.24077, \emph{Quantum error correction
+well below the color code\idx{Colour code} threshold}, submitted on 16 October 2026 by
 Lavasani and twenty-two colleagues. It reports triangular colour codes
-at distances three, five and seven, run on Quantinuum's Helios trapped-ion
-processor, with a logical error per syndrome-extraction round falling
+at distances three, five and seven, run on Quantinuum's Helios\idx{Helios} trapped-ion
+processor, with a logical error per syndrome\idx{Syndrome}-extraction round falling
 from $5.5\times10^{-4}$ at $d=3$ to $5\times10^{-6}$ at $d=7$, and a
-suppression factor $\Lambda = 12^{+3}_{-2}$ for each doubling of the
+suppression factor\idx{Suppression factor} $\Lambda = 12^{+3}_{-2}$ for each doubling of the
 distance.
 
 The Google result is older and is the source of the other half of the
-comparison. In \emph{Quantum error correction below the surface code
+comparison. In \emph{Quantum error correction below the surface code\idx{Surface code}
 threshold}, published in \emph{Nature} \textbf{638}, 920--926 on 9 December
 2024 and posted as arXiv:2408.13687, the Google team report a
 distance-seven surface code memory on 101 qubits with a logical error rate
-of $0.143\% \pm 0.003\%$ per cycle of error correction, a suppression
-factor $\Lambda = 2.14 \pm 0.02$, and a lifetime beyond break-even by a
+of $0.143\% \pm 0.003\%$ per cycle of error correction\idx{Cycle, of error correction}, a suppression
+factor $\Lambda = 2.14 \pm 0.02$, and a lifetime beyond break-even\idx{Break-even} by a
 factor of $2.4 \pm 0.3$ against the best physical qubit in the device.
 
 Put side by side, the natural comparison is $5\times10^{-6}$ against
@@ -71,14 +71,14 @@ arithmetic is wrong, and it is wrong in a way that is instructive, because
 it is the wrong arithmetic for a reason that is easy to miss.
 
 \begin{commonmyths}
-\item[\textbf{``Quantinuum's logical qubits are 100 times better than
-Google's.''}] Not comparable. The two numbers count different events over
+\item \textbf{``Quantinuum's logical qubits are 100 times better than
+Google's.''} Not comparable. The two numbers count different events over
 different intervals, and the ratio between them says as much about the
 definitions as about the hardware. What \emph{is} comparable is the
 suppression factor, and there the ratio is 12 against 2.14 --- a factor of
 5.6.
 
-\item[\textbf{``99.9995 \% is a logical qubit fidelity.''}] It is one minus
+\item \textbf{``99.9995 \% is a logical qubit fidelity.''} It is one minus
 a per-round logical memory error rate, pooled over six logical states and
 normalised by a run length of 20.5 rounds. The same paper's logical
 \emph{gate} error is more than an order of magnitude worse.
@@ -99,7 +99,7 @@ which says that each two steps in distance buy a factor of $\Lambda$ in
 logical error rate.
 
 Now ask the question an algorithm actually cares about. A large quantum
-simulation might need a billion logical gate operations. To have a
+simulation might need a billion logical gate\idx{Logical gate} operations. To have a
 reasonable chance of finishing without a logical failure, the error per
 operation has to be below roughly $10^{-21}$. Call that the budget.
 
@@ -116,7 +116,7 @@ $d=37$.
 
 And here the denominator arrives. The colour code's code parameters are
 $\left[\!\left[(3d^{2}+1)/4,\; 1,\; d\right]\!\right]$, and the syndrome
-extraction is SWAP-superdense, so the number of ancilla qubits equals the
+extraction is SWAP-superdense, so the number of ancilla\idx{Ancilla qubit} qubits equals the
 number of data qubits. The physical qubits consumed per logical qubit are
 therefore exactly
 
@@ -149,7 +149,7 @@ Equation~\eqref{eq:crossing} is a straight-line extrapolation in
 $\log d$ from three measured points, out to a distance five times larger
 than any that has been built. It assumes that $\Lambda$ continues to
 hold, that the error model does not change, that the code family and the
-decoder are unchanged, and that the relationship between a per-round error
+decoder\idx{Decoder} are unchanged, and that the relationship between a per-round error
 and a per-operation error is the one assumed. Each of those is defensible;
 none of them is established. Chapter~\ref{ch:caveats} takes them one at
 a time, and Chapter~\ref{ch:spread} reports how far the answer moves when
@@ -168,8 +168,8 @@ That means five things.
 \begin{itemize}
 \item \textbf{Separating the measures.} The field runs together at least
 seven distinct quantities --- per-round memory error, per-gate logical
-error, suppression factor, encoding rate, break-even ratio, logical-qubit
-count, and the error budget an algorithm needs. They are not
+error, suppression factor, encoding rate\idx{Encoding rate}, break-even ratio, logical-qubit
+count, and the error budget\idx{Error budget} an algorithm needs. They are not
 interchangeable, and the press releases are not the source of the
 confusion; the confusion is upstream of them, in the papers' own
 abstracts, which report whichever number the experiment happened to
@@ -214,7 +214,7 @@ Three conventions run through everything that follows, and they exist
 because each one has been used to inflate a number somewhere.
 
 \textbf{The unit is named.} ``Logical error rate'' means nothing on its
-own. Where a rate is per round of syndrome extraction, per cycle of
+own. Where a rate is per round of syndrome extraction\idx{Ancilla measurement}, per cycle of
 error correction, per logical gate, or per two-qubit Clifford, it is
 written that way every time.
 
@@ -230,7 +230,7 @@ currency date on the copyright page: 29 November 2026.
 
 \begin{seamnote}{One thing this book is not}
 It is not a tutorial in quantum computing, and it does not teach you to
-program a qubit. It assumes you can be told what a stabiliser is and
+program a qubit. It assumes you can be told what a stabiliser\idx{Stabiliser} is and
 will not be bored by it. If you want the vocabulary from first
 principles, Chapters~2 to~4 give it; the rest of the book assumes it.
 \end{seamnote}

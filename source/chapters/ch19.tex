@@ -7,10 +7,10 @@
 
 \thispagestyle{opener}
 
-The companies building fault-tolerant quantum computers are not all
+The companies building fault-tolerant\idx{Fault tolerance} quantum computers are not all
 building the same thing, and the differences are structural rather than
 cosmetic. Three axes separate them: the code family, the modality, and
-where on the curve from a physical error rate to a logical one the design
+where on the curve from a physical error rate\idx{Physical error rate} to a logical one the design
 sits. This chapter is a map, and it is drawn from published sources
 rather than from press coverage.
 
@@ -21,24 +21,24 @@ rather than from press coverage.
 \toprule
 Family & Who & The structural question \\
 \midrule
-Surface code & Google Quantum AI; IBM (historically); Nord Quantique
+Surface code & Google Quantum AI\idx{Google Quantum AI}; IBM (historically); Nord Quantique
   & the local-connectivity requirement, and the quadratic cost \\
-Colour code & Quantinuum
-  & the lower threshold, against the transversal Clifford group \\
-qLDPC / Gross & IBM; PsiQuantum
+Colour code & Quantinuum\idx{Quantinuum}
+  & the lower threshold, against the transversal\idx{Transversal gate} Clifford group \\
+qLDPC\idx{qLDPC code} / Gross & IBM; PsiQuantum
   & long-range connectivity, and the rate advantage \\
 Bosonic & Alice \& Bob; Nord Quantique; QuEra (announced)
   & squeezing and levels as overhead rather than qubits \\
 Autonomous & several, academic
-  & whether the absence of ancillas is a saving or a change of
+  & whether the absence of ancilla\idx{Ancilla qubit}s is a saving or a change of
     accounting \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 The interesting observation about this table is how few companies are
-running the same experiment. Google's surface code and Quantinuum's
-colour code are not competitors in the sense that one will beat the
+running the same experiment. Google's surface code\idx{Surface code} and Quantinuum's
+colour code\idx{Colour code} are not competitors in the sense that one will beat the
 other; they are different bets on which constraint binds first.
 
 \section{By modality}
@@ -48,8 +48,8 @@ other; they are different bets on which constraint binds first.
 \toprule
 Modality & Strength & The constraint it imposes \\
 \midrule
-Superconducting & speed & 2D local coupling; leakage and crosstalk \\
-Trapped ion & coherence; all-to-all & gate speed; optical complexity \\
+Superconducting & speed & 2D local coupling; leakage\idx{Leakage} and crosstalk\idx{Crosstalk} \\
+Trapped ion & coherence; all-to-all\idx{Connectedness, all-to-all} & gate speed; optical complexity \\
 Neutral atom & reconfigurability; count & atom loss; reconfiguration
   overhead \\
 Photonic & no cryostat & loss; the need for a matter mediator \\
@@ -59,9 +59,9 @@ Bosonic & single-mode overhead & continuous errors; squeezing \\
 \end{tabular}
 \end{center}
 
-Every row in that table has a matching row in Chapter~\ref{ch:modalities},
+Every row in that table has a matching\idx{Minimum-weight perfect matching} row in Chapter~\ref{ch:modalities},
 and every one of them is currently represented by at least one company
-with a published below-threshold result or a credible route to one.
+with a published below-threshold\idx{Threshold} result or a credible route to one.
 
 \section{What the field's own scorecard says}
 
@@ -84,7 +84,7 @@ are running ahead of its evidence.
 \item \textbf{Money is real.} Roughly \$2.5 billion in tracked grants.
 \item \textbf{There is a cycle-time asymmetry.} Superconducting
 platforms run cycles measured in microseconds; ion and atom platforms
-run cycles measured in milliseconds. Every utility calculation has to
+run cycles measured in milliseconds. Every utility\idx{Utilities, of a code} calculation has to
 carry this, and most press coverage does not.
 \item \textbf{Government programmes are proliferating.} DARPA's QBI,
 ProQure and PROQCIMA appear alongside the commercial efforts.
@@ -111,12 +111,12 @@ The first is the ASQC project --- Application-Aware Error Correction
 Codesign for Scientific Quantum Computing --- a \$12 million Phase II
 award under the Department of Energy's Genesis Mission, announced on 20
 November 2026 by Harvard and on 23 November by QuEra, to design codes
-and decoders by artificial intelligence and test them on hardware at
+and decoder\idx{Decoder}s by artificial intelligence and test them on hardware at
 QuEra, Harvard and MIT. It builds on an April 2026 preprint by Lukin,
 Yelin and colleagues in which a neural decoder reduced error rates by up
 to seventeen times while running thousands of times faster.
 
-The second is the direction of the neutral-atom work in
+The second is the direction of the neutral-atom\idx{Neutral atom} work in
 Chapter~\ref{ch:codes}: encoding rates above one half. A programme
 aimed at designing codes by machine learning and a programme aimed at
 codes with rates above one half are the same programme --- they are both
@@ -124,16 +124,11 @@ attempts to lower the price of a logical qubit rather than to lower its
 error rate.
 
 \begin{commonmyths}
-\item[\textbf{``There are a dozen companies racing to build the same
-machine.''}} There are a dozen companies building machines with
-different codes, different modalities and different bottlenecks, and
-the field's leading error-correction results come from two of them.
+\item \textbf{``There are a dozen companies racing to build the same
+machine.''} There are a dozen companies building machines with different codes, different modalities and different bottlenecks, and the field's leading error-correction results come from two of them.
 
-\item[\textbf{``Quantum computing is a commercial question now, so the
-physics is settled.''}} The physics of error correction is not settled.
-Chapter~\ref{ch:decoder} is about a bottleneck that no product decision
-resolves.
-\end{commonmyths}
+\item \textbf{``Quantum computing is a commercial question now, so the
+physics is settled.''} The physics of error correction is not settled. Chapter~\ref{ch:decoder} is about a bottleneck that no product decision resolves. \end{commonmyths}
 
 \begin{keytakeaways}
 \item The companies are not building the same machine: they differ in
@@ -147,6 +142,6 @@ than capability.
 platforms runs through every utility calculation, and most coverage
 omits it.
 \item The two most notable late-2026 investments --- an AI-designed-code
-programme and encoding rates above one half --- both target the
+programme and encoding rate\idx{Encoding rate}s above one half --- both target the
 denominator.
 \end{keytakeaways}

@@ -8,8 +8,8 @@
 \thispagestyle{opener}
 
 The whole subject can be seen in one small example, and the example is
-worth doing carefully, because every later idea --- the stabiliser
-formalism, the code distance, the threshold, the overhead --- is a
+worth doing carefully, because every later idea --- the stabiliser\idx{Stabiliser}
+formalism, the code distance\idx{Distance, code}, the threshold, the overhead --- is a
 generalisation of something that happens in three qubits.
 
 \section{Two qubits that forget}
@@ -21,7 +21,7 @@ first qubit is now a perfectly good state for it to be in. There is no
 error, only a different answer.
 
 The fix is to encode the information redundantly. Prepare instead the
-Bell-like state
+Bell-like state\idx{Bell state}
 
 \begin{equation}
 \lvert \Psi\rangle = \frac{1}{\sqrt{2}}\left(\lvert 00\rangle +
@@ -44,14 +44,14 @@ $\lvert 000\rangle$ and $\lvert 1\rangle$ as $\lvert 111\rangle$.
 Because the whole point of a quantum computer is that the state is not
 classically readable. You cannot ask a quantum state what it contains
 without disturbing it. Error correction has to work with a classical
-{\emph{syndrome}} --- a record of which error {\emph{type}} happened
+{\emph{syndrome\idx{Syndrome}}} --- a record of which error {\emph{type}} happened
 without a record of which error {\emph{instance}} happened --- and it has
 to be able to correct the error without learning the state.
 \end{deeper}
 
 \section{The syndrome}
 
-In the three-qubit repetition code, the encoder has promised that all
+In the three-qubit repetition code\idx{Repetition code}, the encoder has promised that all
 three qubits agree. To check, measure the parity $Z_1Z_2$ and the parity
 $Z_2Z_3$. These are not measurements of the qubits; they are measurements
 of \emph{products} of qubits, and measuring a product does not destroy
@@ -89,15 +89,22 @@ learn what kind of error occurred, apply the inverse, and the state
 returns to where it was, without ever having been read.
 
 \begin{commonmyths}
-\item[\textbf{``Quantum error correction measures the qubits.''}] It
+\item \textbf{``Quantum error correction measures the qubits.''} It
 measures \emph{products} of qubits --- stabilisers --- which is why the
 encoded state survives. Measuring a single qubit of an encoded block
 destroys the encoding.
 
-\item[\textbf{``The syndrome tells you the state.''}] It tells you the
+\item \textbf{``The syndrome tells you the state.''} It tells you the
 error. The state is in the untouched data qubits; the syndrome is in the
 classical record, and it does not contain the encoded information.
 \end{commonmyths}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig_syndrome.pdf}
+\caption{The three-qubit repetition code. The two parity checks $Z_{1}Z_{2}$ and $Z_{2}Z_{3}$ are measured rather than the qubits, so the encoded state survives the measurement, and the pair of outcomes names the error without naming the state.}
+\label{fig:syndrome}
+\end{figure}
 
 \section{Generalising to three types of error}
 
@@ -114,7 +121,7 @@ checks $Z_1Z_2Z_3$. Each detects the error type it is sensitive to and is
 blind to the other. With four stabilisers you can protect four physical
 qubits against one error of any type.
 
-That is the Shor nine-qubit code, and it is the ancestor of everything in
+That is the Shor nine-qubit\idx{Shor code} code, and it is the ancestor of everything in
 this book: the repetition code's parity, the two families of checks, and
 the $\lvert 0\rangle$-code for one type and the $\lvert *\rangle$-code for
 the other.

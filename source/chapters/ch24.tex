@@ -31,7 +31,7 @@ colour-code data they differ by more than an order of magnitude, and
 because a memory result does not support a claim about computation.
 
 \item[\textbf{4. What is the distance?}] Because the distance is what
-determines the logical error rate, and a logical-qubit count without one
+determines the logical error rate\idx{Logical error rate}, and a logical-qubit count without one
 is a count of an undefined object.
 
 \item[\textbf{5. How many physical qubits per logical qubit?}] Because
@@ -42,10 +42,8 @@ physical count and the code family if it is not given.
 factor of twenty-five across the families in current use, and because
 the answer converts a logical-qubit count into a device count.
 
-\item[\textbf{7. Which decoder, and could it run?} Because the same
-data give four different fitted suppression factors --- 12, 11, 8 and 7
---- and because a decoder that cannot keep up with the syndrome stream
-sets a floor.
+\item[\textbf{7. Which decoder\idx{Decoder}, and could it run?}]
+Because the same data give four different fitted suppression factor\idx{Suppression factor}s --- 12, 11, 8 and 7 --- and because a decoder that cannot keep up with the syndrome\idx{Syndrome} stream sets a floor.
 
 \item[\textbf{8. How many shots?}] Because a logical error rate of
 $5\times10^{-6}$ is three failures in 29,000 shots, and the confidence
@@ -69,12 +67,12 @@ rounds with three failures, normalised as $(n_F/n)/20.5$ and pooled over
 six logical Pauli bases. The suppression factor is $\Lambda =
 12^{+3}_{-2}$, fitted from the three distances, and the same fit gives
 11, 8 and 7 for the other three decoders. The code is the triangular
-colour code with parameters
+colour code\idx{Colour code} with parameters
 $\left[(3d^{2}+1)/4,\;1,\;d\right]$ and SWAP-superdense syndrome
 extraction, so the physical cost is $(3d^{2}-1)/2$ per logical qubit ---
 13, 37 and 73 physical qubits at the three distances. The paper does not
 state a wall-clock round duration. The binding constraint in the error
-budget is leakage, and hardware-level repumping improved the logical
+budget is leakage\idx{Leakage}, and hardware-level repumping improved the logical
 error rate by factors of four and eight at distances three and five.''}
 
 Every sentence there is in the paper. None of it is in the announcement.
@@ -82,7 +80,7 @@ Every sentence there is in the paper. None of it is in the announcement.
 
 \begin{seamnote}{A bad answer}
 \emph{``We achieved 99.9995\% logical fidelity, a hundred times better
-than anyone else, and we will have 100 fault-tolerant logical qubits
+than anyone else, and we will have 100 fault-tolerant\idx{Fault tolerance} logical qubits
 next year.''}
 
 Three problems, each fatal on its own. The unit is absent. The
@@ -113,20 +111,20 @@ The best outcome of the ten questions is not knowing whether to believe
 the announcement. It is being able to compute with it.
 
 Once a claim has a unit, a normalisation, a distance, a code family and a
-decoder, the extrapolation is available to anybody with the scaling law
+decoder, the extrapolation is available to anybody with the scaling law\idx{Scaling law}
 and the cost law, and the numbers in Part~III of this book --- distance
 37, 2,053 physical qubits per logical qubit --- can be recomputed,
 checked, or disagreed with. That is the whole point of putting the
 denominators back in.
 
 \begin{commonmyths}
-\item[\textbf{``Being this careful makes you a sceptic.''}] It makes
+\item \textbf{``Being this careful makes you a sceptic.''} It makes
 you a reader. The claims in this book that survive the ten questions ---
-the Quantinuum colour-code scaling, Google's surface-code memory, the
-$\sqrt{17}$ bosonic break-even --- are among the best-executed
+the Quantinuum\idx{Quantinuum} colour-code scaling, Google's surface-code memory, the
+$\sqrt{17}$ bosonic break-even\idx{Break-even} --- are among the best-executed
 experiments in the field. Care is what lets you say so.
 
-\item[\textbf{``The field's problem is deception.''}] It is not. Every
+\item \textbf{``The field's problem is deception.''} It is not. Every
 company in this book published its numbers, and the two papers this book
 leans on are unusually careful. The problem is that the denominator
 travels badly.

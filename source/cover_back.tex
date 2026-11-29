@@ -1,7 +1,9 @@
 % =====================================================================
-%  Back cover — Two Motions of One Electron
+%  Back cover — The Quantum Ledger
 %  Typeset standalone at the 6 x 9 in trim, full bleed.
 %  Vertical positions are measured in inches from the foot of the page.
+%  The plate beneath carries the cost curve in its lower band; the upper
+%  two thirds are clear paper for the blurb.
 % =====================================================================
 \documentclass{article}
 \usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
@@ -25,79 +27,69 @@
   UprightFont={DejaVu Sans Mono}, BoldFont={DejaVu Sans Mono Bold},
   Ligatures={TeX}]{DejaVu Sans Mono}
 
-\definecolor{ink}{HTML}{0C1016}
-\definecolor{accent}{HTML}{8FD6C0}
-\definecolor{txt}{HTML}{E6EBEF}
-\definecolor{dim}{HTML}{8B9BA7}
+\definecolor{ink}{HTML}{17130F}
+\definecolor{verm}{HTML}{B23A26}
+\definecolor{inkdim}{HTML}{6E6459}
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 
 \begin{document}
 \begin{tikzpicture}[remember picture,overlay]
-  % ---- the plate, full bleed (a different crop from the front) ------------
+  % ---- the plate, full bleed ---------------------------------------------
   \node[anchor=south west,inner sep=0] at (current page.south west)
-    {\includegraphics[width=\paperwidth,height=\paperheight]{../figures/cover_back_art.jpg}};
+    {\includegraphics[width=\paperwidth,height=\paperheight]{../figures/cover_back_art.png}};
 
-  % ---- title strip -------------------------------------------------------
-  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.60in,yshift=8.26in]current page.south west)
-    {\fontsize{9.2}{11}\selectfont\sffamily\bfseries
-     {\addfontfeatures{LetterSpace=15}THE ELECTRON'S TWO MOTIONS}};
+  % ---- title --------------------------------------------------------------
+  \node[anchor=south west,inner sep=0,text=verm] at ([xshift=0.62in,yshift=8.36in]current page.south west)
+    {\fontsize{7.4}{8.8}\selectfont\sffamily
+     \addfontfeatures{LetterSpace=20}THE QUANTUM LEDGER};
 
-  \fill[accent] ([xshift=0.60in,yshift=8.00in]current page.south west)
-         rectangle ([xshift=5.48in,yshift=8.02in]current page.south west);
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=7.88in]current page.south west)
+    {\fontsize{21}{24}\selectfont\sffamily\bfseries What Fault Tolerance Actually Costs};
 
-  \node[anchor=south west,inner sep=0,text=dim] at ([xshift=0.60in,yshift=7.66in]current page.south west)
-    {\fontsize{9.8}{12}\selectfont\sffamily Gerald Enrique Nelson Mc Kenzie};
+  \fill[verm] ([xshift=0.62in,yshift=7.60in]current page.south west)
+         rectangle ([xshift=5.42in,yshift=7.63in]current page.south west);
 
-  % ---- blurb -------------------------------------------------------------
-  \node[anchor=north west,inner sep=0,text=txt,align=left] at ([xshift=0.60in,yshift=7.22in]current page.south west)
-    {\fontsize{8.3}{11.4}\selectfont\sffamily
-     An electron carries two angular momenta. One, the orbital, says where\\
-     the electron is. The other, the spin, is intrinsic: there is no position\\
-     to point to, and no little ball inside spinning. For most of the\\
-     twentieth century they were kept in separate boxes. Relativity does not\\
-     allow it.\\[7pt]
-     The Dirac equation couples them, and the coupling is not a footnote: it\\
-     is the fine structure of the atom, the mechanism in every spin-orbit\\
-     torque memory cell written since, the reason a silicon spin qubit is\\
-     hard to build --- and the reason the newest effect in the field, the\\
-     orbital Hall effect, is two to three orders of magnitude larger than\\
-     the spin effect it was expected to be smaller than.\\[7pt]
-     \textbf{The separation is a teaching convenience with an expiry date.}\\
-     This book develops both motions from first principles, derives the\\
-     coupling, and then shows that the coupling is the engineering.\\[7pt]
-     The mathematics is standard, and the history is not: Felix Bloch did\\
-     three unrelated things with the same surname --- the band theorem, Bloch\\
-     walls, and the Bloch sphere --- and the equation now called Bloch's was\\
-     written by Majorana fourteen years before Bloch published it.\\
-     \\
-     Written for readers who can follow the mathematics and want to know\\
-     where it stops.};
+  % ---- the blurb ----------------------------------------------------------
+  \node[anchor=north west,inner sep=0,text=ink,align=justify,
+        text width=4.80in] at ([xshift=0.62in,yshift=7.36in]current page.south west)
+    {\fontsize{8.9}{11.6}\selectfont\sffamily
+     Two companies announced in 2026 that they had built a quantum computer
+     that corrects its own errors. One produced the number 99.9995\%, and the
+     comparison that followed was wrong --- not because either result was
+     false, but because the two numbers did not measure the same thing.
 
-  % ---- parts -------------------------------------------------------------
-  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.60in,yshift=3.18in]current page.south west)
-    {\fontsize{6.8}{8}\selectfont\sffamily\bfseries {\addfontfeatures{LetterSpace=18}INSIDE}};
+     A logical qubit is a claim about a collection of physical qubits, and
+     every such claim carries a denominator: how many physical qubits it
+     consumed, at what code distance, with which decoder, measured with
+     which normalisation. This book takes the two 2026 records and the
+     overhead arithmetic, takes both from the papers, and puts them on
+     facing pages.
 
-  \node[anchor=north west,inner sep=0,text=txt,align=left] at ([xshift=0.60in,yshift=3.04in]current page.south west)
-    {\fontsize{8.6}{11.6}\selectfont\sffamily
-     I \quad The Orbital Motion\\
-     II \quad The Spin Motion\\
-     III \quad The Seam\\
-     IV \quad The Payoff\\
-     V \quad What Remains Open};
+     From the Quantinuum paper's own fitted law, a $10^{-21}$ per-operation
+     budget requires distance 37 --- and 2,053 physical qubits per logical
+     qubit, against a published record of 73. On Google's surface-code route
+     the same budget requires distance 117 and 27,377 physical qubits.
 
-  % ---- footer ------------------------------------------------------------
-  \fill[dim,opacity=0.45] ([xshift=0.60in,yshift=0.92in]current page.south west)
-         rectangle ([xshift=5.48in,yshift=0.93in]current page.south west);
+     The distance-scaling law and what it assumes. The ten measures the field
+     runs together. DARPA's own test, read from DARPA's stage listings. The
+     decoder, the error model, and the assumption nobody has tested at
+     scale.};
 
-  \node[anchor=south west,inner sep=0,text=dim] at ([xshift=0.60in,yshift=0.66in]current page.south west)
-    {\fontsize{7.6}{9.6}\selectfont\sffamily
-     Tico Internet LLC \quad\textperiodcentered\quad 2026 First Edition
-     \quad\textperiodcentered\quad Apache License 2.0};
+  % ---- credits -------------------------------------------------------------
+  \fill[verm] ([xshift=0.62in,yshift=4.52in]current page.south west)
+         rectangle ([xshift=1.20in,yshift=4.54in]current page.south west);
 
-  \node[anchor=south west,inner sep=0,text=dim] at ([xshift=0.60in,yshift=0.46in]current page.south west)
-    {\fontsize{7.6}{9.6}\selectfont\sffamily DOI 10.5281/zenodo.24642653};
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=4.26in]current page.south west)
+    {\fontsize{12.0}{13.6}\selectfont\sffamily\bfseries GERALD ENRIQUE NELSON MC KENZIE};
+
+  \node[anchor=south west,inner sep=0,text=inkdim,align=left] at ([xshift=0.62in,yshift=4.00in]current page.south west)
+    {\fontsize{8.4}{11.2}\selectfont\sffamily
+     Tico Internet LLC\\
+     2026 First Edition\\
+     Licensed under the Apache License 2.0\\
+     DOI 10.5281/zenodo.24659436};
 \end{tikzpicture}
 \null
 \end{document}

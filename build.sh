@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build "Is the Riemann Hypothesis Solved?" to PDF.
+# Build "The Quantum Ledger" to PDF.
 # Usage: ./build.sh
 set +e
 cd "$(dirname "$0")"
@@ -9,7 +9,7 @@ mkdir -p "$OUT"
 
 # 0. make the book fonts available to fontconfig (Outfit, JetBrains Mono)
 mkdir -p "$HOME/.fonts"
-cp fonts/Outfit-*.ttf fonts/JetBrainsMono-*.ttf "$HOME/.fonts/" 2>/dev/null || true
+cp fonts/Outfit-*.ttf fonts/DejaVuSansMono-*.ttf "$HOME/.fonts/" 2>/dev/null || true
 fc-cache -f >/dev/null 2>&1 || true
 
 # 1. word count from the book's own source text
@@ -60,6 +60,6 @@ PY
 xelatex -interaction=nonstopmode main.tex >/dev/null
 xelatex -interaction=nonstopmode main.tex >/dev/null
 cd ..
-cp "$SRC/main.pdf" "$OUT/Two-Motions-of-One-Electron.pdf"
+cp "$SRC/main.pdf" "$OUT/The-Quantum-Ledger.pdf"
 echo "PAGES=$PAGES (of $TOTAL including covers)  WORDS=$WORDS"
-pdfinfo "$OUT/Nobody-Has-Checked.pdf" | head -12
+pdfinfo "$OUT/The-Quantum-Ledger.pdf" | head -12

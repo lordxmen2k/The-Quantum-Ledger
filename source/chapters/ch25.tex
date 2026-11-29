@@ -8,7 +8,7 @@
 \thispagestyle{opener}
 
 A quantum computer with perfect error correction would still be useless
-without a decoder. The syndrome tells you that something happened; the
+without a decoder\idx{Decoder}. The syndrome tells you that something happened; the
 decoder is what tells you what, and then the correction is mechanical.
 In 2026 the decoder is the part of the system that is most visibly
 straining, and it is the part that receives the least attention in
@@ -16,22 +16,22 @@ headline coverage.
 
 \section{What the decoder has to do}
 
-Every round, the syndrome arrives: a set of bits, one per stabiliser,
+Every round, the syndrome\idx{Syndrome} arrives: a set of bits, one per stabiliser\idx{Stabiliser},
 saying whether each check found its parity violated. The decoder must
 find the most likely error configuration consistent with that syndrome,
 and it must do so before the next round arrives.
 
-For the surface code this is a matching problem. Each violated check
+For the surface code\idx{Surface code} this is a matching\idx{Minimum-weight perfect matching} problem. Each violated check
 implies an error on one of the qubits touching it; the minimum-weight
 perfect matching of the resulting graph finds the set of errors with the
 highest likelihood. The graph has one node per data qubit and one edge
 per syndrome-extraction circuit operation, and it is three-dimensional,
 because the matching must be consistent in time as well as in space.
 
-For a colour code the problem is harder, because the stabilisers are
+For a colour code\idx{Colour code} the problem is harder, because the stabilisers are
 weight three rather than weight two, so each violated check implies an
 error on one of three qubits and the search is no longer a matching.
-Quantinuum's primary decoder, Tesseract, is an A$^\star$ search over
+Quantinuum\idx{Quantinuum}'s primary decoder, Tesseract, is an A$^\star$ search over
 that space --- accurate, but not fast enough to run in real time on the
 device.
 
@@ -42,8 +42,8 @@ device.
 \toprule
  & Round duration & Decoder latency \\
 \midrule
-Google Willow, surface code & 1.1 $\mu$s & 63 $\mu$s at $d=5$ \\
-Quantinuum Helios, colour code & not stated in the paper
+Google Willow\idx{Willow}, surface code & 1.1 $\mu$s & 63 $\mu$s at $d=5$ \\
+Quantinuum Helios\idx{Helios}, colour code & not stated in the paper
   & 0.22--0.35 ms (CNN, $d=3,5,7$) \\
 \bottomrule
 \end{tabular}
@@ -54,19 +54,19 @@ Two things follow, and they point in opposite directions.
 On the superconducting platform the decoder is running roughly sixty
 times slower than the cycle it serves. It keeps up because the
 architecture allows it --- the decoder processes the syndrome stream
-asynchronously, and the paper reports that it maintains below-threshold
+asynchronously, and the paper reports that it maintains below-threshold\idx{Threshold}
 performance in real time up to a million cycles --- but the margin is
 not large.
 
-On the trapped-ion platform the cycle is far slower, which gives the
+On the trapped-ion\idx{Trapped ion} platform the cycle is far slower, which gives the
 decoder far more time, and the paper reports that its neural decoders
-run an order of magnitude faster than the syndrome extraction rate. The
+run an order of magnitude faster than the syndrome extraction\idx{Ancilla measurement} rate. The
 same decoder technology that would be unusable on Willow is comfortable
 on Helios.
 
 \begin{deeper}{Why the decoder gets harder faster than the code does}
 The physical cost of a code grows as $d^{2}$. The classical cost grows
-as $d^{3}$, because the number of detection events in the space-time
+as $d^{3}$, because the number of detection event\idx{Detection event}s in the space-time
 decoding graph grows as the product of the number of stabilisers
 ($d^{2}$) and the number of rounds ($d$).
 
@@ -85,13 +85,13 @@ This is the ledger's other column, and it grows faster than the first.
 \section{Four decoders and four answers}
 
 The Quantinuum paper's four decoders are, in the order of their fitted
-suppression factors: Tesseract, the A$^\star$ search, at $\Lambda = 12$;
-Frontier, a streaming matching decoder, at 11; the round-token
-transformer at 8; and the convolutional neural network at 7.
+suppression factor\idx{Suppression factor}s: Tesseract, the A$^\star$ search, at $\Lambda = 12$;
+Frontier\idx{Frontier decoder}, a streaming matching decoder, at 11; the round-token
+transformer at 8; and the convolutional neural network\idx{Convolutional neural network decoder} at 7.
 
 The paper's conclusion is that the algorithmic decoders are
 technically indistinguishable within one standard deviation of the
-neural ones, on the grounds of their logical error rates. That is
+neural ones, on the grounds of their logical error rate\idx{Logical error rate}s. That is
 correct as stated, and it conceals a structural point: the neural
 decoders achieve nearly the same accuracy at a latency that makes them
 usable, while the best-accuracy decoder cannot be used in real time.
@@ -101,6 +101,13 @@ finish a round in less time than the round takes is a requirement on the
 architecture, and on the superconducting platform that requirement is
 tight enough that the paper had to use a specialised hardware
 implementation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_decoder.pdf}
+\caption{The classical cost of decoding against the quantum cost of the code, from the published detector and data-qubit counts at distances 3 and 11. The fitted exponents are $3.08$ and $2.00$: the classical work grows faster than the physical qubits.}
+\label{fig:decoder}
+\end{figure}
 
 \section{Where the decoders are going}
 
@@ -150,15 +157,9 @@ per-platform cost that does not appear in any roadmap.
 \end{enumerate}
 
 \begin{commonmyths}
-\item[\textbf{``Decoding is a solved engineering problem.''}} It is an
-active research area whose difficulty grows faster than the code's, and
-the 2026 evidence is that the four best decoders give four different
-answers about how a code will scale.
+\item \textbf{``Decoding is a solved engineering problem.''} It is an active research area whose difficulty grows faster than the code's, and the 2026 evidence is that the four best decoders give four different answers about how a code will scale.
 
-\item[\textbf{``Better decoders are a free improvement.''}} They are
-free until they set a floor, and then the floor is the physical error
-rate of the whole machine.
-\end{commonmyths}
+\item \textbf{``Better decoders are a free improvement.''} They are free until they set a floor, and then the floor is the physical error rate\idx{Physical error rate} of the whole machine. \end{commonmyths}
 
 \begin{keytakeaways}
 \item The decoder finds the most likely error from the syndrome, in real

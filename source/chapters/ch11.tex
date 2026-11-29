@@ -16,17 +16,17 @@ records and the results that surround them.
 \begin{center}
 \begin{tabular}{p{1.6in} p{1.75in} p{1.75in}}
 \toprule
- & Quantinuum (Oct 2026) & Google (Dec 2024) \\
+ & Quantinuum\idx{Quantinuum} (Oct 2026) & Google (Dec 2024) \\
 \midrule
-Code & triangular colour code & ZXXZ surface code \\
-Device & Helios, trapped $^{137}\mathrm{Ba}^{+}$ & Willow, superconducting \\
+Code & triangular colour code\idx{Colour code} & ZXXZ surface code \\
+Device & Helios\idx{Helios}, trapped $^{137}\mathrm{Ba}^{+}$ & Willow\idx{Willow}, superconducting \\
 Distance & 7 & 7 \\
 Logical error & $5^{+4}_{-2}\times10^{-6}$ & $0.143\% \pm 0.003\%$ \\
-Unit & per syndrome-extraction round & per cycle of error correction \\
+Unit & per syndrome\idx{Syndrome}-extraction round & per cycle of error correction \\
 Normalisation & $(n_F/n)/20.5$, $r=20$ & fitted over up to 250 cycles \\
 Shot count & 29,000 at $d=7$ & not the right unit to compare \\
 $\Lambda$ & $12^{+3}_{-2}$ & $2.14 \pm 0.02$ \\
-Decoder & Tesseract (A$^\star$ search) & neural network, real-time \\
+Decoder & Tesseract\idx{Tesseract decoder} (A$^\star$ search) & neural network, real-time \\
 Data qubits & 37 & 49 \\
 Physical qubits per logical & 73 & 97 \\
 Cycle time & not stated in the paper & 1.1 $\mu$s \\
@@ -53,19 +53,19 @@ qubit.
 
 It does not say that Quantinuum's machine is five and a half times better
 than Google's. It says that, on the evidence of these two experiments,
-the colour code on this trapped-ion platform has a steeper distance-scaling
-slope than the surface code on that superconducting platform.
+the colour code on this trapped-ion\idx{Trapped ion} platform has a steeper distance-scaling
+slope than the surface code\idx{Surface code} on that superconducting platform.
 
 That is a statement about a slope, and a slope is only meaningful over
 the range where it was measured. Both experiments have three points or
 fewer. The Quantinuum fit spans distances three to seven; the Google fit
 spans three to seven as well, but Google's own paper also reports
-distance-29 repetition codes, which were limited by correlated errors
-rather than by the scaling law.
+distance-2\idx{Distance, code}9 repetition codes, which were limited by correlated error\idx{Correlated error}s
+rather than by the scaling law\idx{Scaling law}.
 
 There is a further reason for caution that has nothing to do with the
 data. The two experiments are on platforms with very different noise
-structures. The superconducting result is limited in part by leakage and
+structures. The superconducting result is limited in part by leakage\idx{Leakage} and
 by spectator couplings, and the paper's own analysis finds that data
 qubit idle contributes about 20\% of $1/\Lambda$ and leakage
 substantially more. The trapped-ion result is limited by leakage too,
@@ -82,7 +82,7 @@ results this book relies on, with their denominators.
 \toprule
 Result & What it achieved & The denominator \\
 \midrule
-Bluvstein, \emph{Nature} 626 (2024)
+Bluvstein\idx{Bluvstein and colleagues}, \emph{Nature} 626 (2024)
   & 48 logical qubits, 228 logical two-qubit gates, 48 logical CCZ gates,
     XEB $\sim 0.1$
   & 280 physical qubits; 128 used for the 48-logical circuit \\
@@ -95,13 +95,13 @@ Xu et al., arXiv:2604.16209
     $1.3\times10^{-13}$ per logical per round
   & rate $k/n > 1/2$; $p = 0.1\%$ circuit-level \\
 Li et al., \emph{Nature Phys.} 2026
-  & autonomous QEC in one trapped ion; 42.7 ms vs 29.4 ms
-  & no ancilla overhead; no spatial overhead in the usual sense \\
+  & autonomous QEC\idx{Autonomous error correction} in one trapped ion; 42.7 ms vs 29.4 ms
+  & no ancilla\idx{Ancilla qubit} overhead; no spatial overhead in the usual sense \\
 Ni et al., \emph{Nature Phys.} 2026
-  & $\sqrt{17}$ bosonic code, $\sim 1.75$ ms, $\sim 2\%$ beyond break-even
+  & $\sqrt{17}$ bosonic code\idx{Bosonic code}, $\sim 1.75$ ms, $\sim 2\%$ beyond break-even\idx{Break-even}
   & one cavity mode; overhead is squeezing and levels, not qubits \\
 Zhou et al., \emph{Nature} 646 (2025)
-  & low-overhead transversal fault tolerance with a constant number of
+  & low-overhead transversal\idx{Transversal gate} fault tolerance\idx{Fault tolerance} with a constant number of
     extraction rounds
   & the overhead is a constant rather than a distance \\
 \bottomrule
@@ -110,16 +110,23 @@ Zhou et al., \emph{Nature} 646 (2025)
 
 Two entries deserve a word.
 
-Xu and colleagues' codes are the ones that change the denominator
+Xu and colleagues\idx{Xu and colleagues}' codes are the ones that change the denominator
 arithmetically, and they are discussed in Chapter~\ref{ch:codes}. Their
 distance is written $<14$ and $<12$, which means the code is \emph{at
 least} that distance, not exactly that distance --- a notation used when
 the exact distance has not been established but a lower bound has.
 
-Li and colleagues' result has no ancilla overhead in the usual sense
+Li and colleagues\idx{Li and colleagues}' result has no ancilla overhead in the usual sense
 because there is no syndrome to extract. Whether that is a saving or a
 change of accounting is a genuine open question, and the book treats it
 as one.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_ledger.pdf}
+\caption{The two 2026 records as a ledger. The upper three rows are what the announcements report; the fourth is what the same two papers' numbers imply for a $10^{-21}$ per-operation budget. The gap between the two blocks is the subject of Part~III.}
+\label{fig:ledger}
+\end{figure}
 
 \section{The press comparison, and what it should have been}
 
@@ -142,20 +149,20 @@ and much more useful.
 
 The caveats are in Chapter~\ref{ch:caveats} and they are real: the
 extrapolation runs far past the measured range, the two codes have
-different thresholds and different noise models, and the error-budget
+different threshold\idx{Threshold}s and different noise models, and the error-budget
 target is a choice. But the shape of the comparison does not depend on
 those caveats, and it is the comparison the field's own vocabulary
 supports.
 
 \begin{keytakeaways}
 \item In comparable units, the 2026 records differ by a factor of 5.6 in
-suppression factor and by a quarter in physical-qubit cost per logical
+suppression factor\idx{Suppression factor} and by a quarter in physical-qubit cost per logical
 qubit.
 \item Neither record's headline error rate is comparable to the other's,
 because the units differ.
 \item The steepness of the scaling law, not the value of today's error
 rate, determines what an algorithm will eventually cost.
-\item The high-rate qLDPC codes are the ones that change the denominator
+\item The high-rate qLDPC\idx{qLDPC code} codes are the ones that change the denominator
 arithmetically, and their cost is long-range connectivity.
 \item The comparison that matters is not error rate against error rate but
 distance-to-budget against physical-qubit cost.

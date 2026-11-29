@@ -9,7 +9,7 @@
 
 In April 2025 the Defense Advanced Research Projects Agency announced
 that nearly twenty quantum computing companies had been selected for its
-Quantum Benchmarking Initiative. By October 2026 six of them were in the
+Quantum Benchmarking Initiative\idx{Quantum Benchmarking Initiative}. By October 2026 six of them were in the
 final stage. The programme is the field's clearest statement of what a
 milestone has to look like, and it is worth reading carefully --- because
 its criteria are not the criteria that the press releases use.
@@ -17,10 +17,10 @@ its criteria are not the criteria that the press releases use.
 \section{What the initiative is for}
 
 QBI was launched in mid-2024. Its stated goal is to determine whether
-\emph{any} quantum computing approach can achieve utility-scale
+\emph{any} quantum computing approach can achieve utility-scale\idx{Utilities, of a code}
 operation by 2033, where utility-scale is defined as the point at which
 ``its computational value exceeds its cost''. That is a deliberately
-different criterion from fault tolerance, and the difference is the
+different criterion from fault tolerance\idx{Fault tolerance}, and the difference is the
 interesting part.
 
 DARPA's Stage A is where companies characterise their concepts. Stage B
@@ -44,6 +44,13 @@ conflating the two produces most of the confusion in the coverage of
 both.
 \end{seamnote}
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_stages.pdf}
+\caption{DARPA's three stages as of 8 October 2026, with the performers in each. Stage C is a test of whether a design can be constructed as intended; it is not a ranking of current logical error rates.}
+\label{fig:stages}
+\end{figure}
+
 \section{Who is in which stage}
 
 As of 8 October 2026, the programme had evaluated more than twenty
@@ -54,15 +61,15 @@ organisations. The stage listings are these:
 \toprule
 Stage & Performers \\
 \midrule
-A & Google Quantum AI (superconducting transmon qubits);
+A & Google Quantum AI\idx{Google Quantum AI} (superconducting transmon qubits);
     Quandela (hybrid spin-optical) \\
-B & Atom Computing (scalable neutral-atom arrays);
+B & Atom Computing (scalable neutral-atom\idx{Neutral atom} arrays);
     Diraq (silicon CMOS spin qubits);
     IBM (modular superconducting processors);
-    IonQ (trapped-ion);
+    IonQ (trapped-ion\idx{Trapped ion});
     Nord Quantique (superconducting with bosonic error correction);
     Photonic Inc. (optically linked silicon spin qubits);
-    Quantinuum (trapped-ion QCCD);
+    Quantinuum\idx{Quantinuum} (trapped-ion QCCD);
     Quantum Motion (MOS silicon spin qubits);
     QuEra Computing (neutral atoms);
     Silicon Quantum Computing (precision atom qubits in silicon);
@@ -85,8 +92,8 @@ book's central comparison --- was in Stage B as of October 2026. Stage C
 contained Atom Computing, Diraq, IBM, IonQ, Microsoft and PsiQuantum.
 
 Not one of the six Stage C companies had, at that date, published a
-below-threshold logical-qubit result in a peer-reviewed paper. The
-company with the best published logical error rate was one stage behind.
+below-threshold\idx{Threshold} logical-qubit result in a peer-reviewed paper. The
+company with the best published logical error rate\idx{Logical error rate} was one stage behind.
 
 The selection is not therefore a ranking of current performance. It is
 a judgement about the plausibility of a path to scale --- DARPA is
@@ -103,7 +110,7 @@ The programme's own framing excludes two things that the field's press
 coverage treats as central.
 
 \textbf{It does not select on logical error rate.} No threshold value
-for $\Lambda$, no target per-operation error, no code distance. Those
+for $\Lambda$, no target per-operation error, no code distance\idx{Distance, code}. Those
 are engineering details of a design, and DARPA's stated criterion is
 whether the design can be built and run as intended.
 
@@ -114,16 +121,13 @@ against cost --- and the cost side of that ratio is exactly what the
 utility-scale framing is designed to capture.
 
 \begin{commonmyths}
-\item[\textbf{``Being in DARPA's final stage means the technology
-works.''}] It means a government team believes the design can be
+\item \textbf{``Being in DARPA's final stage means the technology
+works.''} It means a government team believes the design can be
 constructed as described. Stage C is a test of execution, not of
 physics.
 
-\item[\textbf{``The companies in Stage C are the leaders in quantum
-error correction.''}} As of October 2026 they were, on the published
-record, not the holders of any below-threshold logical-qubit result.
-Selection and record are different things.
-\end{commonmyths}
+\item \textbf{``The companies in Stage C are the leaders in quantum
+error correction.''} As of October 2026 they were, on the published record, not the holders of any below-threshold logical-qubit result. Selection and record are different things. \end{commonmyths}
 
 \section{Why this is the right way to do it}
 

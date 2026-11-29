@@ -1,5 +1,5 @@
 % =====================================================================
-%  Two Motions of One Electron
+%  The Quantum Ledger
 %  Front matter: half-title, title page, copyright, dedication, epigraph,
 %  contents, figures, tables, preface, how to use.
 % =====================================================================
@@ -30,7 +30,7 @@
 \vspace{18pt}
 {\sffamily\large\color{txt}\bookAuthor\par}
 \vspace{6pt}
-{\sffamily\small\color{accent}On the mathematics of Dirac, Bloch and Schr\"odinger\par}
+{\sffamily\small\color{accent}On the arithmetic behind the 2026 logical-qubit records\par}
 \vspace{8pt}
 {\sffamily\color{txtdim}\bookImprint, publisher\par}
 \vspace{4pt}
@@ -59,9 +59,11 @@ Copyright \textcopyright\ \bookCopyright\ \bookAuthor. All rights reserved.\par}
 Edition: \bookEdition.\par}
 \vspace{10pt}
 \noindent{\color{txtdim}
-Subject headings: Quantum mechanics; Electron spin; Spin-orbit coupling; Dirac
-equation; Bloch sphere; Angular momentum; Spintronics; Nuclear magnetic
-resonance; Quantum computing.\par}
+Subject headings: Quantum error correction; Fault-tolerant quantum computing;
+Logical qubits; Surface codes; Colour codes; Quantum low-density parity-check
+codes; Bosonic codes; Threshold theorem; Code distance; Quantum computing ---
+industrial; Quantum processors; Quantum computing -- United States -- Agencies
+and bureaus.\par}
 \vspace{10pt}
 \noindent{\color{txtdim}
 Licence. This work is published under the Apache License, Version 2.0. The complete
@@ -80,22 +82,26 @@ Source code. The sources of this book, the build scripts, the research ledger an
 the figures are published at \texttt{\bookRepository}.\par}
 \vspace{10pt}
 \noindent{\color{txtdim}
-Attribution. The mathematics examined in this book is standard physics --- the
-work of Schr\"odinger, Pauli, Dirac, Uhlenbeck and Goudsmit, Bloch and their
-successors. This book reads that mathematics, develops it in one treatment, and
-reports what it establishes and what it does not.\par}
+Attribution. The quantum error correction examined in this book is standard
+quantum information theory --- the work of Shor and Steane, Calderbank and
+Shor, Aharonov, Kitaev and Preskill, Knill and Laflamme, Gottesman, Fowler
+and their successors --- together with the 2026 experimental results reported
+by Quantinuum, Google Quantum AI, the neutral-atom groups and others. This
+book reads that literature, does the arithmetic from the papers' own numbers,
+and reports what the arithmetic establishes and what it does not.\par}
 \vspace{10pt}
 \noindent{\color{txtdim}
-Disclaimer. The author of this book is not a particle physicist and does not
-claim to be one. Where the mathematics depends on a specialist judgement, that
-dependence is named. Nothing here should be read as a claim of new physics:
-the results are standard, the treatment is the contribution, and the 2026
-results reported in Part~IV are cited from the papers that carry them, dated
-where they appear.\par}
+Disclaimer. The author of this book is not a quantum computing engineer and
+does not claim to be one. Where an argument depends on a specialist judgement,
+that dependence is named. Nothing here should be read as a claim of new
+physics: the threshold theorem, the stabiliser formalism and the scaling laws
+are standard, the treatment is the contribution, and the 2026 results
+reported in Part~II are cited from the papers that carry them, dated where
+they appear.\par}
 \vspace{10pt}
 \noindent{\color{txtdim}
 Facts current as of \bookFactsDate. Statements that are likely to change --- the
-logical-qubit records, the spintronics and orbitronics figures --- are
+logical-qubit records, the suppression factors, the roadmaps --- are
 date-stamped where they appear. Nothing in this book should be read as a
 statement about events after that date.\par}
 \vspace{8pt}
@@ -108,10 +114,7 @@ statement about events after that date.\par}
 \thispagestyle{empty}
 \vspace*{1.6in}
 {\sffamily\large\color{txtdim}
-To the people who keep the two boxes apart,\par}
-\vspace{6pt}
-{\sffamily\large\color{txtdim}
-and to the one who noticed they could not be.\par}
+For the people who read the footnotes.\par}
 \clearpage
 
 % ---- Epigraph ------------------------------------------------------------
@@ -119,18 +122,18 @@ and to the one who noticed they could not be.\par}
 \thispagestyle{empty}
 \vspace*{1.35in}
 {\sffamily\itshape\fontsize{12}{17}\selectfont\color{txtdim}
-``The rotation generator that commutes with the Dirac Hamiltonian is
-$\mathbf{J} = \mathbf{L} + \mathbf{S}$, which simultaneously rotates position,
-momenta, and spin states. Neither $\mathbf{L}$ nor $\mathbf{S}$ are separately
-conserved.''\par}
+``Quantum error correction involves a fundamental tradeoff: greater redundancy
+allows more errors to be corrected while simultaneously increasing the
+expected number of errors.''\par}
 \vspace{14pt}
 {\sffamily\small\color{txtdim}
---- MIT 8.06 \emph{Quantum Physics III}, Lecture 2: \emph{Hydrogen Fine
-Structure}\par}
+--- \emph{Quantum error correction well below the color code threshold},
+arXiv:2610.24077 (16 October 2026)\par}
 \vspace{30pt}
 {\sffamily\small\color{txtdim}
-That sentence is the seam. This book is about what is on either side of it, and
-what happens when the two sides are joined.\par}
+That sentence is the ledger. The redundancy is the numerator, the expected
+number of errors is the denominator, and the second one is the part nobody
+prints.\par}
 \clearpage
 
 % ---- Contents -----------------------------------------------------------
@@ -156,81 +159,75 @@ what happens when the two sides are joined.\par}
 \addcontentsline{toc}{chapter}{Preface}
 \markboth{Preface}{Preface}
 
-An electron carries two angular momenta. One of them says where the electron
-is. The other says nothing about where the electron is, because it is not
-about where the electron is: it is intrinsic, a quantum number attached to the
-particle the way mass and charge are, with no position to point to and no
-little ball inside spinning. For most of the twentieth century these two were
-taught in separate boxes --- the orbital one in the quantum mechanics course,
-the spin one in the solid-state course, and the interaction between them
-somewhere in the middle where nobody looked --- and the separation was a
-convenience that the physics eventually refused to extend.
+In October 2026 two companies announced that they had built a quantum
+computer that corrects its own errors. Both announcements were true. One
+of them produced the number $99.9995\%$, and that number went around the
+world attached to a comparison that was wrong --- a comparison between a
+per-round logical memory error on a trapped-ion processor and a per-cycle
+logical error on a superconducting one, presented as though the hundredfold
+difference between them were a fact about the machines.
 
-Relativity is what refuses it. The Dirac equation does not contain an orbital
-angular momentum and a spin angular momentum as independent quantities that
-happen to interact; it contains one four-component spinor, and the
-separation into $\mathbf{L}$ and $\mathbf{S}$ is a decomposition of that
-spinor rather than a description of two independent things. The generator of
-rotations for the Dirac Hamiltonian is $\mathbf{J} = \mathbf{L} + \mathbf{S}$,
-and the general theorem --- that $\mathbf{L}$ and $\mathbf{S}$ are not
-separately conserved --- is not a refinement or a curiosity. It is the
-statement that the two boxes cannot be kept apart.
+It was not a fact about the machines. It was a fact about the two
+numbers.
+
+This book is about what happens when you insist on the denominators. A
+logical qubit is a claim about a collection of physical qubits, and every
+claim about one comes with a bill attached: how many physical qubits it
+consumed, at what code distance, with which decoder, measured with which
+normalisation, over how many shots. The 2026 announcements carry the
+numerators. This book puts the two halves of the account on facing pages
+and does the arithmetic.
 
 \begin{quote}
-\textbf{What this book is.} It is a treatment of the electron as two systems,
-developed separately and then joined: the orbital motion, with its wave
-function and its current and its quantised angular momentum; the spin motion,
-with its two-level algebra, its eigenvectors and its Bloch vector; and then
-the seam, where spin-orbit coupling appears, Thomas precession contributes
-its factor of one half, the Darwin term appears out of nowhere, and the Dirac
-equation says why all three were always in one equation. Then the payoff:
-what the coupling is worth, from the fine structure of the atom to the
-magnetic memory cell and the silicon spin qubit.
+\textbf{What this book is.} It is a reading of two papers --- Quantinuum's
+colour-code result of 16 October 2026 and Google's surface-code result of
+9 December 2024, with its April 2026 correction --- taken together with
+the overhead arithmetic, the 2026 decoding literature and the roadmaps. It
+separates the seven or eight measures the field runs together, does the
+extrapolation from the papers' own numbers, states the caveats link by
+link, and then reports what would change its conclusions.
 
-\textbf{What this book is not.} It is not a claim of new physics. Every result
-in it is standard, and the sources are named. The Dirac hydrogen spectrum
-reproduces the fine structure; the Bloch vector precesses at the Larmor
-frequency; the spin-orbit term carries a factor of one half because of Thomas
-precession. What is new is the treatment: one book that develops both motions
-and then says exactly where they fail to be separable, and then follows the
-failure into the devices that are now built out of it.
+\textbf{What this book is not.} It is not a tutorial in quantum computing.
+It is not a claim that any company's announcement is false. It is not a
+prediction, and it does not give a date.
 \end{quote}
 
-Three things about the method are worth stating at the front, because they
-shape everything that follows.
+Three things about the method are worth stating at the front, because
+they shape everything that follows.
 
-\textbf{First, the mathematics is inline.} The Dirac equation is derived, not
-quoted. The Pauli equation is obtained from it. The spin-orbit term is
-computed, with its Thomas-precession factor, from the expansion of the
-relativistic energy. The Bloch vector is built from expectation values and
-shown to be a point on a sphere. The $1/c^2$ expansion is carried out term
-by term. A reader who can follow the calculus can follow the argument, and a
-reader who cannot will be told what each step was for.
+\textbf{First, every number is taken from a primary source that was read
+in the original.} The Quantinuum paper was read from the arXiv PDF, and
+several of the figures in the early drafts of this book changed when
+that happened --- including the qubit counts, the normalisation of the
+headline figure, and the fact that the paper's headline suppression
+factor is a weighted fit rather than a ratio of two measured points. The
+Google paper was read in the same way. The surface-code thresholds are
+from Fowler and colleagues (2014) and Dennis and colleagues (2002), and
+the roadmap figures are from IBM's own published physical-qubit counts.
+Where a figure came only from a company's own announcement, the book
+says so or does not use it.
 
-\textbf{Second, the history is not decoration, and it is not standard.} Felix
-Bloch did three unrelated things with the same surname: the band theory of
-solids in 1929, the theory of the domain wall in a ferromagnet in 1929, and
-the vector that carries a spin in a magnetic field in 1946 --- the last of
-them while working out nuclear induction at Stanford, at the same time as
-Purcell's group at Harvard was arriving at the same result from the other
-direction. And the equation now called Bloch's was written by Majorana
-fourteen years before Bloch published his version of it. None of this is
-hidden, and none of it is in the textbooks.
+\textbf{Second, the arithmetic is stated so that it can be checked.} The
+central calculation of Chapter~15 --- distance 37 and 2,053 physical
+qubits per logical qubit on the colour-code route, distance 117 and
+27,377 on the surface-code route --- is four lines of arithmetic from
+numbers two papers print in their own tables. A reader who disagrees with
+the conclusion can recompute it in a few minutes, and Chapter~17
+enumerates every assumption the calculation makes.
 
-\textbf{Third, the 2026 material is sourced from the papers.} Part~IV
-reports what the seam is worth now: the orbital Hall effect, which is two to
-three orders of magnitude larger than the spin effect it was expected to be
-smaller than; the silicon spin qubits that reached fault-tolerant logical
-operations in March 2026; the exchange-only processors of July 2026. These are
-dated where they appear, and where a figure came from a press release rather
-than a paper, the book says so or does not use it.
+\textbf{Third, the uncertainty is reported rather than smoothed.} The
+paper's four decoders give four different fitted suppression factors,
+and the spread is more informative than the headline one. The
+extrapolation runs five to seventeen times past the measured range, and
+the book says so at every point where the extrapolation appears.
 
-A reader who wants the physics and a reader who wants the history can take
-the book in different directions: Parts~I and~II are the two motions, Part~III
-is the seam, Part~IV is the payoff, and Part~V is what is still open --- the
-$g = 2$ puzzle, the cost of a spin qubit, and the fact that the working
-theory of electron motion is still the non-relativistic one that cannot
-support the coupling.
+A reader who wants the physics and a reader who wants the arithmetic can
+take the book in different directions. Parts~I and~II are the measures
+and the records. Part~III is the arithmetic, and it is the part that
+changes how you read a headline. Part~IV is the industry and the
+vocabulary. Part~V is what is still open --- the decoder, the error
+model, the assumption nobody has tested at scale, and an honest answer
+to the question everybody asks.
 
 % ---- How to Use This Book ------------------------------------------------
 \chapter*{How to Use This Book}
@@ -240,27 +237,34 @@ support the coupling.
 \begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
   labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
 
-\item[\textbf{If you want the physics.}] Parts I to III. Part I develops the
-orbital motion: the wave function and what it means for an electron to be
-somewhere, the probability current, Ehrenfest's theorem, the quantisation of
-orbital angular momentum, and the hydrogen atom as the worked example. Part II
-develops the spin motion: the two-level system, the eigenvectors as a fixed
-basis, the Bloch vector, Larmor precession, Rabi oscillations, relaxation, and
-the experiment that made spin necessary. Part III joins them.
+\item[\textbf{If you want the concepts.}]
+Part~I. What a logical qubit is, the three-qubit code and the syndrome,
+stabilisers and the meaning of the distance, the threshold theorem with
+its three noise models, and the ten quantities the field runs together.
 
-\item[\textbf{If you want the join.}] Part III alone, and in particular
-Chapter 14, where the Pauli equation is obtained from the Dirac equation and
-the three terms of order $1/c^2$ are computed rather than asserted.
+\item[\textbf{If you want to know what was actually announced.}]
+Part~II. The two 2026 records read from their papers, the figure that was
+mislabelled for sixteen months, the modalities and the codes, and the
+readouts side by side in comparable units.
 
-\item[\textbf{If you want to know why it matters now.}] Part IV, on
-spin-orbit torque memory, the topological-insulator spin source, orbitronics,
-and the silicon spin-qubit records of 2026.
+\item[\textbf{If you want the arithmetic.}]
+Part~III, and in particular Chapter~15. The cost laws, the
+distance-scaling law and what it assumes, the error budget of an
+algorithm, the extrapolation, the spread across the paper's four
+decoders, the caveats, and the roadmaps priced.
 
-\item[\textbf{If you want the history.}] Chapters 19 to 21, on the three
-Bloch papers, on Majorana's prior claim, and on how the separation was taught.
+\item[\textbf{If you want to read a press release properly.}]
+Part~IV. The industry map, DARPA's own test and what its criteria
+actually are, the vocabulary problem, how to read a milestone clause by
+clause, where the numbers hide in the methods sections, and ten questions
+to ask.
 
-\item[\textbf{If you want to know what is still open.}] Part V.
+\item[\textbf{If you want to know what is still open.}]
+Part~V.
 
-\item[\textbf{If you are in a hurry.}] Chapter 1 for the claim, Chapter 14 for
-the seam, and Chapter 24 for the 2026 payoff.
+\item[\textbf{If you are in a hurry.}]
+Chapter~1 for the claim, Chapter~11 for the comparison in comparable
+units, Chapter~15 for the arithmetic, and Chapter~24 for the ten
+questions.
+
 \end{description}
