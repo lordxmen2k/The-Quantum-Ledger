@@ -1,0 +1,160 @@
+% =====================================================================
+%  Chapter 17 — The Caveats, Link by Link
+% =====================================================================
+
+\chapter{The Caveats, Link by Link}
+\label{ch:caveats}
+
+\thispagestyle{opener}
+
+The calculation in Chapter~\ref{ch:extrapolation} is a chain of four
+links:
+
+\[
+\text{budget } \epsilon
+\;\longrightarrow\;
+\text{distance } d
+\;\longrightarrow\;
+\text{physical qubits } n_{\mathrm{phys}}
+\;\longrightarrow\;
+\text{machines, hours, and money}.
+\]
+
+Each link is an assumption rather than a measurement, and the chain
+fails if any of them fails. This chapter takes them in order.
+
+\section{Link one: the budget}
+
+$\epsilon = 10^{-21}$ is a choice made in Chapter~\ref{ch:budget}. It
+corresponds to a billion-gate algorithm run with a one-in-a-trillion
+tolerance for a logical failure. A shallower algorithm, or one whose
+failures can be re-run, needs less. The requirement is genuinely
+$N\epsilon \lesssim \delta$, and different applications make different
+choices.
+
+This link is the least uncertain of the four, because it is a decision
+rather than an extrapolation. It is also the link with the most leverage
+in practice, since the distance depends on it logarithmically and the
+qubit count on the distance quadratically. A factor of ten in the budget
+is a factor of about four in distance and sixteen in qubits.
+
+\section{Link two: the per-round to per-operation conversion}
+
+This is the least clean link, and it is usually omitted entirely.
+
+The papers measure a per-round error. The algorithm needs a per-operation
+error. The bridge is the number of rounds $R(d)$ required to execute one
+logical operation at distance $d$, and $R(d)$ is not a constant. It
+grows at least linearly with $d$, because a logical gate is itself a
+sequence of rounds, and for non-Clifford gates it is much larger, because
+those gates need magic states.
+
+Three separate consequences follow, and none of them is in the
+headline.
+
+First, the effective per-operation error is $R(d)\times\mathrm{LER}(d)$,
+so a code at a given distance with a given per-round error is worse for
+computation than for memory. The Quantinuum paper's own numbers show
+this: $5\times10^{-6}$ per round at $d=7$ for the memory, and
+$7\times10^{-5}$ per logical two-qubit Clifford at $d=5$.
+
+Second, the magic-state overhead is not in the calculation at all.
+Producing a non-Clifford gate fault-tolerantly requires distillation,
+which costs additional logical qubits and additional time, and which
+contributes its own error. An estimate of fault-tolerance cost that
+counts only Clifford gates is an estimate of a computation nobody wants
+to run.
+
+Third, $R(d)$ grows with $d$, so the per-round error must fall faster
+than the per-operation error would suggest. This tightens the
+requirement on the scaling law rather than loosening it.
+
+\section{Link three: the fitted law continues}
+
+This is the assumption that does the most work and is least often
+stated. Both fits are made over three distances. The colour-code
+extrapolation runs from $d=7$ to $d=37$, a factor of five beyond any
+distance that has been built. The surface-code extrapolation runs from
+$d=7$ to $d=117$, a factor of seventeen.
+
+Four things could break the continuation, and each has a mechanism.
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
+
+\item[\textbf{The circuit changes.}] At $d=37$ the syndrome-extraction
+circuit is a different circuit, with more operations per round and more
+rounds per logical gate. If the effective physical error rate of the
+circuit rises with $d$ --- and it can, because a larger code is a
+larger target for crosstalk and leakage --- the scaling flattens. The
+rotated-surface-code study that counted 1,320 detection events at $d=11$
+against 24 at $d=3$ is measuring the beginning of this effect.
+
+\item[\textbf{Correlated errors set a floor.}] If a rare event corrupts
+many qubits at once, the independent-error logic fails and the logical
+error rate stops falling. Google's own repetition-code measurements to
+distance 29 found exactly this: the limit was correlated events
+occurring about once an hour, roughly $3\times10^{9}$ cycles. A
+distance-117 surface code running for 36 hours would experience about
+thirty such events.
+
+\item[\textbf{Leakage and crosstalk grow with the code.}} Leakage was
+the dominant error source in the Google experiment, and the paper's
+own error budget attributes a substantial share of $1/\Lambda$ to data
+qubit leakage. A code with fifty times as many qubits has fifty times
+as much leakage to manage.
+
+\item[\textbf{Decoder floor.}} As Chapter~\ref{ch:spread} showed, a
+real-time decoder's approximation gives a logical error floor. A floor
+does not fall with distance, so the law must eventually bend towards it.
+\end{description}
+
+\section{Link four: the code family's rate stays put}
+
+The cost law is a property of the code family, and the families are
+moving. Chapter~\ref{ch:codes} described qLDPC codes with rates above
+one half, and Chapter~\ref{ch:cost} showed what a rate change does to
+the bill: a factor of twenty-five.
+
+This cuts both ways, and it is the reason the arithmetic in this book
+should be read as a snapshot. The colour code's twenty-five per cent
+saving over the surface code is a property of the colour code at $d=7$,
+on the assumption that the codes are otherwise comparable. It says
+nothing about the codes that will exist in ten years, and the direction
+of travel is towards higher rates and lower overhead.
+
+\begin{seamnote}{What survives all of this}
+The caveats reduce the confidence with which the numbers can be quoted.
+They do not change the shape of the comparison, because the shape comes
+from the ratio of two slopes measured in the same way on the same kind of
+data. If the colour code's $\Lambda$ is really 12 and the surface code's
+is really 2.14, the colour-code route is an order of magnitude cheaper at
+every budget, and every caveat in this chapter is a caveat about the
+distance at which that becomes true rather than about whether it does.
+\end{seamnote}
+
+\begin{commonmyths}
+\item[\textbf{``The caveats mean the number is meaningless.''}] They mean
+the number is an extrapolation with a stated method and a stated
+uncertainty, which is what every distance-to-budget calculation in this
+field is. The alternative --- quoting only today's error rate --- is not
+more honest, it is just less informative.
+
+\item[\textbf{``Only the experiment counts.''}] Distance 37 has not been
+built. Neither has distance 117. The difference between them is that one
+extrapolation is five times past the data and the other is seventeen
+times, and that is a difference worth reporting.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item The four links are the budget, the round-to-operation conversion,
+the continuation of the fitted law, and the stability of the code
+family's rate. Each is an assumption.
+\item The round-to-operation conversion is the least clean and is almost
+always omitted; the magic-state overhead is not in the calculation at
+all.
+\item Four mechanisms could break the continuation: a changing circuit,
+correlated-error floors, growing leakage, and decoder floors.
+\item The caveats move the confidence, not the shape. The shape comes
+from a ratio of two slopes measured the same way.
+\end{keytakeaways}

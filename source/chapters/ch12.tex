@@ -1,0 +1,173 @@
+% =====================================================================
+%  Chapter 12 — What a Logical Qubit Costs
+% =====================================================================
+
+\chapter{What a Logical Qubit Costs}
+\label{ch:cost}
+
+\thispagestyle{opener}
+
+Every logical-qubit count in every roadmap in this field is a claim about
+a bill. ``We will have 2,000 logical qubits'' means nothing on its own;
+``we will have 2,000 logical qubits, which at the encoding rate of our
+chosen code means 100,000 physical qubits'' is a claim about hardware.
+
+This chapter collects the cost laws. They are all quadratic in the
+distance, with different coefficients, and the coefficient is what turns
+a distance into a number of devices.
+
+\section{The surface code}
+
+Recall the structure. A distance-$d$ surface-code patch has $d^{2}$ data
+qubits in the planar variant and $d^{2}+(d-1)^{2}$ in the rotated one.
+Ancillas are needed to measure the stabilisers: $d^{2}-1$ in the planar
+case, of order $d$ in the rotated case because the stabilisers come in
+pairs that can be measured on one ancilla.
+
+Google's paper states the composite figure as $2d^{2}-1$ physical qubits
+per logical qubit, and the distance-seven experiment bears it out
+exactly: 49 data qubits and 48 measure qubits.
+
+\begin{equation}
+n_{\mathrm{phys}}^{\mathrm{surface}}(d) = 2d^{2}-1.
+\label{eq:surfacecost}
+\end{equation}
+
+The data-only rate is $1/d^{2}$, so two per cent at $d=7$ and one per
+cent at $d=10$.
+
+\section{The colour code}
+
+The triangular colour code has $\left[(3d^{2}+1)/4,\;1,\;d\right]$
+parameters, so $(3d^{2}+1)/4$ data qubits. The Quantinuum experiment
+uses SWAP-superdense syndrome extraction, in which the measurement
+circuits are built from SWAP gates rather than from CNOTs, and the
+ancilla count equals the data count.
+
+\begin{equation}
+n_{\mathrm{phys}}^{\mathrm{colour}}(d)
+= 2\times\frac{3d^{2}+1}{4} - 1
+= \frac{3d^{2}-1}{2}.
+\label{eq:colourcost-3}
+\end{equation}
+
+At $d=3,5,7$ this gives 13, 37 and 73 --- the paper's own numbers, with
+no fitting.
+
+The comparison with the surface code is worth putting in one line:
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+$d$ & surface code & colour code & saving \\
+\midrule
+3  & 17  & 13  & 24 \% \\
+5  & 49  & 37  & 24 \% \\
+7  & 97  & 73  & 25 \% \\
+9  & 161 & 121 & 25 \% \\
+15 & 449 & 337 & 25 \% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The saving is a constant twenty-five per cent, because the two laws have
+different coefficients on the same $d^{2}$: two against one and a half.
+
+\section{What happens at the distances that matter}
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+$d$ & 7 & 15 & 25 & 37 & 117 \\
+\midrule
+surface code & 97 & 449 & 1,249 & 2,737 & 27,377 \\
+colour code & 73 & 337 & 937 & 2,053 & 20,533 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are the numbers the rest of the book is about. A distance-37
+logical qubit costs about two thousand physical qubits; a distance-117 one
+costs about twenty-seven thousand.
+
+\begin{commonmyths}
+\item[\textbf{``A distance-7 logical qubit is 97 qubits.''}] For the
+planar surface code, yes. For the colour code it is 73, for the rotated
+surface code 85 data plus ancillas, and for a high-rate qLDPC code it can
+be under four. There is no single number; there is a number per code
+family, and the difference is a factor of twenty-five across the
+families in current use.
+\end{commonmyths}
+
+\section{The high-rate codes, and why they change everything}
+
+The surface code and the colour code both encode one logical qubit per
+patch, and both cost $O(d^{2})$ physical qubits per patch. The
+consequence is that their encoding rate collapses with distance: $1/d^{2}$
+for the planar surface code, about $4/(3d^{2})$ for the colour code.
+
+A qLDPC code has no such constraint, because its check matrix is
+algebraic rather than geometric. Xu and colleagues' codes, reported in
+April 2026, have rates above one half:
+
+\begin{center}
+\begin{tabular}{lrll}
+\toprule
+Code & rate & logical error per round & conditions \\
+\midrule
+$\left[\!\left[2304,\;1156,\;<14\right]\!\right]$ & 0.502 &
+  $1.3\times10^{-13}$ & $p = 0.1\%$ circuit-level \\
+$\left[\!\left[1152,\;580,\;<12\right]\!\right]$ & 0.503 &
+  $2.9\times10^{-11}$ & $p = 0.1\%$ circuit-level \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To hold one hundred logical qubits at rate one half costs a hundred
+physical qubits. At the surface code's distance-seven rate of one in
+fifty, the same hundred logical qubits cost five thousand.
+
+\begin{seamnote}{The arithmetic that does not know about the code family}
+Every extrapolation in this book is stated in terms of \emph{distance},
+because that is what the papers report. But distance is not what you buy.
+You buy logical qubits, and the price of a logical qubit is set by the
+code family's rate, not by its distance. When the rate changes by a
+factor of twenty-five, the price of fault tolerance changes by a factor
+of twenty-five, and no amount of careful reasoning about
+$\Lambda$ will show you that. It is the denominator, and it is the
+denominator that moves.
+\end{seamnote}
+
+\section{The overhead that is not qubits}
+
+Three further costs sit alongside the qubit count, and none of them
+appears in a roadmap.
+
+\textbf{The ancilla count.} Already included in the numbers above, but
+worth noting that it is not constant: it is $d^{2}-1$ for the planar
+surface code and of order $d$ for the rotated one.
+
+\textbf{The measurement hardware.} Every stabiliser measurement needs a
+measurement, and in the superconducting case a readout resonator and a
+amplifier. In a large device the measurement chain can be a
+significant fraction of the total area and power.
+
+\textbf{The classical cost.} A distance-$d$ code has order $d^{2}$
+stabilisers and order $d^{3}$ detection events per round in the decoding
+graph. The recent hardware-aware study of the rotated surface code
+counts 24 detection events at $d=3$ and 1,320 at $d=11$ --- a factor of
+fifty-five in classical work, against a factor of thirteen in physical
+qubits. The classical side of the ledger grows faster.
+
+\begin{keytakeaways}
+\item The surface code costs $2d^{2}-1$ physical qubits per logical
+qubit; the colour code costs $(3d^{2}-1)/2$. The second is about
+twenty-five per cent cheaper at every distance.
+\item At distance 37 a logical qubit costs about 2,000 physical qubits; at
+distance 117, about 27,000.
+\item qLDPC codes with rates above one half change the price of a
+logical qubit by a factor of twenty-five, and their cost is long-range
+connectivity.
+\item The classical decoding cost grows as $d^{3}$ against the physical
+qubits' $d^{2}$, so the ledger's other column grows faster.
+\end{keytakeaways}

@@ -1,0 +1,166 @@
+% =====================================================================
+%  Chapter 16 — The Spread: How Far the Answer Moves
+% =====================================================================
+
+\chapter{The Spread: How Far the Answer Moves}
+\label{ch:spread}
+
+\thispagestyle{opener}
+
+The number $2{,}053$ in the last chapter is the answer under one
+assumption: that the paper's headline suppression factor, $\Lambda =
+12^{+3}_{-2}$, is the right number to extrapolate with. The paper
+reports three other suppression factors, from three other decoders, on
+the same data. This chapter asks what happens if you use those instead.
+
+\section{Four fits, one dataset}
+
+The Quantinuum paper fits the law
+$\log(\mathrm{LER}(d)) = -(\log\Lambda/2)\,d + c$ to the hardware data
+for each decoder separately, and reports:
+
+\begin{center}
+\begin{tabular}{lrl}
+\toprule
+Decoder & $\Lambda$ & Character \\
+\midrule
+Tesseract (A$^\star$ search) & $12^{+3}_{-2}$ & the paper's primary decoder \\
+Frontier (streaming matching) & $11^{+2}_{-2}$ & streaming, near-optimal \\
+Round-token transformer & $8^{+1}_{-1}$ & neural, real-time \\
+Convolutional neural network & $7^{+1}_{-1}$ & neural, real-time \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are not different measurements. They are different ways of
+interpreting the same three thousand shots of syndrome data, and the
+spread between them is a measurement of how much the answer depends on
+the decoder.
+
+\section{What each one gives}
+
+Re-running the calculation of Chapter~\ref{ch:extrapolation} with each
+fitted $\Lambda$, using $\mathrm{LER}(7) = 5\times10^{-6}$ and the
+colour code's cost law:
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+$\Lambda$ & crossing $d$ & $d$ & physical per logical & vs. the record \\
+\midrule
+12 (Tesseract) & 36.09 & 37 & 2,053 & $28.1\times$ \\
+10.5 (endpoint ratio) & 37.75 & 37 & 2,053 & $28.1\times$ \\
+9.3 (RTT) & 39.42 & 39 & 2,281 & $31.3\times$ \\
+7 (CNN) & 44.15 & 45 & 3,037 & $41.6\times$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The second row is worth a note. The \emph{naive} endpoint ratio, taken
+directly from the measured points without a fit, is
+$5.5\times10^{-4}/5\times10^{-6} = 110$ over two doublings, which is
+about $10.5$ per doubling, and it gives the same answer as the paper's
+weighted fit: distance 37, 2,053 physical qubits. The paper's fitted
+value of 12 is better determined than the endpoint ratio, because the
+endpoint ratio throws away the middle point and its uncertainty, but on
+this question the two agree.
+
+The honest summary is that the distance is in the high thirties and the
+cost is in the low thousands --- and that the spread across the paper's
+own four decoders, which is the best available measure of the
+extrapolation's fragility, is roughly a factor of 1.5 in physical qubits
+per logical qubit.
+
+\section{Why the decoders differ}
+
+The four decoders are not equally good at the same task, so the spread
+is not simply noise. There are two competing effects.
+
+A near-optimal decoder finds the most likely error configuration given
+the syndrome. It gets the lowest logical error rate, and its fitted
+$\Lambda$ is the steepest. That is Tesseract's advantage, and it is why
+the paper's primary decoder is Tesseract.
+
+A real-time decoder must finish before the next round arrives. It
+approximates, and an approximate decoder makes errors --- it mis-weights
+or mis-pairs syndromes --- and those errors do not vanish with distance
+the way the optimal decoder's do. They set a floor. A decoder whose
+$\Lambda$ is 7 has a floor at about $1/7$ of the logical error rate per
+round, and the scaling law says nothing about floors.
+
+This is the same asymmetry that showed up in Chapter~\ref{ch:threshold}:
+Google's superconducting platform runs a 1.1-microsecond cycle, so its
+decoder has about a microsecond per round, and the paper's own decoder
+latency is 63 microseconds --- the decoder is running behind, and the
+paper reports that it maintains below-threshold performance anyway. The
+trapped-ion platform has a far slower cycle, which gives its decoders
+far more time, which is why a neural decoder that would be unusable on
+superconducting hardware is the headline alternative here.
+
+\begin{seamnote}{Which number should a reader use?}
+For the paper's own claim --- that the colour code on a trapped-ion
+platform has a steep scaling law --- the right number is the one from
+the decoder that will actually run, and the paper's answer is that the
+neural decoders are close enough to the algorithmic one to be usable.
+For an engineering projection, the conservative number is the smallest
+fitted $\Lambda$, because the real-time decoder is the one you will have.
+
+A reader who wants a single number should use the one that their
+decoder can deliver, and should say which. A reader who wants a range
+should quote 37 to 45 in distance and 2,053 to 3,037 physical qubits per
+logical qubit, and this book quotes both.
+\end{seamnote}
+
+\section{And the same exercise on the surface code}
+
+The surface-code calculation has a different fragility, because Google's
+fit comes from a different kind of data. Google's $\Lambda = 2.14 \pm
+0.02$ is fitted from a linear regression of $\ln(\varepsilon_d)$ against
+$d$ with a neural-network decoder, over distances three, five and seven.
+The uncertainty band is small: $\pm 0.02$ is under one per cent.
+
+But the band does not cover the extrapolation's real uncertainty. The
+formal error on the fitted slope is a statement about the scatter of three
+points around a line. It is not a statement about whether the line
+continues for another hundred steps of distance.
+
+Let the surface-code result's real uncertainty be the assumption that
+$\Lambda$ could be as low as 2.0 or as high as 2.3:
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+$\Lambda$ & crossing $d$ & $d$ & physical per logical \\
+\midrule
+2.00 & 101.5 & 103 & 21,217 \\
+2.14 & 116.90 & 117 & 27,377 \\
+2.30 & 134.3 & 135 & 36,449 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A seven per cent uncertainty in $\Lambda$ becomes a factor of 1.7 in
+physical qubits per logical qubit. The arithmetic compounds: $\Lambda$
+enters as a logarithm, and then the cost law squares the result.
+
+\begin{commonmyths}
+\item[\textbf{``$\Lambda = 12 \pm 3$ is a tight enough number.''}} The
+formal band is tight. The extrapolation's band is not, because the
+formal band describes the scatter of three points and not the behaviour
+at thirty-seven.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item The paper's four decoders give fitted suppression factors of 12,
+11, 8 and 7 on identical data, and the answer moves with them: distance
+37 to 45, and 2,053 to 3,037 physical qubits per logical qubit.
+\item The naive endpoint ratio, $\sqrt{110} \approx 10.5$, gives the same
+distance as the paper's weighted fit, which is a useful consistency
+check.
+\item A real-time decoder's approximation sets a floor that the scaling
+law does not contain, and that is why the neural decoders fit shallower
+slopes.
+\item On the surface-code side, a seven per cent uncertainty in
+$\Lambda$ becomes a factor of 1.7 in the physical-qubit bill, because
+the logarithm compounds and the cost law squares.
+\end{keytakeaways}
