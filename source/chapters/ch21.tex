@@ -1,0 +1,131 @@
+% =====================================================================
+%  Chapter 21 — The Vocabulary Problem
+% =====================================================================
+
+\chapter{The Vocabulary Problem}
+\label{ch:vocabulary}
+
+\thispagestyle{opener}
+
+The last three chapters have been about numbers, and this one is about
+words. It is in the middle of the book rather than at the end because the
+vocabulary problem is not a cosmetic complaint about journalists. It is
+a technical problem, and it originates in the papers.
+
+\section{Where the confusion is created}
+
+Not in the press. The press takes what it is given.
+
+The Quantinuum paper's abstract reports ``logical error rates as low as
+$5\times10^{-6}$'' and, separately, ``logical error rate of
+$7\times10^{-5}$ per logical two-qubit Clifford at distance 5''. Both are
+correct, both are labelled, and both are in the abstract. The company's
+press release converts the first into ``99.9995\%'' and, in a different
+release in the previous month, converted the second into ``99.993\%''.
+Neither conversion is wrong. But a reader who sees ``99.9995\%'' and
+``99.993\%'' in the same fortnight, from the same company, with no
+denominator attached, has been given two numbers that do not measure the
+same thing and no way of knowing that.
+
+The same pattern appears in the Google paper's abstract, which reports
+``a 101-qubit distance-7 code with 0.143\% $\pm$ 0.003\% error per cycle
+of error correction'' and ``a logical error rate ... suppressed by a
+factor of $\Lambda = 2.14 \pm 0.02$''. Those are two different kinds of
+quantity and they sit in consecutive sentences.
+
+\begin{seamnote}{The specific failure}
+The error is not that the papers are unclear. The error is that a paper
+is obliged to report several quantities in its abstract, because each is
+the headline of a different experiment, and the reader receives them as
+a set of comparable achievements.
+
+The fix is not more words. It is a denominator on every one of them.
+\end{seamnote}
+
+\section{Four words that mean different things}
+
+\textbf{``Logical qubit.''} A block of physical qubits protected by a
+code. Its cost depends on the code family and the distance, and its
+performance depends on the platform, the decoder and the measurement.
+There is no single number that characterises one, and a count of them
+without a distance is a count of an undefined object.
+
+\textbf{``Fidelity.''} Used for at least five distinguishable
+quantities: the fidelity of a gate, of a state, of a memory, of a
+process, and of a channel. Quantum information theory has a precise
+definition of the last, and the field's press usage of the first three
+is usually looser than that. The Quantinuum announcement used
+``99.9995\%'' as though it were a fidelity; it is one minus a per-round
+error rate, which is not the same object.
+
+\textbf{``Break-even.''} A ratio of lifetimes. It is meaningful, it is
+measurable, and it says nothing about computation. Four of the seven
+results in this book that are called ``break-even'' are break-even in
+the memory sense.
+
+\textbf{``Fault tolerant.''} A property of a \emph{scheme}, not of a
+device. A device may host a fault-tolerant code at a certain distance
+and a certain logical error rate, and that combination may or may not
+meet an application's budget. The phrase without a number attached is a
+claim about a category, and categories are not where the interesting
+disagreement lives.
+
+\section{The unit discipline this book applies}
+
+\begin{center}
+\begin{tabular}{p{1.6in} p{3.8in}}
+\toprule
+Whenever this book writes & it means \\
+\midrule
+``per round''
+  & one execution of the syndrome-extraction circuit, with the number
+    of rounds stated \\
+``per cycle''
+  & one full execution of the error-correction procedure, including the
+    decoding step \\
+``per logical gate''
+  & one application of a logical operation, with the round count per
+    operation stated \\
+``$\mathrm{LER}(d)$''
+  & the logical error rate at code distance $d$, on the paper's own
+    normalisation \\
+``$\Lambda$''
+  & the factor by which the logical error rate falls per two steps in
+    distance, for a stated code, decoder and distance range \\
+``per logical qubit''
+  & $n$ physical qubits consumed by one logical qubit, at a stated
+    distance and in a stated code family \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{What a reader should take away}
+
+Not a vocabulary lesson, but a habit. The questions in Chapter~
+\ref{ch:measures} --- what is the unit, what is it normalised by, what
+is the denominator, what is the comparator --- are four short questions,
+and a person who asks them of every number will catch most of the
+misleading claims in this field.
+
+\begin{commonmyths}
+\item[\textbf{``The field's vocabulary is the problem.''}] The field's
+vocabulary is mostly precise where it is written down. The problem is
+that the numbers are separated from their units by a press release, and
+then the units are separated from the numbers by a headline.
+
+\item[\textbf{``Companies hide their numbers.''}] The papers do not.
+arXiv:2610.24077 states its normalisation, its shot counts, its
+confidence intervals and its four fitted suppression factors. The
+information is all there. It simply does not survive the transit.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item The confusion originates upstream of the press: papers report
+several different quantities in one abstract, and readers receive them as
+a set of comparable achievements.
+\item ``Logical qubit'', ``fidelity'', ``break-even'' and ``fault
+tolerant'' each carry at least two distinct meanings in ordinary use.
+\item The remedy is a denominator on every number, not more words.
+\item Four questions --- unit, normalisation, denominator, comparator ---
+catch most of the misleading claims in this field.
+\end{keytakeaways}

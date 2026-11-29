@@ -1,0 +1,152 @@
+% =====================================================================
+%  Chapter 19 — Who Is Building What
+% =====================================================================
+
+\chapter{Who Is Building What}
+\label{ch:industry}
+
+\thispagestyle{opener}
+
+The companies building fault-tolerant quantum computers are not all
+building the same thing, and the differences are structural rather than
+cosmetic. Three axes separate them: the code family, the modality, and
+where on the curve from a physical error rate to a logical one the design
+sits. This chapter is a map, and it is drawn from published sources
+rather than from press coverage.
+
+\section{By code family}
+
+\begin{center}
+\begin{tabular}{p{1.35in} p{1.6in} p{1.6in}}
+\toprule
+Family & Who & The structural question \\
+\midrule
+Surface code & Google Quantum AI; IBM (historically); Nord Quantique
+  & the local-connectivity requirement, and the quadratic cost \\
+Colour code & Quantinuum
+  & the lower threshold, against the transversal Clifford group \\
+qLDPC / Gross & IBM; PsiQuantum
+  & long-range connectivity, and the rate advantage \\
+Bosonic & Alice \& Bob; Nord Quantique; QuEra (announced)
+  & squeezing and levels as overhead rather than qubits \\
+Autonomous & several, academic
+  & whether the absence of ancillas is a saving or a change of
+    accounting \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The interesting observation about this table is how few companies are
+running the same experiment. Google's surface code and Quantinuum's
+colour code are not competitors in the sense that one will beat the
+other; they are different bets on which constraint binds first.
+
+\section{By modality}
+
+\begin{center}
+\begin{tabular}{p{1.5in} p{1.5in} p{1.5in}}
+\toprule
+Modality & Strength & The constraint it imposes \\
+\midrule
+Superconducting & speed & 2D local coupling; leakage and crosstalk \\
+Trapped ion & coherence; all-to-all & gate speed; optical complexity \\
+Neutral atom & reconfigurability; count & atom loss; reconfiguration
+  overhead \\
+Photonic & no cryostat & loss; the need for a matter mediator \\
+Silicon spin & density; manufacturability & gate speed; spectral spread \\
+Bosonic & single-mode overhead & continuous errors; squeezing \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every row in that table has a matching row in Chapter~\ref{ch:modalities},
+and every one of them is currently represented by at least one company
+with a published below-threshold result or a credible route to one.
+
+\section{What the field's own scorecard says}
+
+Riverlane and Nature Research Intelligence published \emph{The Quantum
+Error Correction Report 2026} on 25 November 2026, four days before this
+book's currency date. It is the closest thing the field has to an
+inventory, and several of its numbers bear directly on the questions in
+this book.
+
+\begin{itemize}
+\item \textbf{The surface code still dominates the literature.} The
+report counts 1,156 papers on the surface code, and records a 127\%
+increase in qLDPC work. The gap between 1,156 and the number of
+high-rate-code papers is the clearest available measure of how slowly
+the overhead problem is being attacked.
+\item \textbf{Patents are moving faster than papers.} Patent families in
+the field grew from 27 to 169. A field whose patenting activity is
+outrunning its publication activity is a field whose commercial claims
+are running ahead of its evidence.
+\item \textbf{Money is real.} Roughly \$2.5 billion in tracked grants.
+\item \textbf{There is a cycle-time asymmetry.} Superconducting
+platforms run cycles measured in microseconds; ion and atom platforms
+run cycles measured in milliseconds. Every utility calculation has to
+carry this, and most press coverage does not.
+\item \textbf{Government programmes are proliferating.} DARPA's QBI,
+ProQure and PROQCIMA appear alongside the commercial efforts.
+\end{itemize}
+
+\begin{seamnote}{Why the patent number is the interesting one}
+A factor of six in patent families over the period the report covers is
+a very large number. It is not evidence that the technology is close; it
+is evidence that people believe it will be, and that they are staking
+property claims on the assumption.
+
+Read alongside the 1,156 papers and the 127\% increase in qLDPC work,
+the picture is of a field that has invested heavily in the code that
+works and is only beginning to invest in the codes that might scale.
+\end{seamnote}
+
+\section{Where the money goes next}
+
+Two late-2026 developments point the same way, and both are worth
+recording because they are bets on the denominator rather than on the
+numerator.
+
+The first is the ASQC project --- Application-Aware Error Correction
+Codesign for Scientific Quantum Computing --- a \$12 million Phase II
+award under the Department of Energy's Genesis Mission, announced on 20
+November 2026 by Harvard and on 23 November by QuEra, to design codes
+and decoders by artificial intelligence and test them on hardware at
+QuEra, Harvard and MIT. It builds on an April 2026 preprint by Lukin,
+Yelin and colleagues in which a neural decoder reduced error rates by up
+to seventeen times while running thousands of times faster.
+
+The second is the direction of the neutral-atom work in
+Chapter~\ref{ch:codes}: encoding rates above one half. A programme
+aimed at designing codes by machine learning and a programme aimed at
+codes with rates above one half are the same programme --- they are both
+attempts to lower the price of a logical qubit rather than to lower its
+error rate.
+
+\begin{commonmyths}
+\item[\textbf{``There are a dozen companies racing to build the same
+machine.''}} There are a dozen companies building machines with
+different codes, different modalities and different bottlenecks, and
+the field's leading error-correction results come from two of them.
+
+\item[\textbf{``Quantum computing is a commercial question now, so the
+physics is settled.''}} The physics of error correction is not settled.
+Chapter~\ref{ch:decoder} is about a bottleneck that no product decision
+resolves.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item The companies are not building the same machine: they differ in
+code family, modality, and which constraint binds first.
+\item The surface code still dominates the literature at 1,156 papers,
+with qLDPC work up 127 per cent --- the overhead problem is only now
+being attacked in earnest.
+\item Patent families grew from 27 to 169, which measures belief rather
+than capability.
+\item A cycle-time asymmetry between superconducting and ion or atom
+platforms runs through every utility calculation, and most coverage
+omits it.
+\item The two most notable late-2026 investments --- an AI-designed-code
+programme and encoding rates above one half --- both target the
+denominator.
+\end{keytakeaways}

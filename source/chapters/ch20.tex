@@ -1,0 +1,162 @@
+% =====================================================================
+%  Chapter 20 — DARPA's Test
+% =====================================================================
+
+\chapter{DARPA's Test}
+\label{ch:darpa}
+
+\thispagestyle{opener}
+
+In April 2025 the Defense Advanced Research Projects Agency announced
+that nearly twenty quantum computing companies had been selected for its
+Quantum Benchmarking Initiative. By October 2026 six of them were in the
+final stage. The programme is the field's clearest statement of what a
+milestone has to look like, and it is worth reading carefully --- because
+its criteria are not the criteria that the press releases use.
+
+\section{What the initiative is for}
+
+QBI was launched in mid-2024. Its stated goal is to determine whether
+\emph{any} quantum computing approach can achieve utility-scale
+operation by 2033, where utility-scale is defined as the point at which
+``its computational value exceeds its cost''. That is a deliberately
+different criterion from fault tolerance, and the difference is the
+interesting part.
+
+DARPA's Stage A is where companies characterise their concepts. Stage B
+is a yearlong examination of the research and development approach.
+Stage C is the final stage, and its structure is set out on DARPA's own
+programme page: the government works with the organisations to ``Verify
+and Validate that the utility-scale quantum computer concept can be
+constructed as designed and operated as intended'', providing
+``unbiased third-party verification and validation of an organization's
+path to a utility-scale quantum computer''.
+
+\begin{seamnote}{What Stage C actually tests}
+Read the phrasing carefully. Stage C tests whether the \emph{concept can
+be constructed as designed and operated as intended}. That is a test of
+engineering execution against a stated plan, conducted by an independent
+team, not a test of whether a physical law works.
+
+This is a sensible thing for a defence agency to do. It is also a
+different thing from the question the 2026 record papers answer, and
+conflating the two produces most of the confusion in the coverage of
+both.
+\end{seamnote}
+
+\section{Who is in which stage}
+
+As of 8 October 2026, the programme had evaluated more than twenty
+organisations. The stage listings are these:
+
+\begin{center}
+\begin{tabular}{p{1.0in} p{4.3in}}
+\toprule
+Stage & Performers \\
+\midrule
+A & Google Quantum AI (superconducting transmon qubits);
+    Quandela (hybrid spin-optical) \\
+B & Atom Computing (scalable neutral-atom arrays);
+    Diraq (silicon CMOS spin qubits);
+    IBM (modular superconducting processors);
+    IonQ (trapped-ion);
+    Nord Quantique (superconducting with bosonic error correction);
+    Photonic Inc. (optically linked silicon spin qubits);
+    Quantinuum (trapped-ion QCCD);
+    Quantum Motion (MOS silicon spin qubits);
+    QuEra Computing (neutral atoms);
+    Silicon Quantum Computing (precision atom qubits in silicon);
+    Xanadu (photonic) \\
+C & Atom Computing; Diraq; IBM; IonQ;
+    Microsoft (compact superconducting topological qubit architecture);
+    PsiQuantum (silicon photonics) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Microsoft and PsiQuantum reached the final stage through a precursor
+programme, the Underexplored Systems for Utility-Scale Quantum
+Computing, whose final phase DARPA states has the same technical goals as
+Stage C.
+
+\begin{deeper}{The fact worth noticing}
+Quantinuum --- the company whose October 2026 paper is half of this
+book's central comparison --- was in Stage B as of October 2026. Stage C
+contained Atom Computing, Diraq, IBM, IonQ, Microsoft and PsiQuantum.
+
+Not one of the six Stage C companies had, at that date, published a
+below-threshold logical-qubit result in a peer-reviewed paper. The
+company with the best published logical error rate was one stage behind.
+
+The selection is not therefore a ranking of current performance. It is
+a judgement about the plausibility of a path to scale --- DARPA is
+selecting on whether a concept \emph{can be constructed as designed},
+and the design is what is being assessed. But it does mean that
+``selected by DARPA'' and ``has the best error correction results'' are
+not the same claim, and the press coverage frequently treats them as
+though they were.
+\end{deeper}
+
+\section{What the criteria exclude}
+
+The programme's own framing excludes two things that the field's press
+coverage treats as central.
+
+\textbf{It does not select on logical error rate.} No threshold value
+for $\Lambda$, no target per-operation error, no code distance. Those
+are engineering details of a design, and DARPA's stated criterion is
+whether the design can be built and run as intended.
+
+\textbf{It does not select on qubits.} A company whose concept is a
+million-qubit device and a company whose concept is a thousand-qubit
+device are both candidates, because the criterion is utility --- value
+against cost --- and the cost side of that ratio is exactly what the
+utility-scale framing is designed to capture.
+
+\begin{commonmyths}
+\item[\textbf{``Being in DARPA's final stage means the technology
+works.''}] It means a government team believes the design can be
+constructed as described. Stage C is a test of execution, not of
+physics.
+
+\item[\textbf{``The companies in Stage C are the leaders in quantum
+error correction.''}} As of October 2026 they were, on the published
+record, not the holders of any below-threshold logical-qubit result.
+Selection and record are different things.
+\end{commonmyths}
+
+\section{Why this is the right way to do it}
+
+A field that is going to be asked to build machines of a size never
+before built needs somebody to check the plans, and a check performed
+by the people who will build them is worth very little. The independence
+of the Stage C verification team is the whole point of the design, and
+the fact that DARPA is willing to run a third-party evaluation of
+companies' own claims --- with the evaluation published in the
+programme's own opportunity notices, including a topic-independent
+verification and validation opportunity published on 17 November 2025
+with a deadline of 15 October 2026 --- is a better institutional signal
+than any press release.
+
+It is also a signal about what the field believes is hard. If the
+bottleneck were the physics, a verification programme would be
+unnecessary. The existence of Stage C is an admission that the
+remaining difficulty is execution at scale, and that is consistent with
+everything in the preceding chapters: the physics of error correction
+works, and the price of it has not yet been paid.
+
+\begin{keytakeaways}
+\item QBI asks whether any approach can achieve utility-scale operation
+by 2033, where utility means computational value exceeding cost.
+\item Stage C tests whether the design can be constructed as designed and
+operated as intended --- an execution test by an independent team, not a
+test of physics.
+\item Quantinuum was in Stage B as of October 2026 while six Stage C
+companies had no published below-threshold logical-qubit result, so
+selection and record are different claims.
+\item The programme selects neither on logical error rate nor on qubit
+count, which is why it is a different measurement from the one the
+record papers report.
+\item The existence of an independent verification stage is itself
+evidence that the remaining difficulty is scale rather than principle.
+\end{keytakeaways}

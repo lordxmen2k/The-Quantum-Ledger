@@ -1,0 +1,164 @@
+% =====================================================================
+%  Chapter 28 — When Will This Work? An Honest Answer
+% =====================================================================
+
+\chapter{When Will This Work? An Honest Answer}
+\label{ch:when}
+
+\thispagestyle{opener}
+
+``When will fault-tolerant quantum computing arrive?'' is the question
+the field is asked most and answers least well. This chapter gives the
+best answer available, which is conditional, and explains why a date
+would be a worse answer than a structure.
+
+\section{Why not a date}
+
+Three reasons, and none of them is modesty.
+
+A date requires a forecast of four quantities at once: the physical error
+rate that will be achieved, the suppression factor that will be
+sustained, the code family's rate, and the overhead per logical
+operation. Each is uncertain on its own. The result of
+Chapter~\ref{ch:extrapolation} is a product of a logarithm and a square,
+which means the uncertainty in the answer is larger than the plausible
+range of any of the inputs. A date computed from it would have the
+appearance of precision and none of the substance.
+
+The second reason is that the interesting milestones have already
+happened in some sense. Below threshold has been demonstrated. Break-even
+has been demonstrated, on a superconducting surface code in 2024, on a
+photonic bosonic code in 2026, and on a single trapped ion by autonomous
+correction. What has not been demonstrated is a machine on which a
+useful computation runs correctly. Those are different questions, and
+``when will it work'' conflates them.
+
+The third reason is that the date moves for reasons that have nothing to
+do with the physics. A funding decision, a fabrication yield, a
+materials supply chain or a standards decision can move the date by
+years. The science of error correction will not.
+
+\section{The conditional answer}
+
+What can be said is a structure rather than a date. In the language of
+this book:
+
+\begin{quote}
+A useful quantum computation becomes possible when, at the code distance
+required by the application's error budget, the logical error rate
+achieved by a decoder that can actually run is below the budget --- and
+when the number of physical qubits that requires can be built, cooled,
+controlled and decoded.
+\end{quote}
+
+Three clauses, and each one names a bottleneck that somebody is
+actually working on.
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
+
+\item[\textbf{The logical error rate at the required distance.} This is
+the clause the 2026 records speak to, and the slope of the scaling law
+is the best available guide. The colour code's $\Lambda = 12$ and the
+surface code's $2.14$ are the two numbers that matter most in the
+published record.
+
+\item[\textbf{The physical qubits.} This is the clause the code family
+speaks to, and it is the one moving fastest. Rates above one half, and
+a twenty-fivefold reduction in the cost of a logical qubit, would change
+the arithmetic of Chapter~\ref{ch:extrapolation} substantially.
+
+\item[\textbf{The decoder and the overhead.} This is the clause nobody
+can skip. The decoder's classical cost grows as $d^{3}$, and the
+overhead per logical operation --- the number of rounds of syndrome
+extraction, and for non-Clifford gates the magic-state distillation ---
+is not in any of the headline numbers.
+\end{description}
+
+\section{What to watch, concretely}
+
+\begin{center}
+\begin{tabular}{p{2.0in} p{3.4in}}
+\toprule
+If you see & it means \\
+\midrule
+A two-dimensional code at distance 11 or more
+  & the scaling law's first test beyond the fitted range \\
+A logical gate error within a factor of ten of the logical memory error
+  & the gap that currently separates memory from computation is closing \\
+A physical error rate below one per cent with leakage under control
+  & the regime the surface-code threshold is actually reached in \\
+An encoding rate above one half in hardware
+  & the denominator has changed by an order of magnitude \\
+A decoder running in real time at distance 11
+  & the classical bottleneck is not yet binding \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+None of these is a prediction. They are the observables that would
+change the numbers in this book, and they are all things that get
+reported.
+
+\section{What would change this book's conclusions}
+
+Since this book makes arithmetic claims, it should say what would
+overturn them.
+
+A fitted $\Lambda$ for the surface code above about six --- say, a
+decoder that doubles the current slope --- would close most of the
+gap of Chapter~\ref{ch:extrapolation}, and the comparison would become
+a comparison between two comparable routes rather than a factor of
+thirteen.
+
+A demonstrated high-rate code with its own below-threshold hardware
+result would change the denominator arithmetic faster than anything
+else in the field, because it attacks the cost directly rather than the
+error rate.
+
+A discovery that the correlated-error floor cannot be pushed down ---
+that some rare event is intrinsic to the platform rather than a
+manufacturing defect --- would cap the achievable distance and would
+make the whole of Part~III's extrapolation permanently optimistic.
+
+And a change in what the field counts --- a standard for what a
+``logical qubit'' means, or a metric that the platforms report
+uniformly --- would do more for the clarity of this field than any
+additional experiment.
+
+\begin{commonmyths}
+\item[\textbf{``Nobody can say when fault tolerance arrives.''}} That is
+not the same as saying nothing. The structure of the answer is known
+exactly: distance, rate, overhead and decoder, in that order. What is
+unknown is the values of three of the four.
+\end{commonmyths}
+
+\section{The last word}
+
+The 2026 record is a real and carefully measured result, and the field
+should be proud of it. A logical qubit that is a hundred times better
+than the best one of two years ago, at a distance nobody had reached,
+with an uncertainty interval published alongside it, is good work.
+
+It is also, on the arithmetic of the papers themselves, about a factor
+of twenty-eight short of the physical-qubit cost that a billion-gate
+algorithm needs, and that gap closes by a factor of about four per
+doubling of the suppression factor. On the surface-code route the same
+gap is a factor of 282, and it closes more slowly.
+
+That is the ledger. The numerator is the story; the denominator is the
+bill; and the bill is what a reader of this field should be asking
+about.
+
+\begin{keytakeaways}
+\item A date would require a simultaneous forecast of four uncertain
+quantities, and the extrapolation compounds them.
+\item Below threshold and break-even have been demonstrated; a useful
+computation running correctly has not.
+\item The useful answer is a structure with three clauses: the logical
+error rate at the required distance, the physical qubits, and the
+decoder and overhead.
+\item The observables that would change this book's numbers are all
+things that get reported: distance 11, gate errors near memory errors,
+encoding rates above one half, real-time decoding at distance 11.
+\end{keytakeaways}

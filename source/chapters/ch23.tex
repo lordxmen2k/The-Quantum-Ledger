@@ -1,0 +1,124 @@
+% =====================================================================
+%  Chapter 23 — The Footnotes, and Where the Numbers Hide
+% =====================================================================
+
+\chapter{The Footnotes, and Where the Numbers Hide}
+\label{ch:footnotes}
+
+\thispagestyle{opener}
+
+In a well-made scientific paper, the thing that decides whether a
+headline is true is almost never in the abstract. It is in the
+supplementary material, in the error budget figure, in the sentence
+that says what was excluded. This chapter is a reading guide to those
+places, using the two papers of this book as the worked examples.
+
+\section{Place one: the normalisation sentence}
+
+In arXiv:2610.24077, the LER definition is in the methods section, not
+the abstract:
+
+\begin{quote}
+Here we estimate LER from a single $r = 20$ point instead, using
+$\mathrm{LER} = \frac{n_F/n}{r + 1/2}$, with $n_F$ and $n$ denoting the
+total number of failures and total number of shots (summed over all
+bases) respectively, and $r = 20$ denoting the number of syndrome
+extraction cycles. The factor of $1/2$ accounts for the logical state
+preparation error, as it is essentially half of a syndrome extraction
+cycle.
+\end{quote}
+
+Everything in Chapter~\ref{ch:quantinuum} follows from that sentence.
+The $20.5$ divisor is there; the pooling over six bases is there; the
+reason the number is a per-round rate is there. It is in the methods
+because the abstract's job is to report the result, and the result is
+meaningless without the convention.
+
+\section{Place two: the code parameters sentence}
+
+Also in the methods: the triangular colour code's parameters are
+$\left[(3d^{2}+1)/4,\;1,\;d\right]$, and the syndrome extraction is
+SWAP-superdense. From those two facts the entire cost law
+$(3d^{2}-1)/2$ follows, and with it the number $2{,}053$ that the whole
+of Part~III is built on.
+
+Neither the abstract nor the press release mentions the cost law. It is
+in the methods, as a parenthetical, in a paper about error suppression.
+
+\begin{deeper}{A useful test for any claim about overhead}
+Take the headline physical-qubit count from the announcement and divide
+it by the claimed logical-qubit count. Then ask what distance that
+implies, using the two formulas above. If the implied distance is
+smaller than the one the paper reports, the announcement is using a
+different denominator from the paper --- and the paper is right.
+\end{deeper}
+
+\section{Place three: the error budget figure}
+
+Google's paper has a figure that decomposes $1/\Lambda$ into
+contributions from the physical error sources: CZ error, readout error,
+data qubit idle, leakage, crosstalk, and so on. It is the single most
+informative figure in the paper, because it says which of the hardware's
+problems is currently the binding constraint.
+
+It shows that data qubit idle contributes about 20\% of $1/\Lambda$,
+with leakage and crosstalk contributing substantially more. In other
+words, Google's surface code is not currently limited by its two-qubit
+gate fidelity; it is limited by the idle errors and the leakage that
+accompany them.
+
+This matters for reading the paper's own projections, because a
+projection that improves gates and leaves idle and leakage alone will
+not deliver what it promises.
+
+\section{Place four: the exceptions}
+
+Both papers have sentences that limit their own claims, and both are
+easy to miss.
+
+arXiv:2610.24077 notes that the $d=7$ two-qubit randomised-benchmarking
+circuits require more qubits than are available on Helios-1, and were
+therefore run on the emulator. The Clifford benchmarks that produce the
+$7\times10^{-5}$ logical gate error at $d=5$ are hardware results; the
+ones at $d=7$ are not. The gap between the two is not the distance
+scaling of the gate error, because the $d=7$ number is not a measurement.
+
+arXiv:2408.13687 notes that its repetition-code experiments to distance
+29 were not limited by the code but by correlated error events occurring
+about once an hour, and it reports the detection probabilities for each
+distance rather than only the fitted $\Lambda$.
+
+\begin{commonmyths}
+\item[\textbf{``Supplementary material is boilerplate.''}] In these two
+papers the supplementary material contains the normalisation convention,
+the code parameters, the error budget and the limitations. The abstracts
+contain the results.
+\end{commonmyths}
+
+\section{How to read a paper in twenty minutes}
+
+\begin{enumerate}
+\item Read the abstract for the claim. Do not read it twice.
+\item Find the sentence that defines the measured quantity, and copy it.
+\item Find the number of shots, the run length, and the normalisation.
+\item Find the code's parameters and the distance.
+\item Find the error budget or the error decomposition, if there is one.
+\item Find the sentence that limits the claim. There will be one.
+\item Only then look at the headline comparison.
+\end{enumerate}
+
+That takes about twenty minutes and it is enough to tell, in almost
+every case, whether a milestone means what the announcement says.
+
+\begin{keytakeaways}
+\item The deciding facts live in the methods, not the abstracts: the
+normalisation convention, the code parameters, the error budget, and the
+exceptions.
+\item The Quantinuum normalisation and the colour code's cost law are
+both methods-section sentences, and the whole of Part~III rests on
+them.
+\item Google's error budget shows the binding constraint is idle error
+and leakage rather than two-qubit gate fidelity.
+\item Both papers state their own limitations, and both limitations are
+easy to miss.
+\end{keytakeaways}
