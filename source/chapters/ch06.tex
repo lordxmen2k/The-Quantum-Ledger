@@ -1,0 +1,117 @@
+% =====================================================================
+%  Chapter 6 — Below Threshold: What the Word Means
+% =====================================================================
+
+\chapter{Below Threshold: What the Word Means}
+\label{ch:below}
+
+\thispagestyle{opener}
+
+``Below threshold'' is the phrase the field uses when a code has started
+to beat itself, and it is the phrase in both 2026 headlines. It is also
+the phrase with the most ambiguous content in the entire literature, so
+it is worth taking apart before the records themselves.
+
+\section{Three things the phrase can mean}
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,
+  labelsep=0pt,font=\sffamily\bfseries\small,itemsep=6pt]
+
+\item[\textbf{1. The code is asymptotically better.} The logical error
+rate falls as the distance increases, with the fitted exponent negative.
+This is a statement about the trend across the measured points, and it is
+the weakest of the three readings. A falling trend over three points is
+a fit; it is not a proof, and it is not a statement about distances that
+have not been built.
+
+\item[\textbf{2. The device is below the threshold of its code.} The
+physical error rate $p$ of the hardware is below $p_{\mathrm{th}}$ for
+the code, the noise model and the decoder in use. This is a stronger
+statement, because it is a comparison between two numbers, and it
+depends entirely on the noise model being the right one. Google's
+circuit-level threshold is around half a per cent to one per cent; the
+code-capacity threshold is ten per cent. A device can be below one of
+those and above the other.
+
+\item[\textbf{3. The device has crossed break-even.} The logical qubit
+now outlives its own physical components. This is a third statement
+again, about lifetimes rather than rates, and it is the one most often
+conflated with the first two in press coverage.
+\end{description}
+
+\section{Why the third is different in kind}
+
+Break-even is a threshold effect too, but it is a threshold between two
+\emph{durations} rather than between two rates, and it is the only one of
+the three that can be demonstrated by a single experiment on a single
+code block, without a scaling argument.
+
+The reasoning is this. If the logical qubit is encoded in $n$ physical
+qubits, and each physical qubit has a lifetime $T$, and the logical error
+rate per round is $p_L$ and the round takes time $\tau$, then the logical
+qubit's lifetime is approximately $T / n$ --- the weakest component
+determines the whole --- while the number of logical errors accumulated
+over that time is $p_L \times T / (n\tau)$. The logical qubit survives
+longer than its parts when
+
+\begin{equation}
+p_L < \frac{\tau}{T},
+\label{eq:breakeven}
+\end{equation}
+
+which is to say when the logical error rate per round is smaller than the
+physical error rate per lifetime --- the obvious condition, and the one
+that is finally easy to state.
+
+What makes break-even a genuine milestone rather than a tautology is that
+it is the first point at which the error correction is doing more good
+than the extra hardware is doing harm. Below break-even, a logical qubit
+is worse than the physical qubit it replaces, and no amount of scale will
+change that, because the gap is exponential in $n$ while the benefit is
+only linear.
+
+Google's 2024 experiment reports a factor of $2.4 \pm 0.3$ against the
+best physical qubit in the device --- against a median physical lifetime
+of $85 \pm 7$ microseconds and a best of $119 \pm 13$. Their distance-5
+memories were beyond break-even, and the distance-7 memory preserved
+quantum information for more than twice as long as its best constituent
+physical qubit.
+
+\section{Why the phrase survives anyway}
+
+Because it is the phrase that contains the good news. A field does not
+get a headline for ``the logical error rate decreased between our two
+code sizes''. It gets one for ``below threshold''.
+
+And in the 2026 cases the phrase is earned, in at least reading 1, with
+room to spare. The Quantinuum paper fits $\Lambda = 12^{+3}_{-2}$ from
+three points spanning a factor of 110 in logical error rate; that is a
+clear below-threshold trend. The colour code's advantage is not that it
+has a high threshold --- colour codes are generally believed to have
+\emph{lower} thresholds than the surface code under circuit-level noise
+--- but that the trapped-ion platform's physical error rates are low
+enough that the operating point is comfortably inside the threshold.
+
+\begin{commonmyths}
+\item[\textbf{``Below threshold means the code works.''}] It means the
+trend is favourable. A code can be below threshold and still be many
+orders of magnitude away from the error rate an application needs.
+
+\item[\textbf{``Break-even means it is fault tolerant.''}] It means the
+memory is worth having. Fault tolerance is a statement about the whole
+computation, and it additionally requires that logical \emph{gates} be
+as reliable as logical memory. The Quantinuum paper's own numbers show
+the gap: $5\times10^{-6}$ per round for the memory, $7\times10^{-5}$ per
+logical two-qubit Clifford --- more than an order of magnitude worse.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item ``Below threshold'' is used for three distinct claims: falling
+trend, physical rate under the code's threshold, and crossing
+break-even.
+\item Break-even is a condition on durations and is the cleanest of the
+three to demonstrate; it is also the only one that says anything about
+whether error correction is net beneficial.
+\item Fault tolerance additionally needs logical \emph{gates} to be as
+reliable as logical memory, and in the 2026 data they are not yet.
+\end{keytakeaways}

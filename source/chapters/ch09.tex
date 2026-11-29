@@ -1,0 +1,179 @@
+% =====================================================================
+%  Chapter 9 — The Modalities: Six Ways to Build a Qubit
+% =====================================================================
+
+\chapter{The Modalities: Six Ways to Build a Qubit}
+\label{ch:modalities}
+
+\thispagestyle{opener}
+
+Every logical-qubit number in this book is produced by a particular
+machine, and the machine constrains the code in ways that have nothing
+to do with mathematics. The same distance-seven code is cheap on one
+platform and impossible on another, because the platforms differ in
+connectivity, in gate speed, in measurement speed, and in how many
+qubits they can hold.
+
+This chapter is a tour of the hardware, written to answer one question
+for each modality: what can this thing actually do, and what does that
+permit?
+
+\section{Superconducting circuits}
+
+A superconducting qubit is a nonlinear oscillator --- a transmon --- whose
+anharmonicity makes $\lvert 0\rangle$ and $\lvert 1\rangle$ distinguishable
+in frequency. The physics is fast: gate times of tens to hundreds of
+nanoseconds, and in Google's Willow device a cycle time of 1.1
+microseconds. Coherence is the problem: the paper reports a mean $T_1$
+of 68 microseconds and a mean $T_{2,\mathrm{CPMG}}$ of 89, with a median
+qubit lifetime of $85 \pm 7$ microseconds and a best of $119 \pm 13$.
+
+The connectivity is the constraint. Transmon qubits are laid out on a
+two-dimensional chip and coupled to nearest neighbours through
+resonators and couplers. That geometry is exactly what the surface code
+wants, and it is why the surface code has been the default choice for
+superconducting hardware for a decade.
+
+\section{Trapped ions}
+
+A trapped-ion qubit is an atom held in an electromagnetic trap, with the
+quantum information in a hyperfine or Zeeman level of one of its
+electronic states. The gate is a laser pulse, and the gate time is
+microseconds to milliseconds --- three to six orders of magnitude slower
+than a superconducting gate.
+
+In exchange, the ion is an excellent carrier of quantum information. The
+leakage structure that hurts other platforms is well controlled: in
+Helios, the qubit's computational subspace is a pair of hyperfine levels,
+and leaked population is optically pumped back by state-selective
+transitions to the $^{2}D_{5/2}$ manifold and then down to the ground
+state. The Quantinuum paper measures the result: three repump cycles
+give a 6.5-fold suppression of the leaked fraction, and the repump
+improves the logical error rate by a factor of four at $d=3$ and eight at
+$d=5$.
+
+The connectivity is the other advantage and it is a large one: ions in a
+trap are coupled to each other by the shared motional modes, and modern
+trapped-ion systems offer all-to-all connectivity. That is what makes the
+colour code's transversal Clifford group possible at all, and it is
+why the Quantinuum paper can say that the whole Clifford group is
+transversal for this code family on this platform.
+
+\section{Neutral atoms}
+
+A neutral-atom qubit is an atom --- usually rubidium or cesium --- held
+in an optical tweezer array, with the qubit in a hyperfine state and the
+operations performed by laser pulses. Two properties matter for error
+correction.
+
+The first is \emph{reconfigurability}. Because the atoms are moved by
+light rather than by wires, the connectivity graph can be changed at
+runtime. A distance-three surface code patch, laid out on a square
+lattice with nearest-neighbour CZ gates, is the natural arrangement; a
+distance-seven patch needs more atoms, a bigger array, and a different
+routing.
+
+The second is \emph{mid-circuit reuse}. After a logical operation, the
+atoms that are no longer needed can be reconfigured into new logical
+qubits rather than left idle. Bluvstein and colleagues reported in
+\emph{Nature} in November 2025 a fault-tolerant architecture on up to 448
+atoms that uses this to raise cycle rates by two orders of magnitude,
+with dozens of logical qubits and hundreds of logical teleportations on
+$\left[\!\left[7,1,3\right]\!\right]$ and
+$\left[\!\left[16,6,4\right]\!\right]$ codes at constant internal entropy.
+
+The 2024 Nature paper from the same group is the other landmark: up to 280
+physical qubits, $\left[\!\left[8,3,2\right]\!\right]$ code blocks, 48
+logical qubits, 228 logical two-qubit gates, 48 logical CCZ gates, and an
+XEB fidelity around 0.1, with 128 physical qubits used for the
+48-logical-qubit circuit.
+
+\section{Photonics}
+
+A photonic qubit is a photon in a path, a polarisation, a time bin, or a
+frequency. The attraction is that the carrier is a particle that leaves
+the chip: no cryostat, no vacuum, no millikelvin. The difficulty is that
+photons do not interact, so two-qubit gates require matter as a
+mediator --- a heralding, feed-forward scheme that is slow and lossy.
+
+Photonic error correction has taken a different route from the others: the
+logical qubit lives in a cavity mode rather than in a register of atoms
+or circuits, and the protection comes from engineered dissipation rather
+than from repeated measurement. Ni and colleagues reported in
+\emph{Nature Physics} in November 2026 a photonic logical qubit in a
+superconducting cavity, protected by dissipation, with a lifetime around
+2.0 milliseconds --- 18\% longer than the best physical qubit in the
+setup --- and, separately, a $\sqrt{17}$ bosonic code reaching about
+1.75 milliseconds, roughly 2\% beyond break-even.
+
+\section{Bosonic codes}
+
+A bosonic code encodes into a single mode --- one oscillator, one
+harmonic degree of freedom --- using a lattice of states in phase space.
+The GKP code displaces the oscillator by a lattice; the cat code
+superposes two coherent states; the binomial code delocalises the
+oscillator across a number of levels.
+
+The economics are entirely different from the qubit-lattice codes. One
+mode encodes one logical qubit. The overhead is not a number of physical
+qubits but a number of oscillator levels and a squeezing parameter, and
+the overhead does not grow with the code distance in the same quadratic
+way --- which is the attraction, and also the reason the threshold
+question is harder for them.
+
+Bosonic codes also have a property no other family has: the error is
+continuous rather than discrete. A phase error is not a bit flip but a
+small displacement. That is why the first bosonic codes had no way to
+detect errors at all, why GKP needed 11.2 dB of squeezing for a
+surface-GKP construction to be fault tolerant, and why the 2023 and 2026
+results at and beyond break-even took a decade of work.
+
+\section{Silicon spin}
+
+A silicon spin qubit is the spin of an electron confined to a quantum
+dot, manipulated with electric fields through the spin-orbit interaction
+and with exchange between neighbouring dots. The attraction is
+enormous: the device is a transistor, so it is made with the machinery
+of the semiconductor industry, at room temperature, at a density that
+electronics has been improving for fifty years.
+
+The difficulty is that the same spin-orbit interaction that allows the
+spin to be manipulated electrically is what makes it hard to control
+exactly. Readout is fast, on the order of microseconds, and the
+two-qubit gate times have historically been slow --- tens to hundreds of
+microseconds --- because the exchange and the spin-orbit terms must be
+tuned and then detuned, and because the spectral spread across a device
+means one dot's sweet spot is not another's.
+
+This book makes no claim about how silicon spin compares to the other
+modalities in 2026, and the reason is a rule rather than an oversight:
+this house does not report a comparative position from vendor figures
+when no paper carries it. The 2026 record set analysed here contains no
+silicon-spin entry below threshold, so silicon spin appears in this book
+as a modality without a record, and that is the whole of the claim.
+
+\begin{commonmyths}
+\item[\textbf{``Trapped ions are slow, so they are behind.''}] Gate
+time and logical throughput are different quantities, and the ion-trap
+platform in the 2026 record has the lowest per-round logical error of any
+published result, plus a decoder fast enough to keep up with it.
+
+\item[\textbf{``Fewer physical qubits is always better.''}] Fewer qubits
+at the same distance means a better code, not a better machine. If the
+platform's physical error rate is worse, the distance needed to reach the
+same logical error rate goes up and the qubit saving disappears.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item Each modality constrains the code: connectivity, gate speed,
+measurement speed and coherence all feed into the achievable distance.
+\item Superconducting platforms are fast but need 2D nearest-neighbour
+connectivity, which suits the surface code.
+\item Trapped ions are slow but offer all-to-all connectivity and
+excellent leakage control, which suits the colour code and its
+transversal Clifford group.
+\item Neutral atoms are reconfigurable, which permits mid-circuit qubit
+reuse and cycle rates two orders of magnitude higher.
+\item Photonic and bosonic approaches protect a single mode rather than
+a register, and their overhead is not a qubit count.
+\end{keytakeaways}

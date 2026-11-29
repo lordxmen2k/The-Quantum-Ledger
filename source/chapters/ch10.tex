@@ -1,0 +1,197 @@
+% =====================================================================
+%  Chapter 10 — The Codes Each Modality Can Afford
+% =====================================================================
+
+\chapter{The Codes Each Modality Can Afford}
+\label{ch:codes}
+
+\thispagestyle{opener}
+
+Chapter~\ref{ch:modalities} described the machines. This chapter
+describes the codes they can carry, and the reason the code families
+have proliferated is not fashion. It is that each modality has a
+different set of things that are easy and a different set that are hard,
+and the good codes are the ones that exploit the easy things.
+
+\section{The surface code}
+
+The surface code is a topological code on a two-dimensional lattice of
+qubits with nearest-neighbour coupling. Data qubits carry the logical
+information; ancilla qubits measure stabilisers; the stabilisers are
+checks on faces and edges of a lattice, chosen so that a chain of errors
+has to be $d$ long to produce a logical error undetected.
+
+Its virtues are that it needs only nearest-neighbour two-qubit gates, it
+works with any local measurement scheme, and it has a high threshold. Its
+cost is quadratic in the distance: $2d^{2}-1$ physical qubits per logical
+qubit, data and ancillas together, and $d^{2}$ data qubits for the
+planar variant, which is an encoding rate of $1/d^{2}$ --- two per cent
+at distance seven.
+
+It also has a structural limitation that matters for the roadmap
+arithmetic: the surface code encodes \emph{one} logical qubit per patch.
+To get $N$ logical qubits you need $N$ patches, and each patch is a
+separate $O(d^{2})$ block. The code cannot be made efficient by making
+the patch bigger.
+
+\begin{deeper}{Why the planar code's rate is $1/d^{2}$ and the rotated code's is better}
+The rotated surface code uses $d^{2} + (d-1)^{2} = 2d^{2}-2d+1$ data
+qubits to encode one logical qubit, and needs only about $d$ ancillas
+rather than $d^{2}-1$, because its stabilisers come in pairs. The
+encoding rate is therefore roughly twice as good. Google used the planar
+ZXXZ variant in the 2024 experiment: 49 data qubits at $d=7$.
+\end{deeper}
+
+\section{The colour code}
+
+The colour code is also a topological code on a two-dimensional lattice,
+but the lattice is a honeycomb and the stabilisers are checks on
+triangular faces. It is \emph{self-dual}: the code is equivalent to its
+own transpose, which means the logical $X$ and $Z$ operators have the
+same structure, and it is a CSS code whose two check families are
+equivalent.
+
+Two consequences matter here.
+
+The first is the transversal Clifford group. Because the code is
+self-dual, the logical Hadamard and phase gates are transversal; and on
+a platform with all-to-all connectivity, the logical CNOT between two
+code blocks is transversal as well. The Quantinuum paper states it
+plainly: the whole Clifford group can be done transversally, which makes
+this code family particularly interesting for ion-trap platforms.
+
+The second is the cost law, already derived in
+Chapter~\ref{ch:stabilisers}:
+
+\begin{equation}
+n_{\mathrm{phys}}(d) = \frac{3d^{2}-1}{2},
+\label{eq:colourcost-2}
+\end{equation}
+
+with SWAP-superdense syndrome extraction. At $d=7$ that is 73 against the
+surface code's 97 --- a saving of about twenty-five per cent per logical
+qubit, at the same distance and the same protection.
+
+The price is generally believed to be a lower threshold under
+circuit-level noise. The colour code's transversal gates are a
+double-edged property: they are cheap because they are transversal, and
+they are dangerous because a transversal gate propagates an error across
+the whole block without any correction.
+
+\section{High-rate qLDPC codes}
+
+The quantum low-density parity-check codes abandon the assumption that
+the check lattice must be geometric. A qLDPC code is defined by a sparse
+parity-check matrix over a finite field, and the code's parameters
+$\left[\!\left[n,k,d\right]\!\right]$ can have a high rate $k/n$ at a
+large distance $d$, which the surface code cannot do: the surface code's
+rate is $1/d^{2}$, which collapses.
+
+Xu and colleagues reported in April 2026 (arXiv:2604.16209) encoding
+rates exceeding one half on reconfigurable atom arrays. Their codes are
+$\left[\!\left[2304,\;1156,\;<14\right]\!\right]$ and
+$\left[\!\left[1152,\;580,\;<12\right]\!\right]$ --- the angle brackets
+in the distance indicate a code with a larger distance, a notation used
+when the exact distance is not established. At $p = 0.1\%$ circuit-level
+noise the first reaches $1.3\times10^{-13}$ per logical operation per
+round and the second $2.9\times10^{-11}$, using a hierarchical decoder.
+
+The implication for this book's subject is direct and large. A code with
+rate $k/n > 1/2$ encodes more than one logical qubit per two physical
+qubits. The surface code at distance seven encodes one per 49 data
+qubits, a rate of two per cent. These codes are more than twenty times
+more efficient, at comparable logical error rates.
+
+\begin{seamnote}{What this does to the arithmetic}
+Chapter~\ref{ch:extrapolation} computes what distance an algorithm's
+error budget requires and what that distance costs in physical qubits.
+That calculation assumed a rate of about $2\%$ --- one logical qubit per
+fifty physical. At a rate above $50\%$, the same logical error rate costs
+a quarter of the hardware. The denominator is not one number; it is a
+function of the code family, and the code family is moving.
+\end{seamnote}
+
+The cost of the high-rate route is that a qLDPC code is not local. Its
+checks connect distant qubits, so it needs hardware with long-range
+couplings or a routing layer that supplies them. Trapped ions have
+all-to-all connectivity and are natural candidates; neutral atoms have
+reconfigurable connectivity and are the other; superconducting chips do
+not, without a significant routing overhead.
+
+\section{Bosonic codes}
+
+A bosonic code encodes into one mode. The distance is not a number of
+qubits, and the overhead is not a qubit count, which makes it awkward to
+compare with the rest --- and the comparison is where most of the
+confusion in this area lives.
+
+The two established constructions are the GKP code, which uses a lattice
+of displaced states in phase space, and the cat code, which superposes
+two coherent states of opposite phase. The binomial code delocalises the
+oscillator across a number of levels and is the one that reached the 2026
+break-even result of Ni and colleagues.
+
+Their economics are attractive in a specific way: the overhead is a
+\emph{squeezing} parameter and a number of levels, not a number of
+devices. The GKP grid spacing is set by how hard the oscillator is
+squeezed. A surface-GKP construction needs about 11.2 dB of squeezing
+when the GKP states are the only noisy elements, and 18.6 dB when the GKP
+states and the circuit elements are comparably noisy.
+
+\section{Autonomous error correction}
+
+The last family is not a code but a mechanism, and it is the one that
+breaks the denominator's usual rule.
+
+In the conventional model, error correction is a cycle: measure,
+decode, correct, repeat. It requires a classical decoder, it takes time,
+and the space overhead is the ancilla qubits.
+
+Autonomous error correction removes the cycle. Instead of measuring
+syndromes and feeding them back, a designed physical process dumps the
+error's information into a mode that is then dissipated. The correction
+happens as a consequence of physics rather than as a consequence of
+control, and it needs no measurement and no feedback.
+
+Li and colleagues reported in \emph{Nature Physics} in 2026 autonomous
+error correction in four Zeeman sublevels of a single trapped ion, where
+spin-motion coupling dumps the error entropy into motional modes that
+are then removed by sympathetic cooling. Under injected noise the
+autonomous logical qubit survived 42.7 milliseconds against 29.4
+milliseconds for the best physical qubit. DeBry and colleagues reported
+the related single-ion result from MIT and Caltech a few months earlier
+(\emph{Nature Physics} \textbf{22}, 1446--1452).
+
+The significance for this book is that autonomous correction has \emph{no
+spatial overhead in the ancilla sense}. There is no syndrome measurement
+apparatus, because there is no syndrome. Whether it has a different
+overhead --- in time, in dissipation, or in the engineering required to
+build the process --- is an open question, and Chapter~\ref{ch:decoder}
+takes it up.
+
+\begin{commonmyths}
+\item[\textbf{``The surface code is the most efficient code.''}} It is
+the most \emph{deployable} code, because it needs only local gates. On
+rate, qLDPC codes are far ahead.
+
+\item[\textbf{``Bosonic codes have no overhead.''}} They have a
+different overhead --- squeezing and levels --- and it is not yet known
+what it costs for a large computation.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item The surface code needs only nearest-neighbour gates and has a high
+threshold, but encodes one logical qubit per $d^{2}$ data qubits: two
+per cent at distance seven.
+\item The colour code costs $(3d^{2}-1)/2$ physical qubits per logical
+qubit --- about a quarter less than the surface code at the same distance
+--- and has a transversal Clifford group, at the price of a generally
+lower threshold.
+\item qLDPC codes reach rates above one half, more than twenty times the
+surface code's, at the cost of requiring long-range connectivity.
+\item Bosonic codes protect a single mode; their overhead is a squeezing
+parameter, not a qubit count.
+\item Autonomous error correction replaces the measure-decode-correct
+cycle with engineered dissipation, and carries no ancilla overhead in
+the usual sense.
+\end{keytakeaways}

@@ -1,0 +1,186 @@
+% =====================================================================
+%  Chapter 8 — Quantinuum's Colour-Code Result, and Where 99.9995 % Comes From
+% =====================================================================
+
+\chapter{Quantinuum's Colour-Code Result, and Where 99.9995 \% Comes From}
+\label{ch:quantinuum}
+
+\thispagestyle{opener}
+
+On 19 October 2026 Quantinuum announced what it called closing in on one
+million error-free operations, and the number that went around the world
+was $99.9995\%$. It is a real number, it comes from a real experiment,
+and it means something narrower than the announcement suggests.
+
+This chapter takes the paper apart.
+
+\section{The paper}
+
+\emph{Quantum error correction well below the color code threshold},
+arXiv:2610.24077, submitted 16 October 2026 by Ali Lavasani, Adam P.
+Reed, Joan M. Dreiling and twenty colleagues at Quantinuum.
+
+The device is Helios, a trapped-ion processor using $^{137}\mathrm{Ba}^{+}$
+ions. The code is the triangular colour code, a self-dual CSS code whose
+parameters are
+
+\begin{equation}
+\left[\!\left[\frac{3d^{2}+1}{4},\; 1,\; d\right]\!\right]
+\label{eq:colourparams}
+\end{equation}
+
+for odd $d$. Because the code is self-dual, the logical Hadamard and
+phase gates are transversal, and with the all-to-all connectivity of
+trapped-ion devices the logical CNOT between two code blocks is
+transversal too. The whole Clifford group can therefore be applied
+transversally. The paper is explicit that this makes the colour code
+particularly interesting for ion-trap platforms.
+
+Three distances were run: three, five and seven.
+
+\section{The setup, and the word ``per round''}
+
+Each experiment prepares the code state in one of the six logical Pauli
+bases, measures the full set of stabiliser generators for $r = 20$
+cycles, and then performs a logical measurement in the appropriate
+basis. The syndrome extraction is SWAP-superdense, with the mapping
+between wires and qubits changing every three rounds so that each data
+qubit is eventually swapped with a fresh syndrome qubit.
+
+The logical error rate is computed from a single run length rather than
+from a fit over several run lengths, because at these error rates
+estimating the failure probability with a usable error bar at more than
+one value of $r$ is impractical. The estimator is
+
+\begin{equation}
+\mathrm{LER} = \frac{n_F/n}{r + 1/2} = \frac{n_F/n}{20.5},
+\label{eq:q-normalisation}
+\end{equation}
+
+where $n_F$ is the number of shots with a detected logical failure, $n$
+the number of shots pooled over the six logical bases, and the half-round
+accounts for the logical state preparation.
+
+\begin{seamnote}{Where 99.9995 \% comes from}
+$1 - 5\times10^{-6} = 0.999995 = 99.9995\%$. So the headline is one
+minus the logical error rate \emph{per syndrome-extraction round} of the
+distance-seven colour code, measured over twenty rounds, normalised by
+20.5, pooled over six logical states, on a trapped-ion processor.
+
+It is not a fidelity of a computation. It is not the probability that a
+logical gate is correct. It is not a comparison with Google's number. It
+is a good, carefully measured memory figure, and it is a figure about a
+particular experiment.
+\end{seamnote}
+
+\section{The data}
+
+Table~I of the paper, transcribed:
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+& shots ($r=20$) & failures & LER (Tesseract) & LER (Frontier) \\
+\midrule
+$d=3$ & 15,840 & 178 & $5.5^{+0.4}_{-0.4}\times10^{-4}$ & $5.1\times10^{-4}$ \\
+$d=5$ & 21,600 & 17  & $3.8^{+1}_{-0.8}\times10^{-5}$ & $4.0\times10^{-5}$ \\
+$d=7$ & 29,000 & 3   & $5^{+4}_{-2}\times10^{-6}$ & $5\times10^{-6}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The neural decoders are close: the convolutional network gives
+$5.3\times10^{-4}$, $8\times10^{-5}$, $5\times10^{-6}$ and the
+round-token transformer $5.3\times10^{-4}$, $7\times10^{-5}$,
+$8\times10^{-6}$. The paper's conclusion is that the algorithmic decoders
+are technically indistinguishable within one standard deviation of the
+neural ones.
+
+Three observations that matter more than the table.
+
+\textbf{The denominator is exact.} The paper states that distances three,
+five and seven require 13, 37 and 73 qubits per memory experiment. From
+the code parameters and the SWAP-superdense ancilla count that is a
+derivation, not a coincidence: $(3d^{2}-1)/2$ gives 13, 37, 73 exactly.
+The qubit cost of the colour code is known in closed form.
+
+\textbf{$\Lambda$ is a fitted parameter, and there are four of them.} The
+paper fits $\log(\mathrm{LER}(d)) = -(\log\Lambda/2)\,d + c$ and reports
+$\Lambda = 12^{+3}_{-2}$ for Tesseract, 11 for Frontier, 8 for the
+round-token transformer and 7 for the convolutional network. The naive
+endpoint ratio is $5.5\times10^{-4}/5\times10^{-6} = 110$ over two
+doublings, or about 10.5 per doubling. The weighted fit gives 12. Both
+numbers are correct and they are not the same number, and Chapter~
+\ref{ch:spread} works through what the difference does to the
+extrapolation.
+
+\textbf{The gates are worse than the memory.} The paper also reports
+randomised-benchmarking circuits encoded in the code, with a logical
+two-qubit Clifford error of $7^{+3}_{-3}\times10^{-5}$ at $d=5$, against
+$9.5\times10^{-4}$ unencoded and $7\times10^{-4}$ at $d=3$. The
+suppression factor for the Clifford benchmarks is $\Lambda = 9^{+8}_{-3}$.
+So the memory error at $d=5$ is $3.8\times10^{-5}$ and the gate error at
+$d=5$ is $7\times10^{-5}$: about twice as bad. And the memory error at
+$d=7$ is $5\times10^{-6}$, an order of magnitude better than the gate
+error at $d=5$.
+
+\begin{commonmyths}
+\item[\textbf{``99.9995 \% is a logical-qubit fidelity.''}] It is one
+minus a per-round memory error rate from a twenty-round experiment.
+
+\item[\textbf{``The gate fidelity is 99.9995 \% too.''}] No. The
+best logical two-qubit Clifford error in the same paper is
+$7\times10^{-5}$ at distance five, which is 99.993 \% --- the same
+number the company reported as its separate magic-state result in the
+previous month.
+
+\item[\textbf{``$\Lambda = 12$ is the property of the colour code.''}]
+It is the property of the colour code \emph{on this device with this
+decoder}. The same data give 7 with the convolutional decoder.
+\end{commonmyths}
+
+\section{What the paper also did, which the announcement did not mention}
+
+Three results in the paper are arguably more consequential than the
+headline, and none of them appeared in the announcement.
+
+\textbf{Leakage reduction.} The Helios processor pumps leaked population
+back into the computational subspace using state-selective optical
+transitions. Three repump cycles give a 6.5-fold suppression of the
+leaked fraction. The paper reports that hardware-level leakage repump
+improves the observed logical error rate by a factor of four at $d=3$ and
+eight at $d=5$, compared with circuit-level leakage reduction alone.
+That is an enormous effect --- larger than the distance-scaling effect
+itself at low distance --- and it is a hardware story, not a code story.
+
+\textbf{Neural decoders that run in real time.} The decoder's inference
+latency is a few hundred microseconds, which the paper notes is of the
+order of an order of magnitude faster than the syndrome extraction rate.
+Per-round latencies for the convolutional decoder are 0.22, 0.25 and
+0.35 milliseconds at $d=3,5,7$. The decoder is no longer the obvious
+bottleneck on this platform, which is not true of the superconducting
+case.
+
+\textbf{The honest framing in the abstract.} The paper's own words are
+that these results ``approach the logical error rates required for
+megaquop-scale quantum computation and indicate that scaled trapped-ion
+processors could reach application-relevant performance with
+substantially smaller code blocks than indicated by previous results in
+other qubit modalities.'' Note the structure: an approach to a
+requirement, and an \emph{indication} about scaled processors. That is a
+much more careful sentence than the one that was reported.
+
+\begin{keytakeaways}
+\item The Quantinuum record is $5\times10^{-6}$ per syndrome-extraction
+round at distance seven, normalised by 20.5 rounds and pooled over six
+logical states.
+\item The qubit counts 13, 37 and 73 are exact: the colour code's cost is
+$(3d^{2}-1)/2$ physical qubits per logical qubit, a closed form.
+\item $\Lambda = 12^{+3}_{-2}$ is a weighted fit, and the same data give
+11, 8 and 7 for the other three decoders.
+\item The best logical two-qubit Clifford error is $7\times10^{-5}$ at
+distance five --- about an order of magnitude worse than the memory
+figure at distance seven.
+\item Leakage reduction contributed a factor of four to eight, which is
+larger than the distance-scaling effect at low distance.
+\end{keytakeaways}
