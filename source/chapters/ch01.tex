@@ -1,0 +1,236 @@
+% =====================================================================
+%  Chapter 1 — The Number with a Denominator Attached
+% =====================================================================
+
+\part{The Measures}
+
+\chapter{The Number with a Denominator Attached}
+\label{ch:denominator}
+
+\thispagestyle{opener}
+
+In October 2026 two companies announced that they had built a quantum
+computer that corrects its own errors. Both announcements were true, both
+were reported widely, and the two numbers that came out of them --- one
+logical error rate of $5\times10^{-6}$ per round at code distance seven,
+the other $1.43\times10^{-3}$ per cycle at code distance seven --- look
+like a hundredfold difference in quality.
+
+They are not the same kind of number, and the hundredfold is an artefact
+of the comparison rather than a fact about the machines. One of them is a
+logical \emph{memory} figure: how often an idle logical qubit loses its
+contents. The other is a logical \emph{cycle} figure for a particular
+code. Neither is a statement about how often a quantum \emph{computation}
+goes wrong, and neither is a statement about how much computation the
+machine can usefully do.
+
+This book is about the denominator.
+
+\idx{logical qubit} A logical qubit is not a thing that exists on the
+chip. It is a \emph{claim} about a collection of physical qubits: that
+the information in them has been arranged so that a certain class of
+errors can be detected and undone. Every claim about a logical qubit
+comes with a denominator attached --- the number of physical qubits
+consumed to hold it, and the number of correction cycles it takes to
+keep it honest. The popular figure is the numerator. The denominator is
+the part that decides whether the claim is worth anything.
+
+\begin{seamnote}{The claim of this book}
+A logical-qubit record is a number with a denominator attached, and the
+denominator is the part that matters. Put the two 2026 records and the
+overhead arithmetic on facing pages, take both from the papers, and the
+headline parade becomes a ledger with a balance that nobody has written
+down. That balance is what this book is for.
+\end{seamnote}
+
+\section{What was actually announced}
+
+The Quantinuum result is arXiv:2610.24077, \emph{Quantum error correction
+well below the color code threshold}, submitted on 16 October 2026 by
+Lavasani and twenty-two colleagues. It reports triangular colour codes
+at distances three, five and seven, run on Quantinuum's Helios trapped-ion
+processor, with a logical error per syndrome-extraction round falling
+from $5.5\times10^{-4}$ at $d=3$ to $5\times10^{-6}$ at $d=7$, and a
+suppression factor $\Lambda = 12^{+3}_{-2}$ for each doubling of the
+distance.
+
+The Google result is older and is the source of the other half of the
+comparison. In \emph{Quantum error correction below the surface code
+threshold}, published in \emph{Nature} \textbf{638}, 920--926 on 9 December
+2024 and posted as arXiv:2408.13687, the Google team report a
+distance-seven surface code memory on 101 qubits with a logical error rate
+of $0.143\% \pm 0.003\%$ per cycle of error correction, a suppression
+factor $\Lambda = 2.14 \pm 0.02$, and a lifetime beyond break-even by a
+factor of $2.4 \pm 0.3$ against the best physical qubit in the device.
+
+Put side by side, the natural comparison is $5\times10^{-6}$ against
+$1.43\times10^{-3}$, a factor of about 290, or --- if one prefers --- a
+hundredfold once the nine-and-a-half-orders-of-magnitude difference in
+logical qubit lifetime is folded in. The press did the arithmetic. The
+arithmetic is wrong, and it is wrong in a way that is instructive, because
+it is the wrong arithmetic for a reason that is easy to miss.
+
+\begin{commonmyths}
+\item[\textbf{``Quantinuum's logical qubits are 100 times better than
+Google's.''}] Not comparable. The two numbers count different events over
+different intervals, and the ratio between them says as much about the
+definitions as about the hardware. What \emph{is} comparable is the
+suppression factor, and there the ratio is 12 against 2.14 --- a factor of
+5.6.
+
+\item[\textbf{``99.9995 \% is a logical qubit fidelity.''}] It is one minus
+a per-round logical memory error rate, pooled over six logical states and
+normalised by a run length of 20.5 rounds. The same paper's logical
+\emph{gate} error is more than an order of magnitude worse.
+\end{commonmyths}
+
+\section{Why the denominator changes the answer}
+
+Suppose you take the Quantinuum numbers at face value. The measured
+suppression factor is twelve for every doubling of the code distance. The
+paper's own fitted law is
+
+\begin{equation}
+\log \mathrm{LER}(d) = -\frac{\log\Lambda}{2}\,d + c,
+\label{eq:law}
+\end{equation}
+
+which says that each two steps in distance buy a factor of $\Lambda$ in
+logical error rate.
+
+Now ask the question an algorithm actually cares about. A large quantum
+simulation might need a billion logical gate operations. To have a
+reasonable chance of finishing without a logical failure, the error per
+operation has to be below roughly $10^{-21}$. Call that the budget.
+
+Starting from $5\times10^{-6}$ at $d=7$ and using the paper's own fitted
+law, the distance at which the budget is met is
+
+\begin{equation}
+d = 7 + 2\,\log_{12}\!\left(\frac{5\times10^{-6}}{10^{-21}}\right) = 36.09.
+\label{eq:crossing}
+\end{equation}
+
+The triangular colour code exists only at odd distances, so the answer is
+$d=37$.
+
+And here the denominator arrives. The colour code's code parameters are
+$\left[\!\left[(3d^{2}+1)/4,\; 1,\; d\right]\!\right]$, and the syndrome
+extraction is SWAP-superdense, so the number of ancilla qubits equals the
+number of data qubits. The physical qubits consumed per logical qubit are
+therefore exactly
+
+\begin{equation}
+n_{\mathrm{phys}}(d) = \frac{3d^{2}-1}{2},
+\label{eq:colourcost}
+\end{equation}
+
+which reproduces the paper's own counts of 13, 37 and 73 at $d=3,5,7$
+exactly. At $d=37$ it gives
+
+\begin{equation}
+n_{\mathrm{phys}}(37) = \frac{3\times37^{2}-1}{2} = 2{,}053.
+\label{eq:2053}
+\end{equation}
+
+Two thousand and fifty-three physical qubits to hold one logical qubit
+that is good enough for a billion-gate algorithm. Against that: the
+published record is \textbf{73}, from a distance-seven colour code on a
+98-qubit machine.
+
+That is the ledger. The numerator went from $5.5\times10^{-4}$ to
+$5\times10^{-6}$ in a year, a hundredfold improvement that is real and
+worth reporting. The denominator went from 13 to 2,053 for the same
+quality of logical qubit, and nobody reported that, because the number
+that appears in the announcement is the numerator.
+
+\begin{deeper}{Where the extrapolation is fragile}
+Equation~\eqref{eq:crossing} is a straight-line extrapolation in
+$\log d$ from three measured points, out to a distance five times larger
+than any that has been built. It assumes that $\Lambda$ continues to
+hold, that the error model does not change, that the code family and the
+decoder are unchanged, and that the relationship between a per-round error
+and a per-operation error is the one assumed. Each of those is defensible;
+none of them is established. Chapter~\ref{ch:caveats} takes them one at
+a time, and Chapter~\ref{ch:spread} reports how far the answer moves when
+the paper's own four decoders are used instead of its headline one.
+\end{deeper}
+
+\section{What this book does with it}
+
+The task is not to debunk anybody. Both results are good work, published
+in journals, with careful error bars and honest caveats in the appendices.
+The task is to put the two halves of the account on facing pages, and to
+notice that they are being quoted without each other.
+
+That means five things.
+
+\begin{itemize}
+\item \textbf{Separating the measures.} The field runs together at least
+seven distinct quantities --- per-round memory error, per-gate logical
+error, suppression factor, encoding rate, break-even ratio, logical-qubit
+count, and the error budget an algorithm needs. They are not
+interchangeable, and the press releases are not the source of the
+confusion; the confusion is upstream of them, in the papers' own
+abstracts, which report whichever number the experiment happened to
+measure.
+\item \textbf{Doing the arithmetic from the papers.} Not from a
+secondary tabulation, and not from a vendor's projection. The numbers in
+Chapters~12 to 18 are computed from Table~I of arXiv:2610.24077, from
+the body of arXiv:2408.13687, and from the roadmaps' own published
+physical-qubit counts.
+\item \textbf{Comparing the two records properly.} Not error rate against
+error rate, but suppression factor against suppression factor, and
+physical-qubit cost against physical-qubit cost.
+\item \textbf{Naming the units.} When the quantum error correction
+roadmaps quote logical-qubit counts, the number that matters is physical
+qubits per logical qubit, and it is derivable from their own published
+totals.
+\item \textbf{Saying what is still open.} The decoder is the bottleneck.
+The error models are optimistic. The assumption nobody has tested at
+scale is that the overhead grows in proportion to the distance at the
+same time as the error rate falls.
+\end{itemize}
+
+\begin{keytakeaways}
+\item A logical qubit is not an object on the chip; it is a claim about a
+collection of physical qubits, and every claim carries a denominator.
+\item The two 2026 records measure different things. Their error rates
+are not comparable; their suppression factors are, and they differ by a
+factor of 5.6.
+\item 99.9995 \% is a per-round memory figure from a twenty-round run
+normalised by 20.5, not a computational fidelity.
+\item From the Quantinuum paper's own fitted law, a $10^{-21}$ per-operation
+budget requires $d=37$, which at the colour code's exact cost law means
+2,053 physical qubits per logical qubit --- against a published record of
+73.
+\item The arithmetic in this book is done from primary sources and the
+caveats are stated with the same care as the conclusions.
+\end{keytakeaways}
+
+\section{How to read the arithmetic in this book}
+
+Three conventions run through everything that follows, and they exist
+because each one has been used to inflate a number somewhere.
+
+\textbf{The unit is named.} ``Logical error rate'' means nothing on its
+own. Where a rate is per round of syndrome extraction, per cycle of
+error correction, per logical gate, or per two-qubit Clifford, it is
+written that way every time.
+
+\textbf{The denominator travels with the numerator.} Any figure quoted
+without its physical-qubit cost is quoted as incomplete, and where the
+cost is derivable from the same source it is derived rather than
+guessed.
+
+\textbf{The date is part of the claim.} The quantum error correction
+field is moving faster than books. Every fact that is likely to change
+carries the date on which it was true, and the book states its own
+currency date on the copyright page: 29 November 2026.
+
+\begin{seamnote}{One thing this book is not}
+It is not a tutorial in quantum computing, and it does not teach you to
+program a qubit. It assumes you can be told what a stabiliser is and
+will not be bored by it. If you want the vocabulary from first
+principles, Chapters~2 to~4 give it; the rest of the book assumes it.
+\end{seamnote}

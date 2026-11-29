@@ -1,0 +1,167 @@
+% =====================================================================
+%  Chapter 3 — Stabilisers, and What the Distance Means
+% =====================================================================
+
+\chapter{Stabilisers, and What the Distance Means}
+\label{ch:stabilisers}
+
+\thispagestyle{opener}
+
+The parity check of the last chapter generalises without difficulty. Take
+$n$ qubits and pick $m$ operators $g_1,\dots,g_m$ that commute with one
+another. Call them \emph{stabilisers}. The code space is the set of
+states that are unchanged by all of them:
+
+\begin{equation}
+\mathcal{C} = \left\{\lvert\psi\rangle \;\middle|\; g_i\lvert\psi\rangle
+= \lvert\psi\rangle \text{ for all } i \right\}.
+\label{eq:codespace}
+\end{equation}
+
+Three facts follow, and they are the whole formalism.
+
+\textbf{The stabilisers are not measured as operators.} Each $g_i$ is
+decomposed into products of Pauli operators, and those products are
+measured. If $g_i$ has support on qubits $a,b,c$, you measure $X_aX_bX_c$
+as a single observable by entangling the three qubits onto one ancilla and
+measuring the ancilla. The syndrome is the list of measurement outcomes.
+
+\textbf{The stabiliser measurement is non-destructive.} If $g_i\lvert
+\psi\rangle = \lvert\psi\rangle$, then measuring the outcome of $g_i$
+leaves the state exactly where it was. The state is an eigenstate with
+eigenvalue $+1$; measuring the eigenvalue returns $+1$ and changes
+nothing. This is the property that makes quantum error correction possible
+at all.
+
+\textbf{A code encodes $k$ logical qubits in $n$ physical ones.} The
+dimension of the code space is $2^{k}$, and the number of independent
+stabilisers is $n-k$. For the three-qubit repetition code, $n=3$ and
+there is one independent check family, so $k = 3 - 1 = 2$ --- wait, that
+is wrong, and the mistake is instructive.
+
+\begin{deeper}{Counting, carefully}
+A code with $n$ physical qubits and $m$ independent stabilisers has a
+code space of dimension $2^{n-m}$, and so encodes $k = n-m$ logical
+qubits. The three-qubit repetition code has $n=3$ and $m=2$ (the two
+parities $Z_1Z_2$ and $Z_2Z_3$ are independent), so $k = 3-2 = 1$: one
+logical qubit, as intended. The Shor nine-qubit code has $n=9$ and
+$m=4$, so $k=5$. The colour code of the Quantinuum paper has parameters
+$\left[\!\left[(3d^{2}+1)/4,\;1,\;d\right]\!\right]$: at $d=7$ that is
+$\left[\!\left[37,1,7\right]\!\right]$ --- thirty-seven data qubits
+holding one logical qubit, with thirty-six independent stabilisers.
+\end{deeper}
+
+\section{The weight, and why it is the distance}
+
+The \emph{weight} of an operator is the number of qubits it acts on
+non-trivially. The weight of a Pauli error $E$ is the number of qubits it
+corrupts.
+
+A stabiliser $g_i$ of weight $w$ detects any error $E$ that anticommutes
+with it, and is blind to any error that commutes with it. A single-qubit
+error $X_a$ anticommutes with every $Z$-type stabiliser that has $a$ in
+its support. So the error is detected exactly when at least one
+stabiliser touches the damaged qubit.
+
+Now consider a Pauli error $E$ of weight $w$. For it to slip through
+undetected, it must anticommute with \emph{none} of the stabilisers. The
+minimum weight of an undetectable error is called the \emph{distance} $d$
+of the code:
+
+\begin{equation}
+d = \min\bigl\{\mathrm{wt}(E) \;:\; E \text{ is undetectable by the
+stabilisers}\bigr\}.
+\label{eq:distance}
+\end{equation}
+
+This is not a metaphor. $d$ is the smallest number of physical qubits an
+adversary can damage, or noise can damage, without the syndrome noticing.
+
+And it gives the code its name. A code of distance $d$ can correct
+$\lfloor (d-1)/2 \rfloor$ errors. To see why, count: an error of weight
+$w$ produces a syndrome, and a second error of weight $w'$ produces
+another. If the two syndromes are the same, the decoder cannot tell which
+pattern occurred, and it will correct to the wrong answer --- a logical
+error. Two error patterns of weights $w$ and $w'$ with the same syndrome
+differ by an undetectable error of weight at most $w+w'$. So if
+$w+w' < d$, no two patterns can be confused, and correction of any single
+pattern is safe. That is exactly $\lfloor (d-1)/2 \rfloor$ for $w =
+w'$.
+
+\begin{seamnote}{The distance is a promise about the code, not about the machine}
+$d$ says how many qubits would have to fail simultaneously for the
+encoding to fail silently. It says nothing about how \emph{likely} that
+is. That likelihood is the physical error rate $p$, and the two are
+combined by the threshold. A distance-seven code with a high enough
+physical error rate is worse than useless: the extra qubits add more
+failure opportunities than the extra distance removes.
+\end{seamnote}
+
+\section{What distance costs, and why it is not linear}
+
+Here is the first appearance of the denominator's growth law, and it
+comes from geometry rather than from physics.
+
+For the repetition code, protecting against $t$ errors needs $n = 2t+1$
+qubits: linear in $t$, which is to say linear in $d$. Fine.
+
+For a two-dimensional topological code --- and the surface code and the
+colour code are both of this kind --- the geometry is different. The
+stabilisers are checks on faces and edges of a lattice, and to have a
+code of distance $d$ you need a lattice large enough that no chain of
+errors can cross it. A chain of length $d$ spans a region of size
+$d \times d$. The area, and hence the number of qubits, grows as $d^{2}$.
+
+This is the reason the overhead in this field is quadratic in the
+distance, and it is why the distance-scaling law buys so much error
+suppression for so much hardware. The surface code at distance $d$ uses
+$2d^{2}-1$ physical qubits per logical qubit, data and measurement
+ancillas together. Google's own paper states this: at $d=7$ the code
+occupies $2\times7^{2}-1 = 97$ qubits --- 49 data qubits, 48 measure
+qubits, and, in the experiment, 4 more for leakage removal, for 101 in
+total.
+
+The colour code's cost law is the same shape and is derived in
+Chapter~\ref{ch:cost}:
+
+\begin{equation}
+n_{\mathrm{phys}}(d) = \frac{3d^{2}-1}{2},
+\label{eq:colourcost-early}
+\end{equation}
+
+which is the data count $\left[(3d^{2}+1)/4\right]$ doubled, because the
+SWAP-superdense syndrome extraction uses as many ancillas as data
+qubits. It reproduces the Quantinuum paper's counts of 13, 37 and 73 at
+distances 3, 5 and 7 exactly.
+
+Two codes, two laws, both quadratic, both with a coefficient between one
+and two. The coefficient matters: the colour code is about forty per cent
+cheaper per logical qubit at the same distance, and at $d=7$ that
+difference is 73 against 97.
+
+\begin{commonmyths}
+\item[\textbf{``A distance-7 code protects against 7 errors.''}] It
+protects against $\lfloor(7-1)/2\rfloor = 3$. Beyond that it detects more
+errors than it corrects, and the decoder starts guessing.
+
+\item[\textbf{``Distance is a property of the hardware.''}] It is a
+property of the code. The hardware contributes $p$, and the useful
+quantity is the combination, which is what the threshold theorem is
+about.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item A stabiliser is a commuting operator whose $+1$ eigenspace is the
+code space; measuring its constituent Pauli products is
+non-destructive.
+\item The distance is the minimum weight of an undetectable error: the
+number of qubits that must fail simultaneously for the encoding to fail
+silently.
+\item A distance-$d$ code corrects $\lfloor(d-1)/2\rfloor$ errors, because
+two error patterns within that radius cannot be confused.
+\item Topological codes cost $O(d^{2})$ physical qubits per logical qubit:
+$2d^{2}-1$ for the surface code, $(3d^{2}-1)/2$ for the colour code.
+\item The cost is quadratic; the error suppression is exponential in $d$.
+That trade --- and the physical error rate at which it holds --- is the
+subject of the next chapter.
+\end{keytakeaways}

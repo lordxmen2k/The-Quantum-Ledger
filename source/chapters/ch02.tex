@@ -1,0 +1,152 @@
+% =====================================================================
+%  Chapter 2 — Three Qubits and a Syndrome
+% =====================================================================
+
+\chapter{Three Qubits and a Syndrome}
+\label{ch:syndrome}
+
+\thispagestyle{opener}
+
+The whole subject can be seen in one small example, and the example is
+worth doing carefully, because every later idea --- the stabiliser
+formalism, the code distance, the threshold, the overhead --- is a
+generalisation of something that happens in three qubits.
+
+\section{Two qubits that forget}
+
+Take two physical qubits. Prepare the state $\lvert 0\rangle\lvert 0\rangle$.
+Now flip the first qubit, so the state becomes $\lvert 1\rangle\lvert
+0\rangle$. You cannot tell that anything has happened: the state of the
+first qubit is now a perfectly good state for it to be in. There is no
+error, only a different answer.
+
+The fix is to encode the information redundantly. Prepare instead the
+Bell-like state
+
+\begin{equation}
+\lvert \Psi\rangle = \frac{1}{\sqrt{2}}\left(\lvert 00\rangle +
+\lvert 11\rangle\right).
+\label{eq:bell}
+\end{equation}
+
+Now flip either qubit. From $\lvert 00\rangle$ you get $\lvert
+10\rangle$; from $\lvert 11\rangle$ you get $\lvert 01\rangle$. In both
+cases the two qubits now disagree, and that disagreement is detectable by
+comparing them. The information ``$0$'' and the information ``$1$'' are
+both stored in the pair, and a single-qubit error destroys the agreement
+that made them distinguishable.
+
+Two qubits, one bit of information, one error tolerated. Three qubits do
+the same job with room to spare: encode $\lvert 0\rangle$ as
+$\lvert 000\rangle$ and $\lvert 1\rangle$ as $\lvert 111\rangle$.
+
+\begin{deeper}{Why not one qubit and a classical record?}
+Because the whole point of a quantum computer is that the state is not
+classically readable. You cannot ask a quantum state what it contains
+without disturbing it. Error correction has to work with a classical
+{\emph{syndrome}} --- a record of which error {\emph{type}} happened
+without a record of which error {\emph{instance}} happened --- and it has
+to be able to correct the error without learning the state.
+\end{deeper}
+
+\section{The syndrome}
+
+In the three-qubit repetition code, the encoder has promised that all
+three qubits agree. To check, measure the parity $Z_1Z_2$ and the parity
+$Z_2Z_3$. These are not measurements of the qubits; they are measurements
+of \emph{products} of qubits, and measuring a product does not destroy
+the state being protected. The two parities are the syndrome.
+
+The syndrome is a two-bit classical record, and it tells you exactly what
+to do:
+
+\begin{center}
+\begin{tabular}{cc l}
+$s_1 = Z_1Z_2$ & $s_2 = Z_2Z_3$ & meaning \\ \midrule
+$+1$ & $+1$ & no error (or all three flipped) \\
+$-1$ & $+1$ & qubit 1 flipped \\
+$+1$ & $-1$ & qubit 3 flipped \\
+$-1$ & $-1$ & qubit 2 flipped \\
+\end{tabular}
+\end{center}
+
+Four syndromes, four diagnoses, one error corrected. That is the whole
+mechanism, and every error-correcting code in this book is a more
+elaborate version of it.
+
+Two features of the table are worth pausing on, because they are the
+seeds of the hardest problems in the field.
+
+First, the first row is ambiguous: $+1,+1$ means either no error at all
+or all three qubits flipped. The repetition code cannot tell these apart.
+It resolves the ambiguity by the tie-break rule ``assume fewer errors'',
+and that rule is the whole reason the code fails when there are too many
+errors.
+
+Second, the syndrome is classical information. It does not contain the
+state. That is what makes correction possible without measurement: you
+learn what kind of error occurred, apply the inverse, and the state
+returns to where it was, without ever having been read.
+
+\begin{commonmyths}
+\item[\textbf{``Quantum error correction measures the qubits.''}] It
+measures \emph{products} of qubits --- stabilisers --- which is why the
+encoded state survives. Measuring a single qubit of an encoded block
+destroys the encoding.
+
+\item[\textbf{``The syndrome tells you the state.''}] It tells you the
+error. The state is in the untouched data qubits; the syndrome is in the
+classical record, and it does not contain the encoded information.
+\end{commonmyths}
+
+\section{Generalising to three types of error}
+
+Two qubits can suffer three kinds of error: $X$ (a bit flip), $Z$ (a
+phase flip), and $Y$ (both, up to phase). A code that protects only
+against $X$ errors --- like the three-qubit repetition code --- is
+useless for a quantum computer, because general quantum computation
+produces both bit and phase errors, and the phase error of the very act
+of measuring a qubit is enough to destroy the information.
+
+The fix is to generalise the parity check. Instead of one family of
+measurements, use two: the $X$-type checks $X_1X_2X_3$ and the $Z$-type
+checks $Z_1Z_2Z_3$. Each detects the error type it is sensitive to and is
+blind to the other. With four stabilisers you can protect four physical
+qubits against one error of any type.
+
+That is the Shor nine-qubit code, and it is the ancestor of everything in
+this book: the repetition code's parity, the two families of checks, and
+the $\lvert 0\rangle$-code for one type and the $\lvert *\rangle$-code for
+the other.
+
+\begin{deeper}{Why the phase error is the nastier one}
+A bit flip, $X$, sends $\lvert 0\rangle$ to $\lvert 1\rangle$ and leaves
+$\lvert +\rangle$ alone. A phase flip, $Z$, does the reverse. So a code
+built from $Z$-type checks is blind to $X$ errors --- the checks commute
+with the error and the syndrome reads ``all clear''. This is why the
+repulsion code cannot protect a quantum computation, and it is why the
+error-correction literature talks about two families of stabilisers
+rather than one.
+\end{deeper}
+
+\section{The cost, already}
+
+Look at what we have built. Three physical qubits hold one logical qubit.
+Five hold one. Seven hold one. And a single error anywhere in the block
+is detected and undone.
+
+The pattern --- roughly $n$ physical qubits per logical qubit, growing
+without bound as you demand more protection --- is the denominator, and it
+was present in the very first example. Everything that follows is about
+how fast that number grows, and how the error rate falls in exchange.
+
+\begin{keytakeaways}
+\item Error correction works by measuring \emph{products} of qubits, not
+the qubits themselves, so the encoded state is not disturbed.
+\item The syndrome is classical. It names the error type, not the state,
+which is what makes correction possible without measurement.
+\item Two check families are needed: $X$-type checks detect phase errors
+and are blind to bit errors, and vice versa.
+\item The physical-qubit cost of a logical qubit is present in the very
+first example. It is the denominator this book is about.
+\end{keytakeaways}

@@ -1,0 +1,206 @@
+% =====================================================================
+%  Chapter 5 — The Measures the Field Runs Together
+% =====================================================================
+
+\chapter{The Measures the Field Runs Together}
+\label{ch:measures}
+
+\thispagestyle{opener}
+
+A field's vocabulary is a map of what it thinks is important. Quantum
+error correction has been accumulating vocabulary faster than it has been
+clarifying it, and the result is a set of numbers that sound like they
+belong together and do not.
+
+This chapter is the glossary of measures. It is deliberately dry. Every
+entry says what the quantity is, what it is normalised by, and what it
+can legitimately be compared with --- and the last column is the one that
+does the work, because the two 2026 records fail a comparison that
+almost everybody performs.
+
+\section{Ten quantities}
+
+\begin{center}
+\begin{tabular}{p{1.05in} p{1.45in} p{1.45in}}
+\toprule
+Measure & What it counts & Comparable to \\
+\midrule
+Physical error rate $p$
+  & failure probability of a physical operation, per gate, per cycle or
+    per qubit --- the units must be stated
+  & another $p$ with the same units and the same noise model \\
+Logical error per round
+  & probability the logical state is corrupted in one round of syndrome
+    extraction
+  & another per-round rate, same code family and same normalisation \\
+Logical error per gate
+  & probability a logical operation produces a wrong logical state
+  & another per-gate rate, same gate set \\
+Suppression factor $\Lambda$
+  & factor by which the logical error falls per two steps in distance
+  & another $\Lambda$, same code family and same decoder \\
+Encoding rate $k/n$
+  & logical qubits per physical qubit
+  & another rate; the cheapest code wins \\
+Break-even ratio
+  & logical lifetime divided by best physical lifetime in the device
+  & another break-even ratio, same device and same workload \\
+Logical-qubit count
+  & number of logical qubits simultaneously available
+  & another count --- and only if the distance is stated \\
+Error budget
+  & the per-operation error an algorithm tolerates
+  & a budget, not a performance \\
+Cycle time
+  & wall-clock duration of one round
+  & another cycle time \\
+Decoder latency
+  & time to decode one round of syndrome
+  & the cycle time it must keep up with \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Read the third column as a warning label. Most of the errors in this
+area are of the form: a number from one row is placed next to a number
+from another row and the difference is called a result.
+
+\section{The two that get confused most}
+
+The pair that produced the hundredfold headline of Chapter~1 is
+\textbf{logical error per round} against \textbf{logical error per cycle}.
+They sound identical and they are not even the same kind of thing.
+
+A \emph{round} of syndrome extraction is one pass of the check circuit:
+the measurement of every stabiliser, once. A \emph{cycle} of error
+correction is the full error-correction procedure, which in Google's
+surface-code experiment is the depth-eight syndrome-extraction circuit
+followed by a decoding step --- in their notation, a cycle is one
+execution of the whole circuit.
+
+So a per-round rate and a per-cycle rate for the same code differ by the
+number of rounds per cycle. Quantinuum's paper is explicit about its
+own unit and about the fact that its measurement is a memory experiment:
+twenty rounds of syndrome extraction, with the logical state prepared
+once at the start and read out once at the end.
+
+The normalisation is the other half of the trap, and it is worth stating
+because it is not standard across papers. The Quantinuum figure is
+
+\begin{equation}
+\mathrm{LER} = \frac{n_F/n}{r + 1/2}, \qquad r = 20,
+\label{eq:normalisation}
+\end{equation}
+
+where $n_F$ is the number of shots with a detected logical failure, $n$ the
+number of shots, and the half-round accounts for the logical state
+preparation, which the paper's supplementary material treats as
+equivalent to half a syndrome-extraction cycle. So the reported
+$5\times10^{-6}$ is not ``five errors in a million rounds of anything''.
+It is a specific ratio, divided by 20.5, pooled over six logical Pauli
+bases.
+
+\section{The three that get quoted without their units}
+
+\textbf{Suppression factor.} $\Lambda$ is the factor by which the logical
+error rate falls when the distance is increased by two. It is the single
+most useful number in the field, because it is the only one that tells
+you how the code will behave at a distance nobody has built --- it is the
+slope of the extrapolation. It is also the number most often quoted
+without its companion, which is the distance at which it was fitted and
+the decoder that produced it.
+
+Quantinuum's paper reports four of them, from four decoders on the same
+data: $\Lambda = 12^{+3}_{-2}$ for Tesseract, 11 for Frontier, 8 for the
+round-token transformer, and 7 for the convolutional neural network. The
+headline is the first. The spread is the information.
+
+Google reports $\Lambda = 2.14 \pm 0.02$, obtained from a linear
+regression of $\ln(\varepsilon_d)$ against $d$ with a neural-network
+decoder, for the surface code.
+
+These are not comparable to each other without qualification, and Chapter~
+\ref{ch:comparison} works through what the qualification costs.
+
+\textbf{Encoding rate.} $k/n$, the number of logical qubits per physical
+qubit. This is the denominator made explicit, and it is the number that
+converts a logical-qubit count into a hardware bill. Google's distance-7
+surface code holds one logical qubit in 49 data qubits, an encoding rate
+of about two per cent. IBM's stated 2033 target of 2,000 logical qubits
+on 100,000 physical qubits is fifty physical per logical --- which is
+not possible at distance seven for either of the codes in this book, and
+is the most informative single fact in that roadmap.
+
+\textbf{Break-even ratio.} The lifetime of the logical qubit divided by
+the lifetime of the best physical qubit in the same device. It is
+genuinely meaningful --- a logical qubit that outlives its own parts is a
+qualitative change --- but it measures \emph{memory}, not computation, and
+it is sensitive to how the physical qubit is chosen. Google's factor was
+$2.4 \pm 0.3$, against a median physical lifetime of $85 \pm 7$
+microseconds and a best of $119 \pm 13$.
+
+\section{What a headline figure usually hides}
+
+\begin{deeper}{A worked example of the same number meaning two things}
+Quantinuum's September 2026 release gave a magic-state figure of
+$99.993\%$. The October release gave $99.9995\%$ for the memory. Both
+are true, both are per-round memory quantities, and they differ by
+roughly a factor of four in the underlying error rate. The company's own
+blog distinguishes them explicitly --- it calls the first a
+magic-state fidelity and the second a logical memory fidelity --- and
+the press coverage of the pair frequently did not. The vocabulary
+problem is not created by journalists; it is created upstream, by
+companies reporting several different quantities in the same week and
+hoping the distinction survives the transit.
+\end{deeper}
+
+Three further habits of concealment are worth naming, because they recur.
+
+\textbf{Reporting the best decoder and not the others.} When a paper
+compares decoders, it reports the best one in the abstract and the
+others in a table. If the best decoder is not the one you could actually
+deploy --- because it needs an hour per round, or a supercomputer, or a
+model trained on data from the device it is running on --- then the
+headline is not a number your machine can produce.
+
+\textbf{Reporting the error rate and not the shot count.} A logical error
+rate of $5\times10^{-6}$ sounds like a measurement of a rare event. It
+is: three failures in 29,000 shots at distance seven. The confidence
+interval is correspondingly wide, and the paper reports it honestly. A
+reader who sees only the rate does not know whether to believe the fourth
+decimal place.
+
+\textbf{Reporting the distance but not the denominator.} A distance-seven
+code is 97 physical qubits for the surface code and 73 for the colour
+code, on the same machine class, with the same headline rate. The
+distance tells you the protection; the qubit count tells you the price.
+
+\section{A rule for reading any number in this field}
+
+\begin{seamnote}{The four questions}
+Before believing a logical-qubit number, ask: \textbf{(1) what is the
+unit?} --- per round, per cycle, per gate, per second. \textbf{(2) what
+is it normalised by?} --- the number of rounds, the number of shots, the
+number of gates. \textbf{(3) what is the denominator?} --- how many
+physical qubits, and at what distance. \textbf{(4) what is the
+comparator?} --- a number from the same row of the table in
+Section~1, measured by the same kind of experiment.
+\end{seamnote}
+
+A number that cannot answer all four is not wrong. It is incomplete, and
+in a field where the headlines move faster than the footnotes, incomplete
+is the more common failure.
+
+\begin{keytakeaways}
+\item At least ten distinct quantities pass for ``logical qubit
+performance''. They are not interchangeable.
+\item Per-round and per-cycle rates differ by the number of rounds per
+cycle; the Quantinuum normalisation divides by 20.5 for twenty rounds
+plus half a round of state preparation.
+\item The suppression factor is the slope of the extrapolation and the
+most valuable number in the field; it is meaningless without the
+distance range and the decoder that produced it.
+\item The encoding rate converts a logical-qubit count into a hardware
+bill, and is the number most often left out of a roadmap.
+\item Break-even is a memory measure, not a computational one.
+\end{keytakeaways}

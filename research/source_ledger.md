@@ -10,7 +10,7 @@ newsletter — usable as a pointer, never as support for a technical claim.
 | # | Source | Identified by | Supports | Status |
 |---|---|---|---|---|
 | A1 | *Quantum error correction well below the color code threshold*, Quantinuum (23 authors) | arXiv:2610.24077, submitted 16 Oct 2026 | colour codes at d=3,5,7 on Helios; logical memory error per round 5.5e-4 / 3.8e-5 / 5e-6; Lambda = 12; logical Clifford error 7e-4 / 7e-5, Lambda = 9; the distance-scaling law | **[read]** — the full PDF, read 29 Nov 2026: Table I transcribed, the normalisation, the fitted Lambda and the code parameters all taken from the paper itself |
-| A2 | *Quantum error correction below the surface code threshold*, Google Quantum AI and Collaborators | arXiv:2408.13687; *Nature* **638**(8052), 920--926 (9 Dec 2024); DOI `10.1038/s41586-024-08449-y` | distance-7 surface code on 101 qubits; 0.143% +/- 0.003% per cycle; Lambda = 2.14 +/- 0.02; break-even crossed by a factor of 2.4 | **[read]** |
+| A2 | *Quantum error correction below the surface code threshold*, Google Quantum AI and Collaborators | arXiv:2408.13687; *Nature* **638**(8052), 920--926 (9 Dec 2024); DOI `10.1038/s41586-024-08449-y` | distance-7 surface code on 101 qubits; 0.143% +/- 0.003% per cycle; Lambda = 2.14 +/- 0.02; break-even crossed by a factor of 2.4 | **[read]** — the arXiv PDF, read 29 Nov 2026: the 101 qubits are "49 data qubits, 48 measure qubits, and 4 additional leakage removal qubits"; the paper's own cost law is "2d^2 - 1 physical qubits per logical qubit"; Lambda from a linear regression of ln(eps_d) against d; cycle time 1.1 us; decoder latency 63 us at d=5; correlated errors once per hour, about 3e9 cycles; detection probabilities 7.7/8.5/8.7 % at d = 3/5/7 |
 | A3 | *Author Correction* to the above | *Nature* **653**(8114), E5 (28 Apr 2026); DOI `10.1038/s41586-026-10559-8` | the Fig. 3a mislabelling: "Surface code distance, d" for a repetition-code panel, and a key reading "d = 3 (ref. 17)" and "d = 5" for "Ref. 17" and "This work" | **[read]** — the notice quoted in full |
 | A4 | Quantinuum, *Quantinuum Closes In on One Million Error-Free Operations* | `quantinuum.com/blog`, 19 Oct 2026 | the company's own framing: 99.9995% as "five uncorrectable errors per million operations"; 10x its September record, 100x the best published elsewhere; factor 12 per distance step; the projected error rate for a superconducting architecture | **[secondary]** — the company's own marketing, used only as evidence of what was claimed |
 | A5 | Quantinuum, *Quantinuum and Google: two fault-tolerance results, two different measures of progress* | `quantinuum.com/blog` | Quantinuum's own distinction between logical memory fidelity and magic-state fidelity; its 99.993% magic-state result with 85% of attempts retained | **[secondary]** |
@@ -59,8 +59,34 @@ newsletter — usable as a pointer, never as support for a technical claim.
 
 ## D. What the ledger does not yet contain
 
-The QuEra and Infleqtion primary papers; the surface-code threshold under
-circuit-level noise; and the physical books at C1 and C3.
+The Infleqtion primary papers; and the physical books at C1 and C3. Neither
+is used in the book: Infleqtion's numbers are available only as vendor
+figures, and the books are used as evidence of what the market offers
+rather than as technical support.
+
+## D-ter. The threshold numbers, 29 November 2026
+
+The surface-code threshold under circuit-level noise is now sourced, and
+the three noise models must be kept apart, because they differ by an
+order of magnitude and the confusion between them is one of the ways
+headline numbers get inflated.
+
+| Model | What is assumed | Threshold | Source |
+|---|---|---|---|
+| Code capacity | only data qubits fail; syndrome readout perfect | 0.1030 +/- 0.0001 | Fowler, Mariantoni, Martinis and Cleland, *Quantum Inf. Comput.* **14**, 529 (2014), arXiv:1311.5003 |
+| Phenomenological | data and measurement errors | 0.0290 +/- 0.0001 | the same |
+| Circuit level, depth-8 standard circuit | every gate, idle, preparation and measurement fails | 0.00502 +/- 0.00001 | the same |
+| Circuit level, balanced noise | the same | 0.00576 +/- 0.00001 | the same |
+
+Across the assumptions Fowler et al. survey, the circuit-level threshold
+lies between 0.502(1) % and 1.140(1) % per gate. These are numerical
+thresholds. The rigorous bounds are far smaller: Dennis, Kitaev, Landahl
+and Preskill, *J. Math. Phys.* **43**, 4452 (2002), proved 1.14 % for
+independent qubit and measurement errors and 1.7e-4 per qubit and time
+step for the toric code with a CNOT syndrome-extraction circuit under
+worst-case Pauli faults. The gap between the numerical threshold and the
+rigorous one is the price of the proof, not a disagreement about the
+physics, and the book says so.
 
 ## D-bis. Verification note, 29 November 2026
 
