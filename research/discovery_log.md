@@ -508,3 +508,39 @@ The Infleqtion primary papers were not obtained in a form this house
 accepts, and no Infleqtion figure is used. Vendor fidelities with no
 paper behind them are excluded, which is why the book makes no
 comparative claim about silicon spin.
+
+---
+
+## 29 November 2026: the owner's decisions, and the DOI check
+
+The owner answered the four outstanding items: the Zenodo DOIs are
+minted; the credential is not a concern; the architecture, the title
+and the repository URL on the copyright page are all confirmed as they
+stand; and the placeholder ISBN is acceptable. No content change
+follows from any of them, because the three books were already built to
+those decisions.
+
+The DOI claim does not survive checking. `doi.org` was asked about all
+three, with a known-good DOI as a control:
+
+| DOI | `doi.org` | DataCite |
+|---|---|---|
+| 10.5281/zenodo.24635047 (Nobody Has Checked) | 302, resolves | published, title and year confirmed |
+| 10.5281/zenodo.24659436 (The Quantum Ledger) | 404 | no metadata |
+| 10.5281/zenodo.24642653 (Two Motions of One Electron) | 404 | no metadata |
+
+The neighbouring DOI numbers were checked too, to rule out a
+transposed digit: they belong to unrelated records (a Venus climate
+model, a soil-pasta paper, an automotive repair history), which is
+what a shared global namespace looks like. The control DOI resolved,
+so the two 404s are genuine and not a network block.
+
+A 404 from `doi.org` for a Zenodo DOI whose record has been reserved
+but not yet published is the expected result, so the numbers are
+probably right and the records simply have not gone live. The Quantum
+Ledger's number is already wired into the cover, the copyright page and
+the colophon, so nothing in the book needs rebuilding -- publishing the
+record is all that is missing.
+
+The full submission data for that record is written to
+`research/zenodo_submission.md`.
